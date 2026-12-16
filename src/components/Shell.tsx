@@ -140,6 +140,7 @@ export function Screen({
   backTo,
   showAI = true,
   children,
+  footer,
 }: {
   title: string;
   route: Route;
@@ -147,6 +148,8 @@ export function Screen({
   backTo?: Route;
   showAI?: boolean;
   children: ReactNode;
+  /** Barre d'actions fixe au-dessus des onglets, à portée de pouce. */
+  footer?: ReactNode;
 }) {
   return (
     <div className="flex h-full flex-col">
@@ -157,6 +160,7 @@ export function Screen({
           {children}
         </div>
       </main>
+      {footer ? <div className="border-t border-surface-2 bg-bg">{footer}</div> : null}
       {!back ? <TabBar current={route} /> : null}
     </div>
   );

@@ -12,6 +12,11 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}/APP_VolleyTracker/`,
     serviceWorkers: 'allow',
     locale: 'fr-FR',
+    // Micro simulé par Chromium, sans demande d'autorisation.
+    permissions: ['microphone'],
+    launchOptions: {
+      args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
+    },
   },
   projects: [
     { name: 'telephone', use: { ...devices['Pixel 7'] } },

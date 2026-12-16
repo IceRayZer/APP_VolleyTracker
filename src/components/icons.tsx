@@ -63,6 +63,14 @@ export const MicIcon = make(
   </>,
   'MicIcon',
 );
+export const StopIcon = make(<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />, 'StopIcon');
+export const TrashIcon = make(
+  <>
+    <path d="M4 7h16M10 11v6M14 11v6" />
+    <path d="M6 7l1 13h10l1-13M9 7V4h6v3" />
+  </>,
+  'TrashIcon',
+);
 export const BackIcon = make(<path d="M15 6l-6 6 6 6" />, 'BackIcon');
 export const ChevronIcon = make(<path d="M9 6l6 6-6 6" />, 'ChevronIcon');
 export const CheckIcon = make(<path d="M5 12.5l4.5 4.5L19 7.5" />, 'CheckIcon');
