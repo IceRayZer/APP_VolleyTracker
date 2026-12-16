@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "createdAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "updatedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "deletedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sujet": {
+      "default": "autre",
+      "type": "string",
+      "enum": [
+        "service",
+        "reception",
+        "passe",
+        "attaque",
+        "contre",
+        "defense",
+        "placement",
+        "deplacements",
+        "physique",
+        "prevention",
+        "mental",
+        "communication",
+        "regles",
+        "autre"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "actif",
+        "en-pause",
+        "resolu"
+      ]
+    },
+    "priorite": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9
+    },
+    "critere": {
+      "type": "string"
+    },
+    "origine": {
+      "type": "string",
+      "enum": [
+        "synthese",
+        "coach",
+        "moi"
+      ]
+    },
+    "preuves": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "noteId": {
+            "type": "string"
+          },
+          "segment": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "noteId"
+        ]
+      }
+    },
+    "fiches": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resoluLe": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "createdAt",
+    "updatedAt",
+    "titre",
+    "sujet",
+    "statut",
+    "priorite",
+    "origine"
+  ]
+}

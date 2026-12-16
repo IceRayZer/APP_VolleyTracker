@@ -26,6 +26,12 @@ L'IA utilise **ta propre clé gratuite** Google AI Studio (compte Google, pas de
 - Tu peux la protéger par un code d'au moins 6 caractères : elle est alors chiffrée (PBKDF2-SHA256, 600 000 itérations, puis AES-GCM).
 - Sans clé, ou quand les quotas gratuits sont épuisés, l'app reste utilisable en mode sans IA.
 
+## Tes données, et leur sauvegarde
+
+Tout ton suivi (notes, audios, chantiers, programme, réglages) reste dans le navigateur de ton appareil. Dans **Réglages → Mes données**, « Créer une sauvegarde » produit un fichier `.vtbak` chiffré par une phrase secrète (PBKDF2-SHA256 puis AES-GCM) : range-le dans Drive ou Fichiers, ou envoie-le-toi. « Restaurer une sauvegarde » le recharge sur n'importe quel appareil ; rien n'est effacé, la version la plus récente de chaque élément est gardée. Ta clé IA n'est jamais dans le fichier.
+
+Le détail des données, de leurs évolutions et du format de sauvegarde est dans [docs/contrat-de-donnees.md](docs/contrat-de-donnees.md).
+
 ## La dictée en direct
 
 Comme sur Claude : les mots s'affichent pendant que tu parles, avec la ponctuation, et tu peux corriger le texte sans couper le micro. La suite s'écrit là où se trouve ton curseur.
@@ -40,8 +46,8 @@ Le banc d'essai de l'onglet Journal compare les deux sur ton téléphone : note 
 | Étape | Contenu | État |
 | --- | --- | --- |
 | 1 | Socle : app installable, hors ligne, clé IA, porte d'entrée unique vers l'IA, mode dégradé, journal technique | ✅ |
-| 2 | Dictée en direct (mots et ponctuation qui s'affichent pendant que tu parles) et banc d'essai | à l'essai dans l'onglet Journal |
-| 3 | Contrat de données et sécurité | à venir |
+| 2 | Dictée en direct (mots et ponctuation qui s'affichent pendant que tu parles) et banc d'essai | ✅ (essais sur téléphone en cours) |
+| 3 | Contrat de données, migrations testées, file d'attente IA, sauvegarde chiffrée | en cours |
 | 4 | Journal de bord | à venir |
 | 5-6 | Base de connaissances et Bibliothèque | à venir |
 | 7 | Schémas interactifs | à venir |
@@ -75,10 +81,13 @@ src/
   screens/      écrans : accueil, Coach, Journal, Synthèse, Programme, Bibliothèque, Réglages
   lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod
   lib/dictation/ dictée en direct : micro en PCM 16 kHz, Gemini Live, dictée du navigateur, banc d'essai
-  lib/crypto/   chiffrement WebCrypto (verrou de la clé, futures sauvegardes)
-  lib/store/    base locale Dexie, réglages, clés
+  lib/data/     contrat de données : schémas Zod, identifiants, vocabulaire, tendances de la Synthèse
+  lib/store/    base locale Dexie et ses migrations, accès aux données, file d'attente IA, réglages, clés
+  lib/backup/   sauvegarde chiffrée (.vtbak) et restauration par fusion
+  lib/crypto/   chiffrement WebCrypto (verrou de la clé, sauvegardes)
   lib/log/      journal technique local et rapport de débogage
 tests/e2e/      scénarios Playwright
+docs/           contrat de données ; docs/contrat/ garde la forme figée de chaque schéma
 ```
 
 Les polices Inter et Space Grotesk (licence SIL Open Font) sont embarquées dans l'app.

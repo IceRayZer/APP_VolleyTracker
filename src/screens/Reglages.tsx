@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ROADMAP } from '../app/roadmap';
 import { navigate } from '../app/router';
+import { BackupCard } from '../components/BackupCard';
 import { InstallCard } from '../components/InstallCard';
 import { KeyCard } from '../components/KeyCard';
 import { LockCard } from '../components/LockCard';
@@ -312,6 +313,11 @@ export default function Reglages() {
       </Section>
       <Section title="Apparence">
         <Appearance />
+      </Section>
+      <Section title="Mes données">
+        <Card>
+          <BackupCard />
+        </Card>
       </Section>
       <Section title="Appareil et stockage">
         <StorageCard />

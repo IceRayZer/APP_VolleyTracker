@@ -1,0 +1,27 @@
+[
+  {
+    "version": 1,
+    "description": "Socle : réglages, clés IA, journal technique.",
+    "stores": {
+      "kv": "key",
+      "logs": "++id, at, level",
+      "secrets": "id"
+    },
+    "transformation": false
+  },
+  {
+    "version": 2,
+    "description": "Contrat de données : notes, médias, fiches perso, favoris, chantiers, séances, programmes et file d’attente.",
+    "stores": {
+      "notes": "id, day, updatedAt, *sujets, *tags",
+      "media": "id, ownerId",
+      "fichesPerso": "id, updatedAt",
+      "ficheUser": "ficheId, updatedAt, favoriLe",
+      "chantiers": "id, statut, updatedAt",
+      "seances": "id, date, programmeId, updatedAt",
+      "programmes": "id, semaine, updatedAt",
+      "jobs": "id, [kind+targetId], [status+notBefore]"
+    },
+    "transformation": false
+  }
+]

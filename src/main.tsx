@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
 import { installGlobalErrorHandlers, log } from './lib/log/techlog';
 import { isStandalone, requestPersistentStorage } from './lib/platform/device';
+import { reportIntegrity } from './lib/store/integrity';
 import { loadSecrets } from './lib/store/secrets';
 import { loadSettings } from './lib/store/settings';
 import './index.css';
@@ -33,6 +34,8 @@ async function boot() {
       <App />
     </StrictMode>,
   );
+  // En tâche de fond : signale dans le journal technique toute donnée qui ne respecte pas le contrat.
+  setTimeout(() => void reportIntegrity(), 4_000);
 }
 
 void boot();

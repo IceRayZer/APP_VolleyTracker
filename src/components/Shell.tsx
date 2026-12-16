@@ -3,6 +3,7 @@ import { href, lastTab, type Route } from '../app/router';
 import { useObservable } from '../lib/store/observable';
 import { useAIMode } from '../lib/ai';
 import { useOnline } from '../lib/platform/online';
+import { dbOutdated } from '../lib/store/db';
 import {
   BackIcon,
   CoachIcon,
@@ -11,6 +12,7 @@ import {
   LockIcon,
   OfflineIcon,
   ProgrammeIcon,
+  RefreshIcon,
   SettingsIcon,
   SyntheseIcon,
 } from './icons';
@@ -93,6 +95,26 @@ export function TabBar({ current }: { current: Route }) {
 export function StatusBanners({ showAI }: { showAI: boolean }) {
   const online = useOnline();
   const mode = useAIMode();
+  const outdated = useObservable(dbOutdated);
+  if (outdated) {
+    return (
+      <Banner
+        tone="danger"
+        icon={<RefreshIcon size={18} />}
+        action={
+          <button
+            type="button"
+            className="min-h-11 shrink-0 font-semibold underline"
+            onClick={() => window.location.reload()}
+          >
+            Recharger
+          </button>
+        }
+      >
+        Une version plus récente de l’app est ouverte dans un autre onglet. Recharge pour continuer.
+      </Banner>
+    );
+  }
   if (!online) {
     return (
       <Banner tone="info" icon={<OfflineIcon size={18} />}>
