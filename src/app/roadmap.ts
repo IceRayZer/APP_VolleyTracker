@@ -1,0 +1,24 @@
+/** Les 13 étapes du plan de développement, pour montrer où en est l'app. */
+
+export interface RoadmapStep {
+  n: number;
+  title: string;
+  done?: boolean;
+  current?: boolean;
+}
+
+export const ROADMAP: RoadmapStep[] = [
+  { n: 1, title: 'Socle : app installable, hors ligne, clé IA', current: true },
+  { n: 2, title: 'Banc d’essai de la dictée sur ton téléphone' },
+  { n: 3, title: 'Contrat de données et sécurité' },
+  { n: 4, title: 'Journal de bord' },
+  { n: 5, title: 'Base de connaissances : jeu de validation' },
+  { n: 6, title: 'Base complète et Bibliothèque' },
+  { n: 7, title: 'Schémas interactifs (terrain, postures)' },
+  { n: 8, title: 'Coach' },
+  { n: 9, title: 'Mode séance' },
+  { n: 10, title: 'Synthèse' },
+  { n: 11, title: 'Programme' },
+  { n: 12, title: 'Sauvegarde, synchronisation et finitions' },
+  { n: 13, title: 'Ouverture aux amis' },
+];

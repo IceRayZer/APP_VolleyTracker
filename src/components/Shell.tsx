@@ -1,0 +1,163 @@
+import type { ReactNode } from 'react';
+import { href, lastTab, type Route } from '../app/router';
+import { useObservable } from '../lib/store/observable';
+import { useAIMode } from '../lib/ai';
+import { useOnline } from '../lib/platform/online';
+import {
+  BackIcon,
+  CoachIcon,
+  JournalIcon,
+  LibraryIcon,
+  LockIcon,
+  OfflineIcon,
+  ProgrammeIcon,
+  SettingsIcon,
+  SyntheseIcon,
+} from './icons';
+import { Banner, cx } from './ui';
+
+const TABS: Array<{ route: Route; label: string; Icon: typeof CoachIcon }> = [
+  { route: 'coach', label: 'Coach', Icon: CoachIcon },
+  { route: 'journal', label: 'Journal', Icon: JournalIcon },
+  { route: 'synthese', label: 'Synthèse', Icon: SyntheseIcon },
+  { route: 'programme', label: 'Programme', Icon: ProgrammeIcon },
+];
+
+function today(): string {
+  const s = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const roundButton =
+  'flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-text hover:bg-surface-2';
+
+export function Header({ title, back, backTo }: { title: string; back?: boolean; backTo?: Route }) {
+  const previous = useObservable(lastTab);
+  const target = backTo ?? previous;
+  return (
+    <header className="pt-safe">
+      <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-5 pt-5 pb-3">
+        <div className="flex min-w-0 items-center gap-3">
+          {back ? (
+            <a href={href(target)} aria-label="Retour" className={roundButton}>
+              <BackIcon size={20} />
+            </a>
+          ) : null}
+          <div className="flex min-w-0 flex-col gap-0.5">
+            {!back ? <span className="text-[13px] text-muted">{today()}</span> : null}
+            <h1 className="m-0 truncate font-display text-[28px] leading-tight font-bold">{title}</h1>
+          </div>
+        </div>
+        {!back ? (
+          <div className="flex gap-2">
+            <a href={href('bibliotheque')} aria-label="Bibliothèque" className={roundButton}>
+              <LibraryIcon size={20} />
+            </a>
+            <a href={href('reglages')} aria-label="Réglages" className={roundButton}>
+              <SettingsIcon size={20} />
+            </a>
+          </div>
+        ) : null}
+      </div>
+    </header>
+  );
+}
+
+export function TabBar({ current }: { current: Route }) {
+  return (
+    <nav aria-label="Onglets" className="pb-safe border-t border-surface-2 bg-nav">
+      <div className="mx-auto flex h-[72px] w-full max-w-2xl items-center justify-around">
+        {TABS.map(({ route, label, Icon }) => {
+          const active = current === route;
+          return (
+            <a
+              key={route}
+              href={href(route)}
+              aria-current={active ? 'page' : undefined}
+              className={cx(
+                'flex min-h-12 min-w-16 flex-col items-center justify-center gap-1 rounded-xl px-2 text-xs no-underline',
+                active ? 'font-semibold text-accent-ink' : 'text-muted hover:text-text',
+              )}
+            >
+              <Icon size={22} />
+              {label}
+            </a>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
+/** Bandeaux d'état : hors ligne, IA verrouillée ou absente. */
+export function StatusBanners({ showAI }: { showAI: boolean }) {
+  const online = useOnline();
+  const mode = useAIMode();
+  if (!online) {
+    return (
+      <Banner tone="info" icon={<OfflineIcon size={18} />}>
+        Hors ligne : tout ce que tu fais est gardé sur ton appareil.
+      </Banner>
+    );
+  }
+  if (!showAI || mode.level === 'complet') return null;
+  if (mode.reason === 'locked') {
+    return (
+      <Banner
+        tone="accent"
+        icon={<LockIcon size={18} />}
+        action={
+          <a href={href('reglages')} className="shrink-0 font-semibold text-accent-text underline">
+            Déverrouiller
+          </a>
+        }
+      >
+        Clé IA verrouillée.
+      </Banner>
+    );
+  }
+  if (mode.reason === 'no-key') {
+    return (
+      <Banner
+        tone="accent"
+        action={
+          <a href={href('reglages')} className="shrink-0 font-semibold text-accent-text underline">
+            Ajouter
+          </a>
+        }
+      >
+        Mode sans IA : ajoute ta clé gratuite quand tu veux.
+      </Banner>
+    );
+  }
+  return <Banner tone="info">{mode.detail}</Banner>;
+}
+
+export function Screen({
+  title,
+  route,
+  back,
+  backTo,
+  showAI = true,
+  children,
+}: {
+  title: string;
+  route: Route;
+  back?: boolean;
+  backTo?: Route;
+  showAI?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex h-full flex-col">
+      <Header title={title} back={back ?? false} {...(backTo ? { backTo } : {})} />
+      <main id="contenu" className="vt-scroll flex-1 overflow-y-auto">
+        <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-5 pt-1 pb-6">
+          <StatusBanners showAI={showAI} />
+          {children}
+        </div>
+      </main>
+      {!back ? <TabBar current={route} /> : null}
+    </div>
+  );
+}
