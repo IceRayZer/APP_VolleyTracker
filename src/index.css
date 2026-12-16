@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+
+/* Polices libres embarquées (OFL) : aucune requête en ligne, elles marchent hors ligne. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Ambiance « salle de sport le soir » : bleu nuit, jaune ballon pour les actions, bleu clair pour les infos. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --vt-bg: #0e1726;
+  --vt-surface: #16223a;
+  --vt-surface-2: #1e2d4a;
+  --vt-line: #2a3b5c;
+  --vt-nav: #0b1320;
+  --vt-text: #f3f5f9;
+  --vt-soft: #c4cddc;
+  --vt-muted: #a9b4c7;
+  --vt-faint: #8c99af;
+  --vt-accent: #ffc93c;
+  --vt-on-accent: #0e1726;
+  --vt-accent-ink: #ffc93c;
+  --vt-accent-soft: rgb(255 201 60 / 0.1);
+  --vt-accent-text: #ffe29a;
+  --vt-info: #6cb8ff;
+  --vt-info-soft: rgb(108 184 255 / 0.16);
+  --vt-info-text: #9ccfff;
+  --vt-ok: #5fd39a;
+  --vt-ok-soft: rgb(95 211 154 / 0.14);
+  --vt-danger: #ff8a80;
+  --vt-danger-soft: rgb(255 138 128 / 0.14);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --vt-bg: #f4f6fa;
+  --vt-surface: #ffffff;
+  --vt-surface-2: #e9eef6;
+  --vt-line: #d3dbe8;
+  --vt-nav: #ffffff;
+  --vt-text: #0e1726;
+  --vt-soft: #2e3b54;
+  --vt-muted: #4a5872;
+  --vt-faint: #5b6882;
+  --vt-accent: #ffc93c;
+  --vt-on-accent: #0e1726;
+  --vt-accent-ink: #8a5a00;
+  --vt-accent-soft: rgb(255 201 60 / 0.22);
+  --vt-accent-text: #6b4600;
+  --vt-info: #1f6fc2;
+  --vt-info-soft: rgb(31 111 194 / 0.1);
+  --vt-info-text: #185a9e;
+  --vt-ok: #1c7a4c;
+  --vt-ok-soft: rgb(28 122 76 / 0.1);
+  --vt-danger: #b3261e;
+  --vt-danger-soft: rgb(179 38 30 / 0.08);
+}
+
+@theme inline {
+  --color-bg: var(--vt-bg);
+  --color-surface: var(--vt-surface);
+  --color-surface-2: var(--vt-surface-2);
+  --color-line: var(--vt-line);
+  --color-nav: var(--vt-nav);
+  --color-text: var(--vt-text);
+  --color-soft: var(--vt-soft);
+  --color-muted: var(--vt-muted);
+  --color-faint: var(--vt-faint);
+  --color-accent: var(--vt-accent);
+  --color-on-accent: var(--vt-on-accent);
+  --color-accent-ink: var(--vt-accent-ink);
+  --color-accent-soft: var(--vt-accent-soft);
+  --color-accent-text: var(--vt-accent-text);
+  --color-info: var(--vt-info);
+  --color-info-soft: var(--vt-info-soft);
+  --color-info-text: var(--vt-info-text);
+  --color-ok: var(--vt-ok);
+  --color-ok-soft: var(--vt-ok-soft);
+  --color-danger: var(--vt-danger);
+  --color-danger-soft: var(--vt-danger-soft);
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+}
+
+/* Taille du texte réglable : tout est en rem, donc tout grandit ensemble. */
+html[data-text-size='large'] {
+  font-size: 112.5%;
+}
+html[data-text-size='xlarge'] {
+  font-size: 125%;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--vt-bg);
+  color: var(--vt-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vt-accent);
+  outline-offset: 2px;
+}
+
+.vt-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vt-line) transparent;
+}
+
+.vt-noscroll {
+  scrollbar-width: none;
+}
+.vt-noscroll::-webkit-scrollbar {
+  display: none;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
