@@ -25,6 +25,14 @@ export const settingsSchema = z.object({
   resolvedModels: z
     .object({ gemini: modelOverrides, groq: modelOverrides })
     .catch({ gemini: {}, groq: {} }),
+  /** Dictée : moteur choisi, ponctuation intelligente ou mot à mot, modèle imposé (avancé). */
+  dictation: z
+    .object({
+      engine: z.enum(['gemini-live', 'web-speech']).catch('gemini-live'),
+      mode: z.enum(['SMART', 'VERBATIM']).catch('SMART'),
+      model: z.string().trim().min(1).optional().catch(undefined),
+    })
+    .catch({ engine: 'gemini-live', mode: 'SMART' }),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;

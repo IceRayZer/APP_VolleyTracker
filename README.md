@@ -26,12 +26,21 @@ L'IA utilise **ta propre clé gratuite** Google AI Studio (compte Google, pas de
 - Tu peux la protéger par un code d'au moins 6 caractères : elle est alors chiffrée (PBKDF2-SHA256, 600 000 itérations, puis AES-GCM).
 - Sans clé, ou quand les quotas gratuits sont épuisés, l'app reste utilisable en mode sans IA.
 
+## La dictée en direct
+
+Comme sur Claude : les mots s'affichent pendant que tu parles, avec la ponctuation, et tu peux corriger le texte sans couper le micro. La suite s'écrit là où se trouve ton curseur.
+
+- **Gemini en direct** (Gemini 3.5 Transcribe Live, avec ta clé gratuite) : ponctuation et majuscules automatiques, vocabulaire volley fourni au moteur.
+- **Navigateur** (secours, sans clé) : la dictée intégrée à Chrome ou Safari, en général sans ponctuation sur téléphone.
+
+Le banc d'essai de l'onglet Journal compare les deux sur ton téléphone : note chaque essai, puis « Copier le rapport ».
+
 ## Où en est l'app
 
 | Étape | Contenu | État |
 | --- | --- | --- |
 | 1 | Socle : app installable, hors ligne, clé IA, porte d'entrée unique vers l'IA, mode dégradé, journal technique | ✅ |
-| 2 | Banc d'essai de la dictée sur ton téléphone | à venir |
+| 2 | Dictée en direct (mots et ponctuation qui s'affichent pendant que tu parles) et banc d'essai | à l'essai dans l'onglet Journal |
 | 3 | Contrat de données et sécurité | à venir |
 | 4 | Journal de bord | à venir |
 | 5-6 | Base de connaissances et Bibliothèque | à venir |
@@ -65,6 +74,7 @@ src/
   components/   interface commune (onglets, bandeaux, clé IA, verrou…)
   screens/      écrans : accueil, Coach, Journal, Synthèse, Programme, Bibliothèque, Réglages
   lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod
+  lib/dictation/ dictée en direct : micro en PCM 16 kHz, Gemini Live, dictée du navigateur, banc d'essai
   lib/crypto/   chiffrement WebCrypto (verrou de la clé, futures sauvegardes)
   lib/store/    base locale Dexie, réglages, clés
   lib/log/      journal technique local et rapport de débogage

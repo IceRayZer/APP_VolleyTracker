@@ -164,3 +164,10 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Éditeur de dictée : texte d'invite quand il est vide. */
+.vt-editor[data-empty='true']::before {
+  content: attr(data-placeholder);
+  color: var(--vt-faint);
+  pointer-events: none;
+}

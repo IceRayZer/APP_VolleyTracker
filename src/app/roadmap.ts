@@ -8,8 +8,8 @@ export interface RoadmapStep {
 }
 
 export const ROADMAP: RoadmapStep[] = [
-  { n: 1, title: 'Socle : app installable, hors ligne, clé IA', current: true },
-  { n: 2, title: 'Banc d’essai de la dictée sur ton téléphone' },
+  { n: 1, title: 'Socle : app installable, hors ligne, clé IA', done: true },
+  { n: 2, title: 'Dictée en direct et banc d’essai sur ton téléphone', current: true },
   { n: 3, title: 'Contrat de données et sécurité' },
   { n: 4, title: 'Journal de bord' },
   { n: 5, title: 'Base de connaissances : jeu de validation' },

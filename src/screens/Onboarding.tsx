@@ -144,8 +144,8 @@ export default function Onboarding() {
               <Card tone="raised">
                 <span className="text-sm font-semibold text-accent-text">Où en est l’app</span>
                 <p className="m-0 text-[15px] leading-relaxed text-soft">
-                  Cette première version pose le socle : installation, hors ligne, clé IA. La prochaine étape est le
-                  banc d’essai de la dictée sur ton téléphone, puis le Journal.
+                  Le socle est en place (installation, hors ligne, clé IA). La dictée en direct est à l’essai dans
+                  l’onglet Journal : le Journal de bord complet arrive ensuite.
                 </p>
               </Card>
             </>
