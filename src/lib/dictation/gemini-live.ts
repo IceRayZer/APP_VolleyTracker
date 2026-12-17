@@ -194,6 +194,8 @@ async function startSession(deps: GeminiLiveDeps, h: DictationHandlers): Promise
   };
 
   function onMessage(conn: Conn, raw: unknown) {
+    // Après l'arrêt, plus rien n'est écrit : le Coach a déjà vidé le champ et envoyé la question.
+    if (finished) return;
     const msg = decode(raw);
     if (!msg) return;
     lastActivity = Date.now();

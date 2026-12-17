@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filtrerRepetitions, partieNeuve, sansBoucles } from './repetitions';
+import { filtrerRepetitions, fusionnerCumulatifs, partieNeuve, sansBoucles } from './repetitions';
 import { joinSegment } from './text';
 import type { DictationState } from './types';
 
@@ -109,5 +109,29 @@ describe('répétitions de la dictée', () => {
     ]);
     expect(r.apercu.trim()).toBe('Le coach m’a');
     expect(dicter([['final', S1], ['interim', S1]]).apercu).toBe('');
+  });
+
+  it('l’aperçu de la première phrase ne boucle pas non plus', () => {
+    expect(dicter([['interim', 'je voudrais bosser ma réception je voudrais bosser ma réception']]).apercu).toBe(
+      'je voudrais bosser ma réception',
+    );
+  });
+
+  it('renvoi avec un mot corrigé au passage : la phrase n’est pas recopiée', () => {
+    const r = dicter([
+      ['final', 'Je voudrais travailler ma réception en match cet hiver.'],
+      ['final', 'Je voudrais travailler ma réception en matchs cet hiver. Et aussi mon service.'],
+    ]);
+    expect(r.texte).toBe('Je voudrais travailler ma réception en match cet hiver. Et aussi mon service.');
+    // Sous 8 mots, il faut l'identique : deux phrases courtes voisines restent toutes les deux.
+    expect(dicter([['final', 'Je sers bien.'], ['final', 'Je sers mal.']]).texte).toBe('Je sers bien. Je sers mal.');
+  });
+
+  it('iPhone : le texte entier redonné à chaque résultat n’est gardé qu’une fois', () => {
+    const a = 'je voudrais travailler ma réception';
+    expect(fusionnerCumulatifs([a, `${a} et mon service`, `${a} et mon service en match`])).toBe(`${a} et mon service en match`);
+    expect(fusionnerCumulatifs([a, a])).toBe(a);
+    // Des morceaux qui se suivent (ordinateur) restent mis bout à bout.
+    expect(fusionnerCumulatifs(['je rate mes manchettes', ' quand le service flotte'])).toBe('je rate mes manchettes quand le service flotte');
   });
 });

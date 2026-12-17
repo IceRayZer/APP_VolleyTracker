@@ -3,10 +3,12 @@ import type { DictationHandlers } from './types';
 /**
  * Garde-fou contre les répétitions de la dictée, quel que soit le moteur.
  *
- * Trois défauts connus des services de dictée font écrire plusieurs fois la même phrase :
- * - le texte « définitif » renvoyé en entier à chaque pause (« A », puis « A B », puis « A B C ») ;
+ * Quatre défauts connus des services de dictée font écrire plusieurs fois la même phrase :
+ * - le texte « définitif » renvoyé en entier à chaque pause (« A », puis « A B », puis « A B C »),
+ *   parfois avec un mot corrigé au passage ;
  * - le même morceau envoyé deux fois (dictée du navigateur sur Android) ;
- * - une boucle du modèle, qui répète une phrase à la suite (« A. A. A. »).
+ * - le texte entier redonné à chaque mise à jour au lieu de la suite (Safari sur iPhone) ;
+ * - une boucle, qui répète une phrase à la suite (« A. A. A. »).
  * Ici, chaque morceau définitif est comparé à ce qui vient d'être écrit, et seul le neuf passe.
  * On ne touche pas aux répétitions courtes voulues (« allez allez », « je je » en mot à mot).
  */
@@ -31,7 +33,20 @@ function mots(t: string): Mot[] {
 }
 
 const memes = (a: readonly Mot[], b: readonly Mot[]) => a.length === b.length && a.every((m, i) => m.n === b[i]!.n);
-const commencePar = (a: readonly Mot[], p: readonly Mot[]) => p.length <= a.length && p.every((m, i) => m.n === a[i]!.n);
+
+/**
+ * Mêmes mots, à un mot près sur huit : le service corrige parfois un mot quand il renvoie une
+ * phrase (« réception » puis « réceptions »). En dessous de 8 mots, il faut l'identique.
+ */
+function presqueMemes(a: readonly Mot[], b: readonly Mot[]): boolean {
+  if (a.length !== b.length) return false;
+  let ecarts = Math.floor(a.length / 8);
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i]!.n !== b[i]!.n && --ecarts < 0) return false;
+  }
+  return true;
+}
+const commencePar = (a: readonly Mot[], p: readonly Mot[]) => p.length <= a.length && presqueMemes(a.slice(0, p.length), p);
 
 /** Le texte qui suit le k-ième mot (ponctuation et espace compris). */
 function apresMots(t: string, ms: readonly Mot[], k: number): string {
@@ -85,7 +100,7 @@ function retirerDebutDejaEcrit(recents: readonly string[], morceau: string): str
   if (!coupe) {
     const avant = mots(recents.join(' ')).slice(-60);
     for (let l = Math.min(avant.length, m.length); l >= MIN_MOTS; l -= 1) {
-      if (memes(avant.slice(-l), m.slice(0, l))) {
+      if (presqueMemes(avant.slice(-l), m.slice(0, l))) {
         coupe = l;
         break;
       }
@@ -100,6 +115,25 @@ function retirerDebutDejaEcrit(recents: readonly string[], morceau: string): str
   if (fini && /^\s*\p{Ll}/u.test(reste)) return morceau;
   // Ponctuation déjà écrite à la fin du texte précédent (« bien. » puis « . Le coach »).
   return fini ? reste.replace(/^[\s.!?…,;:]+/u, ' ') : reste;
+}
+
+/**
+ * Assemble les morceaux d'un même instant de dictée. Certains téléphones (Safari sur iPhone) ne
+ * donnent pas des morceaux qui se suivent mais le texte entier à chaque fois (« A », « A B »,
+ * « A B C ») : on garde alors le plus long au lieu de tout mettre bout à bout.
+ */
+export function fusionnerCumulatifs(textes: readonly string[]): string {
+  let acc = '';
+  for (const brut of textes) {
+    const t = brut.trim();
+    if (!t) continue;
+    const a = mots(acc);
+    const m = mots(t);
+    if (a.length >= MIN_MOTS && commencePar(m, a)) acc = t;
+    else if (m.length >= MIN_MOTS && a.length >= m.length && presqueMemes(a.slice(-m.length), m)) continue;
+    else acc = acc ? `${acc} ${t}` : t;
+  }
+  return acc;
 }
 
 /**
@@ -128,7 +162,8 @@ export function filtrerRepetitions(h: DictationHandlers, signaler?: (retirees: n
   return {
     ...h,
     onInterim(text) {
-      if (!text.trim() || recents.length === 0) return h.onInterim(text);
+      if (!text.trim()) return h.onInterim(text);
+      // Même avant le premier morceau définitif, l'aperçu peut boucler (« A A A » sur iPhone).
       const neuf = partieNeuve(recents, text);
       h.onInterim(neuf.trim() ? neuf : '');
     },

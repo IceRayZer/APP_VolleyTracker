@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { DictationHandlers } from './types';
 import { createWebSpeechEngine, type RecognitionLike } from './web-speech';
 
@@ -42,6 +42,10 @@ function run(continuous = true) {
   };
   return { events, h, engine: createWebSpeechEngine({ ctor: () => FakeRecognition, continuous: () => continuous }) };
 }
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('dictée du navigateur', () => {
   it('configure le français, le texte provisoire et la ponctuation si disponible', async () => {
@@ -96,6 +100,38 @@ describe('dictée du navigateur', () => {
     expect(finals).toEqual(['final:mes services passaient bien']);
     expect(t.events).toContain('interim:mes services');
     expect(FakeRecognition.count).toBe(2); // la phrase suivante relance une reconnaissance
+  });
+
+  it('iPhone : chaque résultat reprend tout le texte, la phrase n’est écrite qu’une fois', async () => {
+    const t = run();
+    const session = await t.engine.start(t.h);
+    const r = FakeRecognition.last!;
+    const a = 'je voudrais travailler ma réception';
+    r.emit([[a, false]]);
+    r.emit([[a, false], [`${a} et mon service`, false]]);
+    r.emit([[a, false], [`${a} et mon service`, false], [`${a} et mon service en match`, false]]);
+    expect(t.events.filter((e) => e.startsWith('interim:')).at(-1)).toBe(`interim:${a} et mon service en match`);
+    await session.stop();
+    expect(t.events.filter((e) => e.startsWith('final:'))).toEqual([`final:${a} et mon service en match`]);
+  });
+
+  it('arrêt lent (iPhone) : les derniers mots sont écrits une fois, rien ne revient après', async () => {
+    vi.useFakeTimers();
+    const t = run();
+    const session = await t.engine.start(t.h);
+    const r = FakeRecognition.last!;
+    r.stop = () => {}; // le navigateur tarde à finir
+    r.emit([['ma question au coach', false]]);
+    const arret = session.stop();
+    await vi.advanceTimersByTimeAsync(3000);
+    await arret;
+    // Écrits avant que le Coach lise et vide le champ, pas après.
+    expect(t.events.filter((e) => e.startsWith('final:'))).toEqual(['final:ma question au coach']);
+    r.emit([['ma question au coach', false]]);
+    r.onend?.();
+    expect(t.events.filter((e) => e.startsWith('final:'))).toEqual(['final:ma question au coach']);
+    expect(t.events.at(-1)).toBe('state:idle');
+    expect(FakeRecognition.count).toBe(1);
   });
 
   it('signale un micro refusé', async () => {
