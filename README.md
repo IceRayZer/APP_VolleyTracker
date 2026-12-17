@@ -46,7 +46,7 @@ L'IA utilise **ta propre clé gratuite** Google AI Studio (compte Google, pas de
 Tout ton suivi (notes, audios, chantiers, programme, réglages) reste dans le navigateur de ton appareil. Dans **Réglages → Mes données** :
 
 - **Créer une sauvegarde** produit un fichier `.vtbak` chiffré par une phrase secrète (PBKDF2-SHA256 puis AES-GCM). Sur téléphone, « Envoyer le fichier » ouvre le menu Partager (Drive, Fichiers, mail). « Restaurer une sauvegarde » le recharge sur n'importe quel appareil ; rien n'est effacé, la version la plus récente de chaque élément est gardée. Tes clés ne sont jamais dans le fichier.
-- **Synchroniser mes appareils** (option avancée, avec un compte GitHub) : une copie chiffrée dans un Gist privé de ton compte, que ton téléphone et ton ordinateur fusionnent à chaque ouverture. Toujours gratuit, sans serveur ; GitHub ne voit qu'un texte illisible.
+- **Synchroniser mes appareils** (option avancée, avec un compte GitHub) : une copie chiffrée dans un Gist secret de ton compte, que ton téléphone et ton ordinateur fusionnent à chaque ouverture. Toujours gratuit, sans serveur ; GitHub ne voit qu'un texte illisible.
 - Un **rappel** s'affiche à l'ouverture si ta dernière sauvegarde date de plus de 7 jours.
 
 Détails : [docs/sauvegarde-et-synchro.md](docs/sauvegarde-et-synchro.md). Le format des données et de leurs évolutions : [docs/contrat-de-donnees.md](docs/contrat-de-donnees.md).
@@ -117,10 +117,12 @@ Détails et règles : [docs/programme.md](docs/programme.md).
 | 9 | Mode séance : minuteur géant, écran maintenu allumé, voix et bips, séries et repos qui s'enchaînent, reprise où tu t'es arrêté, bilan relié dans le Journal ; « Faire maintenant » sur chaque exercice ; tes séances dans Programme | ✅ |
 | 10 | Synthèse : priorité n°1 en une phrase chiffrée, forces, points à travailler avec leur tendance, ce qu'on te dit, questions ouvertes, santé, mental ; chaque point avec ses preuves ; récaps de la semaine, du mois et de la saison ; mise en mots par l'IA ; exemple sur un journal fictif | ✅ (à juger sur 2 semaines de ton journal) |
 | 11 | Programme : séance du jour selon le lieu, le temps et le but (chaque exercice dit pourquoi il est là), semaine planifiée autour de tes jours de volley, chantiers avec critère de réussite et progression, favoris et « Pas pour moi », difficulté notée en un geste qui ajuste la suite, garde-fous (douleur, veille de match, grosse semaine) | ✅ (à juger en suivant une semaine complète) |
-| 12 | Sauvegarde envoyée par le menu Partager, synchronisation chiffrée entre tes appareils par un Gist privé (option), rappels à l'ouverture, séances de la semaine dans ton agenda, accessibilité WCAG AA vérifiée sur chaque écran, format iPhone dans les tests | ✅ (essais sur Android, iPhone et ordinateur : [docs/essais-appareils.md](docs/essais-appareils.md)) |
+| 12 | Sauvegarde envoyée par le menu Partager, synchronisation chiffrée entre tes appareils par un Gist secret (option), rappels à l'ouverture, séances de la semaine dans ton agenda, accessibilité WCAG AA vérifiée sur chaque écran, format iPhone dans les tests | ✅ (essais sur Android, iPhone et ordinateur : [docs/essais-appareils.md](docs/essais-appareils.md)) |
 | 13 | Ouverture aux amis : cette page en 3 étapes, « Inviter un ami » (lien et QR code), « Partager mon récap » en image, accueil d'un nouvel arrivant | ✅ |
 
 ## Pour les développeurs
+
+**Le dépôt est public : rien de personnel n'y entre.** Ni clé IA, ni jeton, ni mot de passe, ni journal : tout cela reste dans le navigateur de chaque appareil (et hors des sauvegardes pour les clés). La seule clé du projet, celle qui fabrique les fiches de la base, est un secret GitHub Actions, masqué dans les journaux publics des lancements. L'analyse des secrets de GitHub et le blocage des envois qui en contiendraient sont activés. Les documents protégés (FIVB, mobilesport) ne sont jamais versionnés.
 
 React 19, TypeScript, Vite, Tailwind CSS et vite-plugin-pwa (Workbox). Données locales dans IndexedDB via Dexie, réponses IA vérifiées par Zod.
 
@@ -154,7 +156,7 @@ src/
   lib/data/     contrat de données : schémas Zod, identifiants, vocabulaire, tendances de la Synthèse
   lib/store/    base locale Dexie et ses migrations, accès aux données, file d'attente IA, réglages, clés
   lib/backup/   sauvegarde chiffrée (.vtbak) et restauration par fusion
-  lib/sync/     synchronisation par un Gist privé : client GitHub, découpage, fusion, déclencheurs
+  lib/sync/     synchronisation par un Gist secret : client GitHub, découpage, fusion, déclencheurs
   lib/rappels/  rappels à l'ouverture (séance du jour, bilan, chantier, semaine, sauvegarde)
   lib/partage/  inviter un ami (lien, QR code) et image du récap à partager
   lib/crypto/   chiffrement WebCrypto (verrou de la clé, sauvegardes)
