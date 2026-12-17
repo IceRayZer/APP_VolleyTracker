@@ -32,6 +32,16 @@ Tout ton suivi (notes, audios, chantiers, programme, réglages) reste dans le na
 
 Le détail des données, de leurs évolutions et du format de sauvegarde est dans [docs/contrat-de-donnees.md](docs/contrat-de-donnees.md).
 
+## Le journal de bord
+
+Après la séance, touche le gros micro jaune de l'onglet Journal et raconte : le texte s'écrit pendant que tu parles. « Enregistrer », et c'est gardé.
+
+- **Trois façons de noter** : note rapide (voix ou clavier), bilan guidé (ce qui a marché, ce qui a coincé, ce qu'on m'a dit) et note de match (adversaire, score, résultat, poste joué). Le contexte (type de séance, énergie, fatigue, humeur, confiance, douleur) se pose en un geste, s'il te sert.
+- **Étiquettes automatiques** : l'IA découpe la note et pose sur chaque phrase une étiquette (positif, à travailler, lacune, conseil, reproche, question…), un sujet (réception, service, contre…) et qui parle (toi, le coach, un coéquipier). Chaque étiquette garde la phrase d'origine ; tu la corriges d'un toucher.
+- **Relire** : le fil de tes notes, filtré par étiquette, sujet ou période, et une recherche qui connaît le volley (« bloc » trouve le contre, « ce qu'on m'a dit sur mon bloc » trouve les conseils reçus). « Mes questions » garde tes questions ouvertes jusqu'à ce que tu les marques résolues.
+- **Sans réseau** : le micro garde l'audio, la note est enregistrée tout de suite, et la transcription puis les étiquettes arrivent toutes seules au retour du réseau (ou quand ta clé IA est ajoutée).
+- L'audio d'origine est gardé avec la dictée Gemini (environ 0,25 Mo par minute) et se réécoute dans chaque note.
+
 ## La dictée en direct
 
 Comme sur Claude : les mots s'affichent pendant que tu parles, avec la ponctuation, et tu peux corriger le texte sans couper le micro. La suite s'écrit là où se trouve ton curseur.
@@ -39,7 +49,7 @@ Comme sur Claude : les mots s'affichent pendant que tu parles, avec la ponctuati
 - **Gemini en direct** (Gemini 3.5 Transcribe Live, avec ta clé gratuite) : ponctuation et majuscules automatiques, vocabulaire volley fourni au moteur.
 - **Navigateur** (secours, sans clé) : la dictée intégrée à Chrome ou Safari, en général sans ponctuation sur téléphone.
 
-Le banc d'essai de l'onglet Journal compare les deux sur ton téléphone : note chaque essai, puis « Copier le rapport ».
+Le banc d'essai (Réglages → Dictée) compare les deux sur ton téléphone : note chaque essai, puis « Copier le rapport ». Sans réseau, la dictée en direct ne marche pas : le Journal enregistre alors l'audio seul et le transcrit plus tard (Gemini 3.5 Transcribe, ou Whisper chez Groq en secours).
 
 ## Où en est l'app
 
@@ -47,8 +57,8 @@ Le banc d'essai de l'onglet Journal compare les deux sur ton téléphone : note 
 | --- | --- | --- |
 | 1 | Socle : app installable, hors ligne, clé IA, porte d'entrée unique vers l'IA, mode dégradé, journal technique | ✅ |
 | 2 | Dictée en direct (mots et ponctuation qui s'affichent pendant que tu parles) et banc d'essai | ✅ (essais sur téléphone en cours) |
-| 3 | Contrat de données, migrations testées, file d'attente IA, sauvegarde chiffrée | en cours |
-| 4 | Journal de bord | à venir |
+| 3 | Contrat de données, migrations testées, file d'attente IA, sauvegarde chiffrée | ✅ |
+| 4 | Journal de bord : note rapide, bilan guidé, note de match, étiquettes automatiques, fil et recherche, file d'attente hors ligne | en cours |
 | 5-6 | Base de connaissances et Bibliothèque | à venir |
 | 7 | Schémas interactifs | à venir |
 | 8 | Coach | à venir |
@@ -78,9 +88,10 @@ npm run icons        # régénère les icônes PNG à partir du dessin SVG
 src/
   app/          navigation, feuille de route, racine de l'app
   components/   interface commune (onglets, bandeaux, clé IA, verrou…)
-  screens/      écrans : accueil, Coach, Journal, Synthèse, Programme, Bibliothèque, Réglages
-  lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod
+  screens/      écrans : accueil, Coach, Journal (fil, écriture, détail), Synthèse, Programme, Bibliothèque, Réglages, banc d'essai
+  lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod, transcription d'audio
   lib/dictation/ dictée en direct : micro en PCM 16 kHz, Gemini Live, dictée du navigateur, banc d'essai
+  lib/journal/  journal de bord : notes, audio d'origine, analyse (étiquettes), recherche, file d'attente
   lib/data/     contrat de données : schémas Zod, identifiants, vocabulaire, tendances de la Synthèse
   lib/store/    base locale Dexie et ses migrations, accès aux données, file d'attente IA, réglages, clés
   lib/backup/   sauvegarde chiffrée (.vtbak) et restauration par fusion

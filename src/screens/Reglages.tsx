@@ -1,13 +1,13 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ROADMAP } from '../app/roadmap';
-import { navigate } from '../app/router';
+import { href, navigate } from '../app/router';
 import { BackupCard } from '../components/BackupCard';
 import { InstallCard } from '../components/InstallCard';
 import { KeyCard } from '../components/KeyCard';
 import { LockCard } from '../components/LockCard';
-import { CheckIcon, CopyIcon, ExternalIcon } from '../components/icons';
+import { CheckIcon, ChevronIcon, CopyIcon, ExternalIcon } from '../components/icons';
 import { Screen } from '../components/Shell';
-import { Button, Card, Chip, cx, Eyebrow, inputClass, Segmented } from '../components/ui';
+import { Button, Card, Chip, cx, Eyebrow, inputClass, LinkButton, Segmented } from '../components/ui';
 import { ai, useAIMode } from '../lib/ai';
 import { defaultModel, TASK_LABELS, TASKS } from '../lib/ai/models';
 import type { AITask } from '../lib/ai/types';
@@ -295,6 +295,43 @@ function About() {
   );
 }
 
+function DictationCard() {
+  const settings = useSettings();
+  const d = settings.dictation;
+  return (
+    <Card>
+      <span className="text-[15px] font-medium">Moteur de dictée</span>
+      <Segmented
+        label="Moteur de dictée"
+        value={d.engine}
+        options={[
+          { value: 'gemini-live', label: 'Gemini en direct' },
+          { value: 'web-speech', label: 'Navigateur' },
+        ]}
+        onChange={(engine) => void updateSettings({ dictation: { ...d, engine } })}
+      />
+      {d.engine === 'gemini-live' ? (
+        <Segmented
+          label="Ponctuation"
+          value={d.mode}
+          options={[
+            { value: 'SMART', label: 'Ponctuée' },
+            { value: 'VERBATIM', label: 'Mot à mot' },
+          ]}
+          onChange={(mode) => void updateSettings({ dictation: { ...d, mode } })}
+        />
+      ) : null}
+      <p className="m-0 text-sm leading-snug text-muted">
+        Gemini en direct écrit avec la ponctuation et garde l’audio d’origine. Sans réseau, le Journal enregistre
+        l’audio seul et le transcrit plus tard.
+      </p>
+      <LinkButton href={href('banc')} className="justify-between">
+        Banc d’essai de la dictée <ChevronIcon size={18} />
+      </LinkButton>
+    </Card>
+  );
+}
+
 export default function Reglages() {
   return (
     <Screen title="Réglages" route="reglages" back showAI={false}>
@@ -310,6 +347,9 @@ export default function Reglages() {
           <LockCard />
         </Card>
         <ModelOverrides />
+      </Section>
+      <Section title="Dictée">
+        <DictationCard />
       </Section>
       <Section title="Apparence">
         <Appearance />

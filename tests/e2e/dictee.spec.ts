@@ -1,35 +1,5 @@
-import { expect, test, type Page, type WebSocketRoute } from '@playwright/test';
-import { FAKE_KEY, finishOnboarding, mockGemini } from './helpers';
-
-/** Faux service Gemini Live : la test pousse elle-même les mots, au moment voulu. */
-async function mockLive(page: Page) {
-  const state: { server: WebSocketRoute | null; setup: Record<string, unknown> | null; audio: number; ended: boolean } = {
-    server: null,
-    setup: null,
-    audio: 0,
-    ended: false,
-  };
-  await page.routeWebSocket(/BidiGenerateContent/, (ws) => {
-    state.server = ws;
-    ws.onMessage((raw) => {
-      const msg = JSON.parse(String(raw)) as {
-        setup?: Record<string, unknown>;
-        realtimeInput?: { audio?: unknown; audioStreamEnd?: boolean };
-      };
-      if (msg.setup) {
-        state.setup = msg.setup;
-        ws.send(JSON.stringify({ setupComplete: {} }));
-      } else if (msg.realtimeInput?.audio) {
-        state.audio += 1;
-      } else if (msg.realtimeInput?.audioStreamEnd) {
-        state.ended = true;
-        ws.send(JSON.stringify({ serverContent: { turnComplete: true } }));
-      }
-    });
-  });
-  const say = (serverContent: Record<string, unknown>) => state.server?.send(JSON.stringify({ serverContent }));
-  return { state, say };
-}
+import { expect, test, type Page } from '@playwright/test';
+import { FAKE_KEY, finishOnboarding, mockGemini, mockLive } from './helpers';
 
 async function caretAt(page: Page, where: 'end' | number) {
   await page.evaluate((pos) => {
@@ -58,8 +28,7 @@ test('dictée en direct : le texte s’écrit pendant qu’on parle, se corrige 
   await card.getByLabel('Ta clé').fill(FAKE_KEY);
   await card.getByRole('button', { name: 'Tester et enregistrer' }).click();
   await expect(card.getByText('Prête ••••WXYZ')).toBeVisible();
-  await page.getByRole('link', { name: 'Retour' }).click();
-  await page.getByRole('navigation', { name: 'Onglets' }).getByRole('link', { name: 'Journal' }).click();
+  await page.getByRole('link', { name: 'Banc d’essai de la dictée' }).click();
 
   const editor = page.getByTestId('editeur-dictee');
   await page.getByRole('button', { name: 'Démarrer la dictée' }).click();
@@ -105,7 +74,8 @@ test('dictée en direct : le texte s’écrit pendant qu’on parle, se corrige 
 
 test('dictée : sans clé Gemini, l’app propose les réglages', async ({ page }) => {
   await finishOnboarding(page);
-  await page.getByRole('navigation', { name: 'Onglets' }).getByRole('link', { name: 'Journal' }).click();
+  await page.getByRole('link', { name: 'Réglages' }).click();
+  await page.getByRole('link', { name: 'Banc d’essai de la dictée' }).click();
   await expect(page.getByText('Ajoute ta clé Gemini gratuite pour ce moteur.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Démarrer la dictée' })).toBeDisabled();
 });
@@ -121,8 +91,7 @@ test('dictée : clé refusée par le service en direct, message clair', async ({
   await card.getByLabel('Ta clé').fill(FAKE_KEY);
   await card.getByRole('button', { name: 'Tester et enregistrer' }).click();
   await expect(card.getByText('Prête ••••WXYZ')).toBeVisible();
-  await page.getByRole('link', { name: 'Retour' }).click();
-  await page.getByRole('navigation', { name: 'Onglets' }).getByRole('link', { name: 'Journal' }).click();
+  await page.getByRole('link', { name: 'Banc d’essai de la dictée' }).click();
   await page.getByRole('button', { name: 'Démarrer la dictée' }).click();
   await expect(page.getByText('Ta clé Gemini est refusée pour la dictée en direct.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Démarrer la dictée' })).toBeEnabled();

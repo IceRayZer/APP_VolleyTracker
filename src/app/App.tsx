@@ -12,6 +12,7 @@ const loaders: Record<Route, () => Promise<{ default: () => React.JSX.Element }>
   programme: () => import('../screens/Programme'),
   bibliotheque: () => import('../screens/Bibliotheque'),
   reglages: () => import('../screens/Reglages'),
+  banc: () => import('../screens/Banc'),
 };
 const screens = Object.fromEntries(
   Object.entries(loaders).map(([route, load]) => [route, lazy(load)]),
@@ -31,6 +32,7 @@ const TITLES: Record<Route, string> = {
   programme: 'Programme',
   bibliotheque: 'Bibliothèque',
   reglages: 'Réglages',
+  banc: 'Banc d’essai',
 };
 
 function useApplyAppearance() {

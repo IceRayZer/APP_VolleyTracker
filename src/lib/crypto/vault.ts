@@ -27,8 +27,11 @@ const enc = new TextEncoder();
 const dec = new TextDecoder();
 
 export function toBase64(bytes: Uint8Array): string {
+  // Par paquets : rapide même pour un enregistrement de plusieurs mégaoctets.
   let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
   return btoa(bin);
 }
 

@@ -47,6 +47,21 @@
   --vt-ok-soft: rgb(95 211 154 / 0.14);
   --vt-danger: #ff8a80;
   --vt-danger-soft: rgb(255 138 128 / 0.14);
+  --vt-warn: #ffbe8f;
+  --vt-warn-soft: rgb(255 150 80 / 0.16);
+  /* Étiquettes du journal, comme dans la maquette validée. */
+  --vt-tag-pos: #8fe5ba;
+  --vt-tag-pos-bg: rgb(95 211 154 / 0.16);
+  --vt-tag-work: #ffbe8f;
+  --vt-tag-work-bg: rgb(255 150 80 / 0.16);
+  --vt-tag-critic: #ffadad;
+  --vt-tag-critic-bg: rgb(255 138 128 / 0.16);
+  --vt-tag-advice: #9ccfff;
+  --vt-tag-advice-bg: rgb(108 184 255 / 0.16);
+  --vt-tag-question: #cbb9ff;
+  --vt-tag-question-bg: rgb(160 130 255 / 0.18);
+  --vt-tag-claim: #c4cddc;
+  --vt-tag-claim-bg: #1e2d4a;
 }
 
 [data-theme='light'] {
@@ -72,6 +87,20 @@
   --vt-ok-soft: rgb(28 122 76 / 0.1);
   --vt-danger: #b3261e;
   --vt-danger-soft: rgb(179 38 30 / 0.08);
+  --vt-warn: #8f4300;
+  --vt-warn-soft: rgb(230 120 30 / 0.14);
+  --vt-tag-pos: #17673f;
+  --vt-tag-pos-bg: rgb(28 122 76 / 0.12);
+  --vt-tag-work: #8f4300;
+  --vt-tag-work-bg: rgb(230 120 30 / 0.14);
+  --vt-tag-critic: #a3231b;
+  --vt-tag-critic-bg: rgb(179 38 30 / 0.1);
+  --vt-tag-advice: #185a9e;
+  --vt-tag-advice-bg: rgb(31 111 194 / 0.12);
+  --vt-tag-question: #5a3cae;
+  --vt-tag-question-bg: rgb(110 80 200 / 0.12);
+  --vt-tag-claim: #2e3b54;
+  --vt-tag-claim-bg: #e9eef6;
 }
 
 @theme inline {
@@ -96,6 +125,8 @@
   --color-ok-soft: var(--vt-ok-soft);
   --color-danger: var(--vt-danger);
   --color-danger-soft: var(--vt-danger-soft);
+  --color-warn: var(--vt-warn);
+  --color-warn-soft: var(--vt-warn-soft);
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
 }
@@ -170,4 +201,30 @@ textarea {
   content: attr(data-placeholder);
   color: var(--vt-faint);
   pointer-events: none;
+}
+
+/* Étiquettes des notes : couleur selon le sens (réussite, à travailler, critique, conseil, question). */
+.vt-tag-pos {
+  background: var(--vt-tag-pos-bg);
+  color: var(--vt-tag-pos);
+}
+.vt-tag-work {
+  background: var(--vt-tag-work-bg);
+  color: var(--vt-tag-work);
+}
+.vt-tag-critic {
+  background: var(--vt-tag-critic-bg);
+  color: var(--vt-tag-critic);
+}
+.vt-tag-advice {
+  background: var(--vt-tag-advice-bg);
+  color: var(--vt-tag-advice);
+}
+.vt-tag-question {
+  background: var(--vt-tag-question-bg);
+  color: var(--vt-tag-question);
+}
+.vt-tag-claim {
+  background: var(--vt-tag-claim-bg);
+  color: var(--vt-tag-claim);
 }

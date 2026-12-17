@@ -33,20 +33,42 @@ function today(): string {
 const roundButton =
   'flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-text hover:bg-surface-2';
 
-export function Header({ title, back, backTo }: { title: string; back?: boolean; backTo?: Route }) {
+export function Header({
+  title,
+  back,
+  backTo,
+  onBack,
+  subtitle,
+}: {
+  title: string;
+  back?: boolean;
+  backTo?: Route;
+  /** Retour géré par l'écran (par exemple pour confirmer l'abandon d'une note). */
+  onBack?: () => void;
+  /** Ligne au-dessus du titre (la date du jour par défaut). */
+  subtitle?: string;
+}) {
   const previous = useObservable(lastTab);
   const target = backTo ?? previous;
   return (
     <header className="pt-safe">
       <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-5 pt-5 pb-3">
         <div className="flex min-w-0 items-center gap-3">
-          {back ? (
+          {back && onBack ? (
+            <button type="button" aria-label="Retour" className={roundButton} onClick={onBack}>
+              <BackIcon size={20} />
+            </button>
+          ) : back ? (
             <a href={href(target)} aria-label="Retour" className={roundButton}>
               <BackIcon size={20} />
             </a>
           ) : null}
           <div className="flex min-w-0 flex-col gap-0.5">
-            {!back ? <span className="text-[13px] text-muted">{today()}</span> : null}
+            {subtitle !== undefined ? (
+              <span className="text-[13px] text-muted">{subtitle}</span>
+            ) : !back ? (
+              <span className="text-[13px] text-muted">{today()}</span>
+            ) : null}
             <h1 className="m-0 truncate font-display text-[28px] leading-tight font-bold">{title}</h1>
           </div>
         </div>
@@ -160,7 +182,10 @@ export function Screen({
   route,
   back,
   backTo,
+  onBack,
+  subtitle,
   showAI = true,
+  banners = true,
   children,
   footer,
 }: {
@@ -168,17 +193,27 @@ export function Screen({
   route: Route;
   back?: boolean;
   backTo?: Route;
+  onBack?: () => void;
+  subtitle?: string;
   showAI?: boolean;
+  /** Faux si l'écran affiche lui-même l'état du réseau et de l'IA. */
+  banners?: boolean;
   children: ReactNode;
   /** Barre d'actions fixe au-dessus des onglets, à portée de pouce. */
   footer?: ReactNode;
 }) {
   return (
     <div className="flex h-full flex-col">
-      <Header title={title} back={back ?? false} {...(backTo ? { backTo } : {})} />
+      <Header
+        title={title}
+        back={back ?? false}
+        {...(backTo ? { backTo } : {})}
+        {...(onBack ? { onBack } : {})}
+        {...(subtitle !== undefined ? { subtitle } : {})}
+      />
       <main id="contenu" className="vt-scroll flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-5 pt-1 pb-6">
-          <StatusBanners showAI={showAI} />
+          {banners ? <StatusBanners showAI={showAI} /> : null}
           {children}
         </div>
       </main>

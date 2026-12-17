@@ -276,15 +276,18 @@ async function startSession(deps: GeminiLiveDeps, h: DictationHandlers): Promise
     return conn;
   }
 
-  const mic = await deps.mic((pcm) => {
-    const b64 = toBase64(new Uint8Array(pcm));
-    if (current?.ready && current.ws.readyState === 1) {
-      sendAudio(current, b64);
-    } else {
-      pending.push(b64);
-      if (pending.length > MAX_PENDING_CHUNKS) pending.shift();
-    }
-  });
+  const mic = await deps.mic(
+    (pcm) => {
+      const b64 = toBase64(new Uint8Array(pcm));
+      if (current?.ready && current.ws.readyState === 1) {
+        sendAudio(current, b64);
+      } else {
+        pending.push(b64);
+        if (pending.length > MAX_PENDING_CHUNKS) pending.shift();
+      }
+    },
+    h.onStream ? { onStream: (stream) => h.onStream?.(stream) } : undefined,
+  );
 
   open();
 

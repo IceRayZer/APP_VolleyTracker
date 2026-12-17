@@ -10,16 +10,24 @@ export interface MicCapture {
   stop(): Promise<void>;
 }
 
-export type MicFactory = (onChunk: (pcm: ArrayBuffer) => void) => Promise<MicCapture>;
+export interface MicOptions {
+  /**
+   * Reçoit le flux du micro dès qu'il est ouvert : le Journal s'en sert pour garder l'audio
+   * d'origine (même flux, donc une seule demande d'accès au micro, y compris sur iPhone).
+   */
+  onStream?: (stream: MediaStream) => void;
+}
 
-const AUDIO_CONSTRAINTS: MediaTrackConstraints = {
+export type MicFactory = (onChunk: (pcm: ArrayBuffer) => void, opts?: MicOptions) => Promise<MicCapture>;
+
+export const AUDIO_CONSTRAINTS: MediaTrackConstraints = {
   channelCount: 1,
   echoCancellation: true,
   noiseSuppression: true,
   autoGainControl: true,
 };
 
-export const startMic: MicFactory = async (onChunk) => {
+export const startMic: MicFactory = async (onChunk, opts) => {
   if (!navigator.mediaDevices?.getUserMedia || typeof AudioWorkletNode === 'undefined') {
     throw new DictationError('unsupported', 'Ce navigateur ne permet pas d’enregistrer le micro.');
   }
@@ -36,6 +44,7 @@ export const startMic: MicFactory = async (onChunk) => {
     }
     throw new DictationError('unsupported', 'Micro introuvable ou indisponible.', name || String(err));
   }
+  opts?.onStream?.(stream);
   let source: MediaStreamAudioSourceNode;
   try {
     source = ctx.createMediaStreamSource(stream);
