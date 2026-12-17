@@ -25,6 +25,7 @@ const ECRANS: Array<[string, string]> = [
   ['Fiche', `./#/bibliotheque/fiche/${FICHE.id}`],
   ['Terrain', './#/bibliotheque/terrain'],
   ['Réglages', './#/reglages'],
+  ['Synthèse mois (exemple)', './#/synthese/exemple/mois'],
 ];
 
 async function auditer(page: Page, nom: string): Promise<string[]> {

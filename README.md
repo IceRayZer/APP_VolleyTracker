@@ -4,19 +4,33 @@ Ton carnet de bord et ton coach de volley, dans ta poche : notes de séance à l
 
 **Ouvrir l'app : https://icerayzer.github.io/APP_VolleyTracker/**
 
-C'est une application web installable (PWA) : gratuite, sans compte, sans serveur. Tes données restent dans le navigateur de ton appareil.
+<img src="docs/qr-app.svg" width="160" height="160" alt="QR code qui ouvre l'app">
 
-## L'installer en 3 gestes
+C'est une application web installable (PWA) : gratuite, sans compte, sans serveur, sans publicité. Ton suivi reste dans le navigateur de ton appareil.
 
-| Appareil | Geste |
-| --- | --- |
-| Android (Chrome) | Ouvrir le lien, puis menu ⋮ et « Installer l'application » |
-| iPhone (Safari) | Ouvrir le lien, toucher Partager, puis « Sur l'écran d'accueil » |
-| Ordinateur (Chrome, Edge) | Ouvrir le lien, puis l'icône d'installation dans la barre d'adresse |
+## Pour commencer, en 3 étapes
+
+1. **Ouvre le lien** sur ton téléphone, ou scanne le QR code ci-dessus avec son appareil photo.
+2. **Installe l'app** :
+
+   | Appareil | Geste |
+   | --- | --- |
+   | Android (Chrome) | menu ⋮, puis « Installer l'application » |
+   | iPhone (Safari) | Partager, puis « Sur l'écran d'accueil » |
+   | Ordinateur (Chrome, Edge) | l'icône d'installation dans la barre d'adresse |
+
+3. **Active l'IA gratuite** (facultatif) : l'accueil de l'app te guide pour créer ta propre clé Google AI Studio en 2 minutes, avec un compte Google, sans carte bancaire. Google la réserve aux 18 ans et plus. Sans clé, l'app marche en mode sans IA.
 
 Une fois installée, l'app a son icône, s'ouvre en plein écran et marche en mode avion. Les mises à jour arrivent toutes seules : un bandeau « Nouvelle version disponible » propose de recharger.
 
 Sur iPhone, installe l'app avant d'y mettre ton journal : Safari peut effacer les données d'un site qui n'est pas sur l'écran d'accueil.
+
+## Chacun son suivi
+
+- **Ton journal est à toi.** Il reste sur ton appareil : la personne qui t'a envoyé le lien ne le voit pas, et il n'y a ni compte ni serveur à gérer. Seul ce que l'IA doit traiter part vers le service de ta clé (Google, ou Groq en secours) : ta dictée, tes notes à analyser, tes questions au Coach, le bilan de ta Synthèse à mettre en mots. Et si tu actives la synchronisation, une copie chiffrée va dans ton propre compte GitHub.
+- **Inviter quelqu'un** : Réglages → Inviter un ami. Le lien de l'app, à envoyer ou à faire scanner ; ton ami crée sa propre clé.
+- **Montrer ta progression** : Synthèse → Semaine ou Mois → « Partager mon récap ». Une image (jours de volley, ce qui a marché, ce qui a coincé, ta priorité), que tu vois avant de l'envoyer. Le texte de tes notes n'y est jamais.
+- **Changer de téléphone** : un fichier de sauvegarde chiffré (Réglages → Mes données).
 
 ## L'IA, gratuite
 
@@ -25,6 +39,7 @@ L'IA utilise **ta propre clé gratuite** Google AI Studio (compte Google, pas de
 - La clé reste sur ton appareil, n'entre dans aucune sauvegarde et n'est envoyée qu'au service IA.
 - Tu peux la protéger par un code d'au moins 6 caractères : elle est alors chiffrée (PBKDF2-SHA256, 600 000 itérations, puis AES-GCM).
 - Sans clé, ou quand les quotas gratuits sont épuisés, l'app reste utilisable en mode sans IA.
+- En Europe (Union européenne, Suisse, Royaume-Uni), Google applique aussi à son offre gratuite les règles de son offre payante : ce que l'app lui envoie ne sert pas à améliorer ses produits ([conditions du 23 mars 2026](https://ai.google.dev/gemini-api/terms)). Ailleurs, l'offre gratuite peut servir à les améliorer et être relue par des personnes.
 
 ## Tes données, et leur sauvegarde
 
@@ -103,7 +118,7 @@ Détails et règles : [docs/programme.md](docs/programme.md).
 | 10 | Synthèse : priorité n°1 en une phrase chiffrée, forces, points à travailler avec leur tendance, ce qu'on te dit, questions ouvertes, santé, mental ; chaque point avec ses preuves ; récaps de la semaine, du mois et de la saison ; mise en mots par l'IA ; exemple sur un journal fictif | ✅ (à juger sur 2 semaines de ton journal) |
 | 11 | Programme : séance du jour selon le lieu, le temps et le but (chaque exercice dit pourquoi il est là), semaine planifiée autour de tes jours de volley, chantiers avec critère de réussite et progression, favoris et « Pas pour moi », difficulté notée en un geste qui ajuste la suite, garde-fous (douleur, veille de match, grosse semaine) | ✅ (à juger en suivant une semaine complète) |
 | 12 | Sauvegarde envoyée par le menu Partager, synchronisation chiffrée entre tes appareils par un Gist privé (option), rappels à l'ouverture, séances de la semaine dans ton agenda, accessibilité WCAG AA vérifiée sur chaque écran, format iPhone dans les tests | ✅ (essais sur Android, iPhone et ordinateur : [docs/essais-appareils.md](docs/essais-appareils.md)) |
-| 13 | Ouverture aux amis | en cours |
+| 13 | Ouverture aux amis : cette page en 3 étapes, « Inviter un ami » (lien et QR code), « Partager mon récap » en image, accueil d'un nouvel arrivant | ✅ |
 
 ## Pour les développeurs
 
@@ -141,6 +156,7 @@ src/
   lib/backup/   sauvegarde chiffrée (.vtbak) et restauration par fusion
   lib/sync/     synchronisation par un Gist privé : client GitHub, découpage, fusion, déclencheurs
   lib/rappels/  rappels à l'ouverture (séance du jour, bilan, chantier, semaine, sauvegarde)
+  lib/partage/  inviter un ami (lien, QR code) et image du récap à partager
   lib/crypto/   chiffrement WebCrypto (verrou de la clé, sauvegardes)
   lib/log/      journal technique local et rapport de débogage
 scripts/base/   fabrication de la base de connaissances : sources, sélection, consignes de l'IA, contrôle, lots reprenables

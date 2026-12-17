@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ROADMAP } from '../app/roadmap';
 import { href, navigate, useSubPath } from '../app/router';
 import { BackupCard } from '../components/BackupCard';
+import { InviterCard } from '../components/InviterCard';
 import { SyncCard } from '../components/SyncCard';
 import { InstallCard } from '../components/InstallCard';
 import { KeyCard } from '../components/KeyCard';
@@ -375,6 +376,11 @@ export default function Reglages() {
         </Card>
         <Card>
           <SyncCard />
+        </Card>
+      </Section>
+      <Section title="Inviter un ami" id="reglages-inviter">
+        <Card>
+          <InviterCard />
         </Card>
       </Section>
       <Section title="Appareil et stockage">

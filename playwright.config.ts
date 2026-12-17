@@ -26,7 +26,7 @@ export default defineConfig({
     {
       name: 'iphone',
       use: { ...devices['iPhone SE (3rd gen)'], browserName: 'chromium' },
-      testMatch: /(socle|accessibilite|donnees|synchro|programme)\.spec\.ts/,
+      testMatch: /(socle|accessibilite|donnees|synchro|programme|amis)\.spec\.ts/,
     },
   ],
   webServer: {

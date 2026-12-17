@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { href, useSubPath } from '../app/router';
 import { ChampDicte } from '../components/ChampDicte';
+import { PartageRecap } from '../components/PartageRecap';
 import { CourbeMental } from '../components/graphes/CourbeMental';
 import { FriseSaison, niveau } from '../components/graphes/FriseSaison';
 import { AlertIcon, BackIcon, ChevronIcon, SparkIcon } from '../components/icons';
@@ -468,6 +469,7 @@ function VueSemaine({ notes, seances, today, ia }: { notes: Note[]; seances: Sea
       <Navigation libelle={decalage === 0 ? 'Cette semaine' : `Semaine du ${fmt(du)} au ${fmt(au)}`} avant={() => setDecalage((d) => d + 1)} apres={() => setDecalage((d) => Math.max(0, d - 1))} peutAvancer={decalage > 0} />
       <Tuiles r={r} />
       <Lignes lignes={lignesIA ?? lignesRecapSemaine(r)} ia={Boolean(lignesIA)} />
+      {r.notes > 0 ? <PartageRecap r={r} periode="semaine" /> : null}
     </>
   );
 }
@@ -486,6 +488,7 @@ function VueMois({ notes, seances, today, resolus }: { notes: Note[]; seances: S
       <Navigation libelle={nom} avant={() => setDecalage((x) => x + 1)} apres={() => setDecalage((x) => Math.max(0, x - 1))} peutAvancer={decalage > 0} />
       <Tuiles r={r} />
       <Lignes lignes={lignesRecapSemaine(r, 'mois')} ia={false} />
+      {r.notes > 0 ? <PartageRecap r={r} periode="mois" /> : null}
       {r.evolution.length ? (
         <Bloc titre="Progression par sujet">
           <p className="m-0 text-sm text-muted">Le mois d’avant, puis ce mois-ci : bleu quand c’est plutôt réussi, rouge quand c’est plutôt difficile.</p>
