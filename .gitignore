@@ -8,3 +8,6 @@ playwright-report/
 .DS_Store
 .env
 .env.*
+
+# Téléchargements des scripts de la base de connaissances (documents protégés : jamais versionnés)
+.cache/
