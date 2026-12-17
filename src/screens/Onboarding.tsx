@@ -113,8 +113,8 @@ export default function Onboarding() {
               <div className="flex flex-col gap-3">
                 <h1 className="m-0 font-display text-[28px] leading-tight font-bold">Active l’IA gratuite</h1>
                 <p className="m-0 text-[16px] leading-relaxed text-soft">
-                  Deux minutes, avec ton compte Google, sans carte bancaire. Tu peux aussi le faire plus tard : l’app
-                  marche sans.
+                  Deux minutes, avec ton compte Google (18 ans et plus), sans carte bancaire. Tu peux aussi le faire plus
+                  tard : l’app marche sans.
                 </p>
               </div>
               <Card>
@@ -142,11 +142,22 @@ export default function Onboarding() {
                 </p>
               </div>
               <Card tone="raised">
-                <span className="text-sm font-semibold text-accent-text">Où en est l’app</span>
-                <p className="m-0 text-[15px] leading-relaxed text-soft">
-                  Le socle est en place (installation, hors ligne, clé IA). La dictée en direct est à l’essai dans
-                  l’onglet Journal : le Journal de bord complet arrive ensuite.
-                </p>
+                <span className="text-sm font-semibold text-accent-text">Par où commencer</span>
+                <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px] leading-relaxed text-soft">
+                  <li>
+                    <strong className="text-text">Programme</strong> : coche tes jours de volley, ta semaine se prépare autour.
+                  </li>
+                  <li>
+                    <strong className="text-text">Journal</strong> : après chaque séance, deux minutes à la voix sur ce qui a marché ou coincé.
+                  </li>
+                  <li>
+                    <strong className="text-text">Synthèse</strong> : au fil des notes, ta priorité du moment et ta progression.
+                  </li>
+                  <li>
+                    <strong className="text-text">Coach</strong> : une question, une séance, un point de règle, quand tu veux.
+                  </li>
+                </ul>
+                <p className="m-0 text-sm leading-snug text-muted">Ton suivi reste sur cet appareil : pense à le sauvegarder de temps en temps (Réglages, Mes données).</p>
               </Card>
             </>
           ) : null}

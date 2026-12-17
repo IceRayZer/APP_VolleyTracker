@@ -8,6 +8,7 @@ import type { ResultatLot, Statut } from './lot';
 const STATUTS: Record<Statut, string> = {
   generee: 'générée',
   inchangee: 'inchangée',
+  reprise: 'reprise d’un autre lot',
   refusee: 'refusée',
   reportee: 'reportée',
   'sans-materiau': 'sans source disponible',
@@ -19,14 +20,14 @@ function cellule(text: string): string {
 }
 
 export function compter(resultat: ResultatLot): Record<Statut, number> {
-  const out: Record<Statut, number> = { generee: 0, inchangee: 0, refusee: 0, reportee: 0, 'sans-materiau': 0, 'a-blanc': 0 };
+  const out: Record<Statut, number> = { generee: 0, inchangee: 0, reprise: 0, refusee: 0, reportee: 0, 'sans-materiau': 0, 'a-blanc': 0 };
   for (const e of resultat.elements) out[e.statut] += 1;
   return out;
 }
 
 export function resume(resultat: ResultatLot): string {
   const n = compter(resultat);
-  const parts = (Object.keys(n) as Statut[]).filter((s) => n[s] > 0).map((s) => `${n[s]} ${STATUTS[s]}${n[s] > 1 && s !== 'a-blanc' && s !== 'sans-materiau' ? 's' : ''}`);
+  const parts = (Object.keys(n) as Statut[]).filter((s) => n[s] > 0).map((s) => `${n[s]} ${STATUTS[s]}${n[s] > 1 && s !== 'a-blanc' && s !== 'sans-materiau' && s !== 'reprise' ? 's' : ''}`);
   return `${resultat.pack.fiches.length} fiches dans le pack (${parts.join(', ')}).${resultat.arret ? ` Arrêt avant la fin : ${resultat.arret}` : ''}`;
 }
 

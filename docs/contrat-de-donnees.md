@@ -8,14 +8,14 @@ Tout est dans la base du navigateur (IndexedDB, nommée `volleytracker`), sur to
 
 | Table | Contenu | Clé |
 | --- | --- | --- |
-| `kv` | Réglages, profil, essais de dictée, relecture du jeu de validation (`relecture-base`), verrou des clés, date de la dernière sauvegarde | `key` |
-| `secrets` | Clés IA (en clair, ou chiffrées par le verrou) | `id` |
+| `kv` | Réglages, profil de joueur (`profil`), conversation avec le Coach (`coach`, 40 derniers échanges), essais de dictée, relecture du jeu de validation (`relecture-base`), verrou des clés, date de la dernière sauvegarde ; propres à l'appareil et jamais sauvegardés : état de la synchronisation (`synchro`), rappels écartés (`rappels-vus`) | `key` |
+| `secrets` | Clés IA, jeton GitHub (`github`) et phrase de synchronisation (`sync`), en clair ou chiffrés par le verrou | `id` |
 | `logs` | Journal technique (500 lignes au plus) | auto |
 | `notes` | Notes du journal : texte, dictée, analyse, étiquettes | `id` (`n_…`) |
 | `media` | Audios des notes et photos épinglées | `id` (`m_…`) |
 | `fichesPerso` | Fiches créées à partir de ce que ton coach t'a montré | `id` (`fp_…`) |
-| `ficheUser` | Ce que tu ajoutes à une fiche : favori, photos, liens, remarque, copie | `ficheId` |
-| `chantiers` | Points à travailler, avec critère de réussite et preuves | `id` (`c_…`) |
+| `ficheUser` | Ce que tu ajoutes à une fiche : favori, « Pas pour moi », photos, liens, remarque, copie | `ficheId` |
+| `chantiers` | Points à travailler, avec critère de réussite, preuves et dernier point d'étape | `id` (`c_…`) |
 | `seances` | Séances prévues ou faites, exercice par exercice | `id` (`s_…`) |
 | `programmes` | Programme de la semaine | `id` (`p_…`) |
 | `jobs` | File d'attente des tâches IA | `id` (`j_…`) |
@@ -30,7 +30,8 @@ Les schémas exacts (Zod) sont dans `src/lib/data/schemas.ts`, et leur version J
 - **Suppression douce** : supprimer pose `deletedAt` au lieu d'effacer, pour que la suppression se propage quand on fusionne deux appareils.
 - **Lecture tolérante** : un élément qui ne respecte plus le contrat n'est jamais effacé. Il est laissé de côté à l'affichage et signalé dans le journal technique (vérification au démarrage).
 - **Listes fermées** (sujets, étiquettes, postes, matériel…) : on ajoute des valeurs, on n'en retire jamais. Une valeur inconnue retombe sur une valeur sûre (`autre`, `affirmation`…) au lieu de faire planter l'écran.
-- **Clés IA** : jamais dans une sauvegarde, jamais dans le journal technique.
+- **Clés IA, jeton GitHub et phrase de synchronisation** : jamais dans une sauvegarde, jamais dans le journal technique.
+- **Copie de synchronisation** (Gist) : la même sauvegarde chiffrée, sans les médias, sans les réglages propres à l'appareil (`settings`, `banc-dictee`) ni la table `jobs`. Voir [sauvegarde-et-synchro.md](sauvegarde-et-synchro.md).
 
 ## Vocabulaire commun
 
@@ -102,7 +103,7 @@ Si une version plus récente de l'app s'ouvre dans un autre onglet, l'ancien ong
 
 ## Sauvegarde (fichier .vtbak)
 
-Dans **Réglages → Mes données**. Le fichier contient les notes, audios, photos, fiches perso, favoris, chantiers, séances, programmes, tâches en attente, réglages, profil, essais de dictée et ta relecture des fiches. Jamais les clés IA, le verrou ni le journal technique.
+Dans **Réglages → Mes données**. Le fichier contient les notes, audios, photos, fiches perso, favoris, chantiers, séances, programmes, tâches en attente, réglages, profil, conversation avec le Coach, essais de dictée et ta relecture des fiches. Jamais les clés IA, le verrou ni le journal technique.
 
 ```
 « VTBK » | format (1 octet) | taille de l'en-tête (4 octets) | en-tête JSON | contenu chiffré

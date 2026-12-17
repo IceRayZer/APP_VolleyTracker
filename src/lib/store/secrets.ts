@@ -9,11 +9,12 @@ import {
   type SealedBox,
 } from '../crypto/vault';
 import { log } from '../log/techlog';
-import { db, type ProviderId, type SecretRecord } from './db';
+import { db, type SecretId, type SecretRecord } from './db';
 import { observable, useObservable } from './observable';
 
 /**
- * Clés IA de l'utilisateur. Elles restent sur l'appareil et ne vont jamais dans une sauvegarde.
+ * Clés IA de l'utilisateur, jeton GitHub et phrase de la synchronisation. Ils restent sur
+ * l'appareil et ne vont jamais dans une sauvegarde.
  * Verrou facultatif : un code d'au moins 6 caractères chiffre les clés ; elles n'existent
  * alors en clair qu'en mémoire, tant que l'app est ouverte.
  */
@@ -24,7 +25,7 @@ export interface SecretsSnapshot {
   loaded: boolean;
   lockEnabled: boolean;
   unlocked: boolean;
-  keys: Record<ProviderId, { state: KeyState; hint?: string }>;
+  keys: Record<SecretId, { state: KeyState; hint?: string }>;
 }
 
 const VERIFIER_TEXT = 'volleytracker-vault-v1';
@@ -34,13 +35,13 @@ const empty: SecretsSnapshot = {
   loaded: false,
   lockEnabled: false,
   unlocked: false,
-  keys: { gemini: { state: 'absent' }, groq: { state: 'absent' } },
+  keys: { gemini: { state: 'absent' }, groq: { state: 'absent' }, github: { state: 'absent' }, sync: { state: 'absent' } },
 };
 
 export const secretsStore = observable<SecretsSnapshot>(empty);
 
 /** Clés en clair, en mémoire seulement. */
-const memory = new Map<ProviderId, string>();
+const memory = new Map<SecretId, string>();
 let vaultKey: CryptoKey | null = null;
 
 export class SecretsError extends Error {
@@ -63,6 +64,8 @@ async function refresh(): Promise<void> {
   const keys: SecretsSnapshot['keys'] = {
     gemini: { state: 'absent' },
     groq: { state: 'absent' },
+    github: { state: 'absent' },
+    sync: { state: 'absent' },
   };
   for (const row of rows) {
     const available = row.mode === 'plain' || memory.has(row.id);
@@ -80,7 +83,7 @@ export async function loadSecrets(): Promise<void> {
 }
 
 /** La clé en clair si elle est disponible (enregistrée sans verrou, ou verrou ouvert). */
-export function getKey(provider: ProviderId): string | null {
+export function getKey(provider: SecretId): string | null {
   return memory.get(provider) ?? null;
 }
 
@@ -88,7 +91,7 @@ function hintOf(value: string): string {
   return value.slice(-4);
 }
 
-export async function saveKey(provider: ProviderId, rawValue: string): Promise<void> {
+export async function saveKey(provider: SecretId, rawValue: string): Promise<void> {
   const value = rawValue.trim();
   if (!value) throw new SecretsError('empty-key', 'La clé est vide.');
   const vault = await readVault();
@@ -111,7 +114,7 @@ export async function saveKey(provider: ProviderId, rawValue: string): Promise<v
   await refresh();
 }
 
-export async function deleteKey(provider: ProviderId): Promise<void> {
+export async function deleteKey(provider: SecretId): Promise<void> {
   await db.secrets.delete(provider);
   memory.delete(provider);
   void log('info', 'cles', `Clé ${provider} supprimée`);

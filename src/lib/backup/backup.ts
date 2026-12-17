@@ -14,6 +14,7 @@ import {
 import { isoDay } from '../data/dates';
 import { profilSchema, TABLE_SCHEMAS, type DataTable, type Job } from '../data/schemas';
 import { relectureSchema } from '../base/relecture';
+import { coachHistoriqueStrictSchema } from '../coach/schemas';
 import { trialSchema } from '../dictation/bench';
 import { log } from '../log/techlog';
 import { db as defaultDb, VolleyDB, type KVRecord } from '../store/db';
@@ -54,6 +55,7 @@ const KV_VALIDATORS: Record<string, z.ZodType> = {
   profil: profilSchema,
   'banc-dictee': z.array(trialSchema),
   'relecture-base': relectureSchema,
+  coach: coachHistoriqueStrictSchema,
 };
 export const BACKUP_KV_KEYS = Object.keys(KV_VALIDATORS);
 
@@ -99,6 +101,40 @@ export interface ExportResult {
   fileName: string;
   bytes: number;
   counts: DataCounts;
+  /** Empreinte du contenu (sans dates d'export) : deux appareils à jour ont la même. */
+  empreinte: string;
+}
+
+/** Réglages propres à un appareil, qui ne voyagent pas avec la synchronisation. */
+export const KV_PROPRES_A_L_APPAREIL = ['settings', 'banc-dictee'];
+
+/** JSON aux clés triées : le même contenu donne toujours le même texte. */
+export function jsonStable(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(jsonStable).join(',')}]`;
+  if (v && typeof v === 'object' && !(v instanceof Blob)) {
+    return `{${Object.keys(v)
+      .filter((k) => (v as Record<string, unknown>)[k] !== undefined)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${jsonStable((v as Record<string, unknown>)[k])}`)
+      .join(',')}}`;
+  }
+  return JSON.stringify(v) ?? 'null';
+}
+
+async function sha256(texte: string): Promise<string> {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export interface OptionsExport {
+  iterations?: number;
+  now?: number;
+  target?: VolleyDB;
+  /**
+   * Pour la synchronisation : sans audios ni photos (trop lourds), sans tâches en attente (propres à
+   * l'appareil) ni réglages de l'appareil, et sans compter comme une sauvegarde.
+   */
+  pourSynchro?: boolean;
 }
 
 export interface TableSummary {
@@ -150,21 +186,21 @@ export function backupFileName(now = Date.now()): string {
   return `volleytracker-sauvegarde-${isoDay(now)}${FILE_EXTENSION}`;
 }
 
-export async function exportBackup(
-  passphrase: string,
-  opts: { iterations?: number; now?: number; target?: VolleyDB } = {},
-): Promise<ExportResult> {
+export async function exportBackup(passphrase: string, opts: OptionsExport = {}): Promise<ExportResult> {
   checkPassphrase(passphrase);
   const target = opts.target ?? defaultDb;
   const now = opts.now ?? Date.now();
   const dbVersion = target.verno;
+  const synchro = opts.pourSynchro === true;
+  const tablesVoulues = synchro ? RECORD_TABLES.filter((t) => t !== 'jobs') : RECORD_TABLES;
+  const kvVoulues = synchro ? BACKUP_KV_KEYS.filter((k) => !KV_PROPRES_A_L_APPAREIL.includes(k)) : BACKUP_KV_KEYS;
 
   // Lecture d'un seul tenant, puis conversion des fichiers hors transaction.
   const snapshot = await target.transaction('r', [target.kv, target.media, ...RECORD_TABLES.map((t) => target.table(t))], async () => {
     const tables: Record<string, unknown[]> = {};
-    for (const t of RECORD_TABLES) tables[t] = await target.table(t).toArray();
-    const kv = (await target.kv.bulkGet(BACKUP_KV_KEYS)).filter((r): r is KVRecord => r !== undefined);
-    const media = await target.media.toArray();
+    for (const t of tablesVoulues) tables[t] = await target.table(t).toArray();
+    const kv = (await target.kv.bulkGet(kvVoulues)).filter((r): r is KVRecord => r !== undefined);
+    const media = synchro ? [] : await target.media.toArray();
     return { tables, kv, media };
   });
 
@@ -206,13 +242,25 @@ export async function exportBackup(
   const file = packFile(headerBytes, ciphertext);
 
   const counts = await countData(target);
-  await target.kv.put({ key: LAST_BACKUP_KEY, value: { at: now, bytes: file.byteLength, counts }, updatedAt: now });
-  void log('info', 'sauvegarde', `Sauvegarde créée (${file.byteLength} octets, ${counts.notes} notes)`);
+  if (!synchro) {
+    await target.kv.put({ key: LAST_BACKUP_KEY, value: { at: now, bytes: file.byteLength, counts }, updatedAt: now });
+    void log('info', 'sauvegarde', `Sauvegarde créée (${file.byteLength} octets, ${counts.notes} notes)`);
+  }
+  const trie = (rows: unknown[], cle: string) =>
+    [...rows].sort((a, b) => String((a as Record<string, unknown>)[cle]).localeCompare(String((b as Record<string, unknown>)[cle])));
+  const empreinte = await sha256(
+    jsonStable({
+      tables: Object.fromEntries(Object.entries(snapshot.tables).map(([t, rows]) => [t, trie(rows, t === 'ficheUser' ? 'ficheId' : 'id')])),
+      kv: trie(snapshot.kv, 'key'),
+      media: mediaEntries.map((m) => m.record.id).sort(),
+    }),
+  );
   return {
     blob: new Blob([file], { type: 'application/octet-stream' }),
     fileName: backupFileName(now),
     bytes: file.byteLength,
     counts,
+    empreinte,
   };
 }
 

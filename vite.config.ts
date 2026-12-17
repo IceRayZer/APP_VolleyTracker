@@ -55,6 +55,23 @@ export default defineConfig({
         // json et jpg : les fiches de la base de connaissances (public/base/) et leurs photos,
         // pour que la Bibliothèque marche hors ligne.
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,json,woff2,webmanifest}'],
+        // Les vecteurs de sens ne servent qu'en ligne (la question part chez Gemini) : pas de copie hors ligne.
+        globIgnores: ['**/*.vec.json'],
+        // Un pack de fiches par domaine peut peser quelques Mo (renfo : plus de 1 500 fiches).
+        maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            // Photos des exercices de la base complète, laissées sur free-exercise-db (domaine public) :
+            // gardées après le premier affichage, pour les revoir hors ligne.
+            urlPattern: /^https:\/\/raw\.githubusercontent\.com\/yuhonas\/free-exercise-db\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'photos-exercices',
+              expiration: { maxEntries: 800, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
         navigateFallback: `${BASE}index.html`,
         cleanupOutdatedCaches: true,
       },

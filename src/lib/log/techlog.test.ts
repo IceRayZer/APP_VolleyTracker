@@ -12,6 +12,8 @@ describe('journal technique', () => {
     expect(redact('clé AIzaSyA1b2C3d4E5f6G7h8I9j0 refusée')).toBe('clé [masqué] refusée');
     expect(redact('Authorization: Bearer gsk_abcdefghijklmnop')).toBe('Authorization: Bearer [masqué]');
     expect(redact('https://x.test/v1?key=abc123&alt=json')).toBe('https://x.test/v1?key=[masqué]&alt=json');
+    expect(redact('jeton ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123 refusé')).toBe('jeton [masqué] refusé');
+    expect(redact('github_pat_11ABCDEFG0123456789_abcdefghijklmnop')).toBe('[masqué]');
   });
 
   it('écrit, relit dans l’ordre inverse et masque le détail', async () => {

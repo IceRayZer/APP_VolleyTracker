@@ -1,3 +1,4 @@
+import { choisirModeleEmbedding, EMBED_DIMENSION, embedTextes, listEmbedModels } from '../../src/lib/ai/embeddings';
 import { AIError } from '../../src/lib/ai/errors';
 import { gemini } from '../../src/lib/ai/gemini';
 import { MODEL_PREFERENCES } from '../../src/lib/ai/models';
@@ -80,27 +81,71 @@ export async function creerGenerateurGemini(opts: OptionsGemini): Promise<Genera
 
   return {
     modele,
-    async generer(system, messages, schema) {
-      for (let essai = 1; ; essai += 1) {
-        try {
-          return await appel(system, messages, schema);
-        } catch (err) {
-          if (!(err instanceof AIError)) throw err;
-          if (err.kind === 'auth') throw new ErreurBloquante('La clé GEMINI_API_KEY est refusée par Google.');
-          if (err.kind === 'model-not-found') throw new ErreurBloquante(`Le modèle ${modele} n’est pas accessible avec cette clé.`);
-          if (err.kind === 'quota') {
-            const wait = err.retryAfterMs ?? 60_000;
-            if (wait > attenteMax || essai >= 4) throw new QuotaEpuise(err.message);
-            await pause(wait + 1000);
-            continue;
-          }
-          if ((err.kind === 'server' || err.kind === 'timeout' || err.kind === 'network') && essai < 3) {
-            await pause(5000 * essai);
-            continue;
-          }
-          throw err;
-        }
+    generer: (system, messages, schema) => avecReprises(() => appel(system, messages, schema), modele, pause, attenteMax),
+  };
+}
+
+/** Réessaie les erreurs passagères, attend un quota par minute, s'arrête proprement au quota du jour. */
+async function avecReprises<T>(run: () => Promise<T>, modele: string, pause: (ms: number) => Promise<void>, attenteMax: number): Promise<T> {
+  for (let essai = 1; ; essai += 1) {
+    try {
+      return await run();
+    } catch (err) {
+      if (!(err instanceof AIError)) throw err;
+      if (err.kind === 'auth') throw new ErreurBloquante('La clé GEMINI_API_KEY est refusée par Google.');
+      if (err.kind === 'model-not-found') throw new ErreurBloquante(`Le modèle ${modele} n’est pas accessible avec cette clé.`);
+      if (err.kind === 'quota') {
+        const wait = err.retryAfterMs ?? 60_000;
+        if (wait > attenteMax || essai >= 4) throw new QuotaEpuise(err.message);
+        await pause(wait + 1000);
+        continue;
       }
-    },
+      if ((err.kind === 'server' || err.kind === 'timeout' || err.kind === 'network') && essai < 3) {
+        await pause(5000 * essai);
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
+/** Vecteurs de sens des fiches (recherche par le sens dans l'app). */
+export interface Vectoriseur {
+  modele: string;
+  dimension: number;
+  /** 100 textes au plus par appel. */
+  vectoriser(textes: string[], titres: string[]): Promise<Float32Array[]>;
+}
+
+export async function creerVectoriseurGemini(opts: { key: string; modele?: string; intervalleMs?: number; pause?: (ms: number) => Promise<void> }): Promise<Vectoriseur | undefined> {
+  const pause = opts.pause ?? sleep;
+  let modele = opts.modele;
+  if (!modele) {
+    try {
+      modele = choisirModeleEmbedding(await listEmbedModels(opts.key, AbortSignal.timeout(30_000)));
+    } catch (err) {
+      if (err instanceof AIError && err.kind === 'auth') throw new ErreurBloquante('La clé GEMINI_API_KEY est refusée par Google.');
+      return undefined;
+    }
+  }
+  if (!modele) return undefined;
+  const choisi = modele;
+  const intervalle = opts.intervalleMs ?? 2000;
+  let dernier = Number.NEGATIVE_INFINITY;
+  return {
+    modele: choisi,
+    dimension: EMBED_DIMENSION,
+    vectoriser: (textes, titres) =>
+      avecReprises(
+        async () => {
+          const attente = dernier + intervalle - Date.now();
+          if (attente > 0) await pause(attente);
+          dernier = Date.now();
+          return embedTextes({ key: opts.key, model: choisi, textes, titres, task: 'RETRIEVAL_DOCUMENT', signal: AbortSignal.timeout(120_000) });
+        },
+        choisi,
+        pause,
+        90_000,
+      ),
   };
 }

@@ -102,7 +102,7 @@ export function Chip({
     ok: 'bg-ok-soft text-ok font-semibold',
     danger: 'bg-danger-soft text-danger font-semibold',
   } as const;
-  return <span className={cx('rounded-full px-2.5 py-1 text-xs', tones[tone])}>{children}</span>;
+  return <span className={cx('shrink-0 rounded-full px-2.5 py-1 text-xs whitespace-nowrap', tones[tone])}>{children}</span>;
 }
 
 export function Banner({
@@ -168,7 +168,7 @@ export function Segmented<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-xl border border-line bg-surface p-1">
+    <div role="radiogroup" aria-label={label} className="flex overflow-x-auto rounded-xl border border-line bg-surface p-1">
       {options.map((o) => (
         <button
           key={o.value}
@@ -177,7 +177,7 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'min-h-11 flex-1 rounded-lg px-3 text-sm transition',
+            'min-h-11 flex-1 rounded-lg px-1 text-sm whitespace-nowrap transition',
             value === o.value ? 'bg-accent font-semibold text-on-accent' : 'text-muted hover:text-text',
           )}
         >

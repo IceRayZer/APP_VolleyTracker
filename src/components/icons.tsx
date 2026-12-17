@@ -34,6 +34,13 @@ export const JournalIcon = make(
   </>,
   'JournalIcon',
 );
+export const CalendarIcon = make(
+  <>
+    <rect x="4" y="5" width="16" height="15" rx="2" />
+    <path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5" />
+  </>,
+  'CalendarIcon',
+);
 export const SyntheseIcon = make(<path d="M5 20V11M12 20V5M19 20v-6" />, 'SyntheseIcon');
 export const ProgrammeIcon = make(
   <>
@@ -192,3 +199,13 @@ export const EyeIcon = make(
   'EyeIcon',
 );
 export const CrossIcon = make(<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />, 'CrossIcon');
+export const PlayIcon = make(<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />, 'PlayIcon');
+export const PauseIcon = make(<path d="M8 5v14M16 5v14" />, 'PauseIcon');
+export const RotateIcon = make(<path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5" />, 'RotateIcon');
+export const CourtIcon = make(<path d="M4 4h16v16H4zM4 12h16M4 9h16" />, 'CourtIcon');
+export const FriendsIcon = make(
+  <path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.3 3.2-5.5 6.5-5.5s5.9 2.2 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3.2 2.6 3.5 5.2" />,
+  'FriendsIcon',
+);
+export const ImageIcon = make(<path d="M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.01" />, 'ImageIcon');
+export const FigureIcon = make(<path d="M12 4.5a1.8 1.8 0 1 0 0 .01M12 8v6M8 10.5l4-1.5 4 1.5M9.5 21l2.5-7 2.5 7" />, 'FigureIcon');

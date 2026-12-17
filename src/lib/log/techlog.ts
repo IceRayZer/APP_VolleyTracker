@@ -15,6 +15,8 @@ export const logVersion = observable(0);
 const SECRET_PATTERNS: RegExp[] = [
   /AIza[0-9A-Za-z_-]{10,}/g,
   /gsk_[0-9A-Za-z]{10,}/g,
+  /gh[pousr]_[0-9A-Za-z]{20,}/g,
+  /github_pat_[0-9A-Za-z_]{20,}/g,
   /(Bearer\s+)[^\s"']+/gi,
   /(key=)[^&\s"']+/gi,
   /(x-goog-api-key["']?\s*[:=]\s*["']?)[^\s"',}]+/gi,

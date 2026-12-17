@@ -5,6 +5,7 @@ import { startJournalQueue } from './lib/journal/runtime';
 import { installGlobalErrorHandlers, log } from './lib/log/techlog';
 import { isStandalone, requestPersistentStorage } from './lib/platform/device';
 import { reportIntegrity } from './lib/store/integrity';
+import { demarrerSynchroAuto } from './lib/sync/synchro';
 import { loadSecrets } from './lib/store/secrets';
 import { loadSettings } from './lib/store/settings';
 import './index.css';
@@ -37,6 +38,8 @@ async function boot() {
   );
   // Transcriptions et analyses en attente : elles repartent toutes seules dès que possible.
   startJournalQueue();
+  // Synchronisation par Gist, si tu l'as activée : à l'ouverture, au premier plan, au retour du réseau.
+  demarrerSynchroAuto();
   // En tâche de fond : signale dans le journal technique toute donnée qui ne respecte pas le contrat.
   setTimeout(() => void reportIntegrity(), 4_000);
 }

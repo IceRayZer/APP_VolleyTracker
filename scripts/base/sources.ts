@@ -11,6 +11,7 @@ export type SourceId =
   | 'exercises-dataset'
   | 'wikipedia-fr'
   | 'fivb-manuel'
+  | 'fivb-manuel-2'
   | 'fivb-regles'
   | 'mobilesport'
   | 'volleyveilig'
@@ -57,6 +58,12 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     licence: 'Synthèse originale (document © FIVB)',
     libre: false,
   },
+  'fivb-manuel-2': {
+    titre: 'FIVB, Coaches Manual (niveau II)',
+    url: 'https://www.fivb.com/wp-content/uploads/2024/03/Coaches_Manual_Level_II_EN.pdf',
+    licence: 'Synthèse originale (document © FIVB)',
+    libre: false,
+  },
   'fivb-regles': {
     titre: 'FIVB, Règles officielles du volleyball 2025-2028',
     url: 'https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf',
@@ -97,6 +104,7 @@ export interface DocumentInfo {
 
 export const DOCUMENTS = {
   'fivb-manuel': { source: 'fivb-manuel', telechargement: [SOURCES['fivb-manuel'].url] },
+  'fivb-manuel-2': { source: 'fivb-manuel-2', telechargement: [SOURCES['fivb-manuel-2'].url] },
   'fivb-regles': { source: 'fivb-regles', telechargement: [SOURCES['fivb-regles'].url] },
   mobilesport: { source: 'mobilesport', telechargement: [SOURCES.mobilesport.url] },
   // Texte intégral de l'article en accès libre : Europe PMC (API), sinon l'éditeur, sinon PubMed Central.

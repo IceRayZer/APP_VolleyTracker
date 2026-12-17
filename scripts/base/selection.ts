@@ -35,9 +35,9 @@ const exds = (id: string): MateriauRef => ({ kind: 'exercises-dataset', id });
 const doc = (document: DocumentId, ...motsCles: string[]): MateriauRef => ({ kind: 'document', document, motsCles });
 const wiki = (titre: string, ...motsCles: string[]): MateriauRef => ({ kind: 'wikipedia', titre, motsCles });
 
-const RENFO = 'Exercice de renforcement : explique à quoi il sert sur un terrain de volley.';
-const DETENTE = 'Exercice de détente ou d’appuis : explique ce qu’il apporte au saut, au contre ou aux déplacements.';
-const PREVENTION = 'Exercice de prévention ou de mobilité : explique quelle blessure fréquente au volley il aide à éviter.';
+export const RENFO = 'Exercice de renforcement : explique à quoi il sert sur un terrain de volley.';
+export const DETENTE = 'Exercice de détente ou d’appuis : explique ce qu’il apporte au saut, au contre ou aux déplacements.';
+export const PREVENTION = 'Exercice de prévention ou de mobilité : explique quelle blessure fréquente au volley il aide à éviter.';
 
 export const VALIDATION: ElementSelection[] = [
   // --- Technique avec ballon ------------------------------------------------------------------

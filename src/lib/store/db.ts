@@ -36,9 +36,11 @@ export interface LogEntry {
 }
 
 export type ProviderId = 'gemini' | 'groq';
+/** Secrets gardés sur l'appareil : clés IA, jeton GitHub et phrase de la synchronisation. */
+export type SecretId = ProviderId | 'github' | 'sync';
 
 export interface SecretRecord {
-  id: ProviderId;
+  id: SecretId;
   mode: 'plain' | 'locked';
   /** Présent seulement en mode « plain ». */
   value?: string;

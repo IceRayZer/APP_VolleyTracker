@@ -48,6 +48,8 @@ export function LiveEditor({
   label = 'Ta note dictée',
   testId = 'editeur-dictee',
   compact = false,
+  ligne = false,
+  onEnter,
 }: {
   ref?: Ref<LiveEditorHandle>;
   placeholder: string;
@@ -60,6 +62,10 @@ export function LiveEditor({
   testId?: string;
   /** Plus petit, pour les questions du bilan guidé. */
   compact?: boolean;
+  /** Une seule ligne au départ, qui grandit avec le texte (question au Coach). */
+  ligne?: boolean;
+  /** Entrée (sans Maj) : envoyer. Maj + Entrée garde le retour à la ligne. */
+  onEnter?: () => void;
 }) {
   const editorRef = useRef<HTMLDivElement>(null);
   const spanRef = useRef<HTMLSpanElement | null>(null);
@@ -251,6 +257,12 @@ export function LiveEditor({
       onBeforeInput={() => onUserEdit?.()}
       onInput={refreshEmpty}
       onFocus={onFocus}
+      onKeyDown={(e) => {
+        if (onEnter && e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+          e.preventDefault();
+          onEnter();
+        }
+      }}
       onCompositionStart={() => {
         composingRef.current = true;
       }}
@@ -260,7 +272,9 @@ export function LiveEditor({
         queueRef.current = [];
         ops.forEach(run);
       }}
-      className={`vt-editor vt-scroll max-h-[50vh] overflow-y-auto rounded-2xl border border-line bg-surface p-4 text-[17px] leading-relaxed whitespace-pre-wrap text-text outline-none focus:border-accent ${compact ? 'min-h-24' : 'min-h-48'}`}
+      className={`vt-editor vt-scroll overflow-y-auto border border-line bg-surface leading-relaxed whitespace-pre-wrap text-text outline-none focus:border-accent ${
+        ligne ? 'max-h-40 min-h-12 rounded-xl px-3.5 py-2.5 text-base' : `max-h-[50vh] rounded-2xl p-4 text-[17px] ${compact ? 'min-h-24' : 'min-h-48'}`
+      }`}
     />
   );
 }

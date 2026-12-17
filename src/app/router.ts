@@ -6,7 +6,7 @@ import { observable } from '../lib/store/observable';
  * réglage serveur, et hors ligne puisque la page reste la même.
  */
 
-export const ROUTES = ['coach', 'journal', 'synthese', 'programme', 'bibliotheque', 'reglages', 'banc'] as const;
+export const ROUTES = ['coach', 'journal', 'synthese', 'programme', 'bibliotheque', 'reglages', 'banc', 'seance'] as const;
 export type Route = (typeof ROUTES)[number];
 
 export const TAB_ROUTES: Route[] = ['coach', 'journal', 'synthese', 'programme'];

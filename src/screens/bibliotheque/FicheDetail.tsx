@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { href } from '../../app/router';
-import { AlertIcon, CheckIcon, ChevronIcon, CrossIcon, ExternalIcon, EyeIcon, InfoIcon } from '../../components/icons';
+import { AlertIcon, CheckIcon, ChevronIcon, CrossIcon, ExternalIcon, EyeIcon, InfoIcon, PlayIcon } from '../../components/icons';
 import { Screen } from '../../components/Shell';
 import { Banner, Button, Card, Chip, cx, inputClass } from '../../components/ui';
 import {
@@ -24,8 +24,17 @@ import {
   type Avis,
   type Probleme,
 } from '../../lib/base/relecture';
+import { isoDay } from '../../lib/data/dates';
 import type { Fiche } from '../../lib/data/schemas';
+import { BoutonsProgramme } from '../../components/BoutonsProgramme';
+import { log } from '../../lib/log/techlog';
+import { seances } from '../../lib/store/entities';
 import { POSTE_LABELS, SUJET_LABELS } from '../../lib/data/vocab';
+import { PostureAnimee } from '../../components/visuels/Posture';
+import { Silhouette } from '../../components/visuels/Silhouette';
+import { Terrain } from '../../components/visuels/Terrain';
+import { visuelsPourFiche, type Visuel } from '../../lib/visuels/choix';
+import { POSTURES } from '../../lib/visuels/postures';
 import { ToggleChip } from '../journal/parts';
 import { Section } from './parts';
 
@@ -177,7 +186,76 @@ function CeQuiNeVaPas({ fiche, avis }: { fiche: Fiche; avis: Avis }) {
   );
 }
 
-export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; suivante: (id: string) => string | undefined }) {
+/** Terrain animé ou posture du geste, en tête de fiche. */
+function SchemaFiche({ visuel }: { visuel: Visuel }) {
+  if (visuel.kind === 'terrain') {
+    return (
+      <Section titre="Sur le terrain">
+        <Terrain
+          systeme={visuel.systeme}
+          contexte={visuel.contexte}
+          phase={visuel.phase}
+          regle={visuel.regle}
+          choixSysteme={visuel.choixSysteme}
+          anime
+        />
+      </Section>
+    );
+  }
+  if (visuel.kind === 'posture') {
+    return (
+      <Section titre={`Le geste : ${POSTURES[visuel.id].titre.toLowerCase()}`}>
+        <PostureAnimee id={visuel.id} />
+      </Section>
+    );
+  }
+  return null;
+}
+
+/** Une séance d'un seul exercice, lancée tout de suite en mode séance. */
+function FaireMaintenant({ fiche }: { fiche: Fiche }) {
+  const [enCours, setEnCours] = useState(false);
+  const lancer = async () => {
+    setEnCours(true);
+    try {
+      const s = await seances.create({
+        date: isoDay(),
+        titre: fiche.titre,
+        origine: 'moi',
+        blocs: [
+          {
+            titre: 'Exercice',
+            items: [{ ficheId: fiche.id, titre: fiche.titre, ...(fiche.dosage ? { dosage: fiche.dosage } : {}), ...(fiche.dureeMin ? { dureeMin: fiche.dureeMin } : {}), fait: false }],
+          },
+        ],
+        statut: 'prevue',
+      });
+      window.location.hash = href('seance', s.id);
+    } catch (err) {
+      void log('error', 'seance', 'Séance d’un exercice non créée', err);
+      setEnCours(false);
+    }
+  };
+  return (
+    <Button variant="primary" onClick={() => void lancer()} disabled={enCours}>
+      <PlayIcon size={18} /> Faire maintenant
+    </Button>
+  );
+}
+
+export function FicheDetail({
+  id,
+  pack,
+  suivante,
+  chemin = [],
+}: {
+  id: string;
+  pack: PackLu;
+  suivante: (id: string) => string | undefined;
+  /** Sous-partie de la Bibliothèque d'où l'on vient (['validation'] pour le jeu à relire). */
+  chemin?: string[];
+}) {
+  const retour = chemin.length ? { onBack: () => window.location.assign(href('bibliotheque', ...chemin)) } : { backTo: 'bibliotheque' as const };
   const relecture = useRelecture();
   useEffect(() => {
     void chargerRelecture();
@@ -185,7 +263,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
   const fiche = pack.fiches.find((f) => f.id === id) ?? pack.fiches.find((f) => f.alias.includes(id));
   if (!fiche) {
     return (
-      <Screen title="Fiche" route="bibliotheque" back backTo="bibliotheque">
+      <Screen title="Fiche" route="bibliotheque" back {...retour}>
         <Banner tone="warn" icon={<AlertIcon size={20} />}>
           Cette fiche n’existe plus dans la base.
         </Banner>
@@ -193,6 +271,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
     );
   }
   const avis = avisActuel(relecture, fiche);
+  const visuels = visuelsPourFiche(fiche);
   const enValidation = pack.lot === 'validation';
   const prochaine = suivante(fiche.id);
   const choisir = (valeur: Avis['avis']) => {
@@ -208,7 +287,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
       subtitle={DOMAINE_LABELS[fiche.domaine]}
       route="bibliotheque"
       back
-      backTo="bibliotheque"
+      {...retour}
       banners={false}
       footer={
         enValidation ? (
@@ -229,7 +308,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
             </Button>
             {prochaine ? (
               <a
-                href={href('bibliotheque', 'fiche', prochaine)}
+                href={href('bibliotheque', ...chemin, 'fiche', prochaine)}
                 aria-label="Fiche suivante"
                 className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-on-accent"
               >
@@ -237,7 +316,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
               </a>
             ) : (
               <a
-                href={href('bibliotheque')}
+                href={href('bibliotheque', ...chemin)}
                 aria-label="Retour à la liste"
                 className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface text-text"
               >
@@ -264,6 +343,12 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
         </div>
       </div>
 
+      {visuels
+        .filter((v) => v.kind !== 'silhouette')
+        .map((v, i) => (
+          <SchemaFiche key={i} visuel={v} />
+        ))}
+
       <Photos fiche={fiche} />
 
       <p className="m-0 text-[16px] leading-relaxed">{fiche.resume}</p>
@@ -276,6 +361,12 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
 
       <Infos fiche={fiche} />
       {fiche.dosage ? <Dosage dosage={fiche.dosage} /> : null}
+      {fiche.type === 'exercice' ? (
+        <div className="flex flex-col gap-2">
+          <FaireMaintenant fiche={fiche} />
+          <BoutonsProgramme fiche={fiche} />
+        </div>
+      ) : null}
 
       {fiche.repereVisuel ? (
         <div className="flex gap-3 rounded-2xl bg-accent-soft p-4 text-accent-text" data-testid="repere-visuel">
@@ -373,11 +464,15 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
 
       {fiche.muscles.length ? (
         <Section titre="Muscles">
-          <div className="flex flex-wrap gap-1.5">
-            {fiche.muscles.map((m) => (
-              <Chip key={m}>{m}</Chip>
-            ))}
-          </div>
+          {visuels.some((v) => v.kind === 'silhouette') ? (
+            <Silhouette muscles={fiche.muscles} />
+          ) : (
+            <div className="flex flex-wrap gap-1.5">
+              {fiche.muscles.map((m) => (
+                <Chip key={m}>{m}</Chip>
+              ))}
+            </div>
+          )}
         </Section>
       ) : null}
 

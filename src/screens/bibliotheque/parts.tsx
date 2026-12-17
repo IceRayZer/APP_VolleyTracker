@@ -61,10 +61,23 @@ export function AvisPastille({ avis }: { avis: Avis | undefined }) {
   );
 }
 
-export function FicheCard({ fiche, avis, relecture }: { fiche: Fiche; avis: Avis | undefined; relecture: boolean }) {
+export function FicheCard({
+  fiche,
+  avis,
+  relecture,
+  chemin = [],
+  note,
+}: {
+  fiche: Fiche;
+  avis: Avis | undefined;
+  relecture: boolean;
+  chemin?: string[];
+  /** Petite mention à droite (proximité de sens, par exemple). */
+  note?: string;
+}) {
   return (
     <a
-      href={href('bibliotheque', 'fiche', fiche.id)}
+      href={href('bibliotheque', ...chemin, 'fiche', fiche.id)}
       data-testid="carte-fiche"
       className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 text-text no-underline hover:bg-surface-2/60"
     >
@@ -73,6 +86,7 @@ export function FicheCard({ fiche, avis, relecture }: { fiche: Fiche; avis: Avis
         <span className="text-[15px] leading-snug font-semibold">{fiche.titre}</span>
         <span className="truncate text-[13px] text-muted">{ligneFiche(fiche)}</span>
       </span>
+      {note ? <span className="shrink-0 text-xs text-muted">{note}</span> : null}
       {relecture ? <AvisPastille avis={avis} /> : null}
     </a>
   );

@@ -67,7 +67,7 @@ export const SYNONYMES: Record<Sujet, string[]> = {
 };
 
 /** Mots trop courants pour compter dans une recherche. */
-const STOP = new Set(
+export const STOP = new Set(
   (
     'a ai as au aux avec ce ces cet cette d de des du elle en est et il ils j je l la le les leur lui m ma mais me ' +
     'mes moi mon n ne nous on ou par pas pour qu que qui quoi s sa se ses son sur t ta te tes toi ton tous tout ' +

@@ -3,7 +3,7 @@ import { AIError } from '../ai/errors';
 import type { TranscribeRequest, TranscribeResult } from '../ai/transcribe';
 import type { Analysis, Note } from '../data/schemas';
 import { db } from '../store/db';
-import { notes } from '../store/entities';
+import { notes, seances } from '../store/entities';
 import { MAX_ATTEMPTS } from '../store/queue';
 import {
   deleteNote,
@@ -191,5 +191,16 @@ describe('journal : enregistrement et file d’attente', () => {
     const note = await saveNote({ kind: 'rapide', day: '2026-12-15', text: '   ' });
     expect(note.pipeline).toEqual({ transcription: 'sans-objet', analyse: 'sans-objet' });
     expect(await db.jobs.count()).toBe(0);
+  });
+});
+
+describe('bilan d’une séance', () => {
+  it('relie la note et la séance dans les deux sens', async () => {
+    const seance = await seances.create({ date: '2026-12-17', titre: 'Renfo', origine: 'coach', blocs: [], statut: 'faite' });
+    const note = await saveNote({ kind: 'bilan', day: '2026-12-17', text: 'Bonne séance.', seanceId: seance.id });
+    expect(note.links.seanceId).toBe(seance.id);
+    const relue = await seances.get(seance.id);
+    expect(relue?.noteId).toBe(note.id);
+    expect(relue!.updatedAt).toBeGreaterThan(seance.updatedAt - 1);
   });
 });
