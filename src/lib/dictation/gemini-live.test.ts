@@ -130,6 +130,22 @@ describe('dictée Gemini en direct', () => {
     expect(ws.readyState).toBe(3);
   });
 
+  it('après l’arrêt, un message en retard n’écrit plus rien (le Coach a déjà vidé le champ)', async () => {
+    const t = setup();
+    const session = await t.engine.start(t.handlers);
+    const ws = FakeSocket.all[0]!;
+    ws.openNow();
+    ws.push({ setupComplete: {} });
+    ws.push({ serverContent: { inputTranscription: { text: 'Comment mieux recevoir ?' } } });
+    const stopping = session.stop();
+    await vi.waitFor(() => expect(ws.sent.some((m) => (m as { realtimeInput?: { audioStreamEnd?: boolean } }).realtimeInput?.audioStreamEnd)).toBe(true));
+    ws.push({ serverContent: { turnComplete: true } });
+    await stopping;
+    ws.push({ serverContent: { inputTranscription: { text: 'Comment mieux recevoir ?' } } });
+    ws.push({ serverContent: { interimInputTranscription: { text: 'Comment' } } });
+    expect(t.events.filter((e) => !e.startsWith('state'))).toEqual(['final:Comment mieux recevoir ?']);
+  });
+
   it('refuse sans réseau, sans clé ou avec une clé verrouillée', async () => {
     await expect(setup({ isOnline: () => false }).engine.start(setup().handlers)).rejects.toMatchObject({ kind: 'offline' });
     await expect(setup({ getKey: () => null }).engine.start(setup().handlers)).rejects.toMatchObject({ kind: 'no-key' });

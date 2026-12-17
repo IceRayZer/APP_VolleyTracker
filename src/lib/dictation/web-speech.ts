@@ -1,3 +1,4 @@
+import { fusionnerCumulatifs } from './repetitions';
 import { DictationError, type DictationEngine, type DictationHandlers, type DictationSession } from './types';
 
 /**
@@ -8,6 +9,7 @@ import { DictationError, type DictationEngine, type DictationHandlers, type Dict
 
 interface RecognitionAlternative {
   transcript: string;
+  confidence?: number;
 }
 interface RecognitionResult {
   readonly isFinal: boolean;
@@ -73,6 +75,8 @@ async function startSession(deps: WebSpeechDeps, h: DictationHandlers): Promise<
   let resolveStop: (() => void) | null = null;
   let lastInterim = '';
   let failures = 0;
+  /** La dictée est finie : ce qui arrive ensuite (iPhone en retard après l'arrêt) n'est plus écrit. */
+  let clos = false;
 
   h.onState('connecting');
 
@@ -90,7 +94,29 @@ async function startSession(deps: WebSpeechDeps, h: DictationHandlers): Promise<
       h.onState(stopping ? 'stopping' : 'listening');
     };
     r.onresult = (ev) => {
-      let interim = '';
+      if (clos) return;
+      if (!continuous) {
+        // Android : une reconnaissance = une phrase. Chrome y marque parfois des résultats provisoires
+        // comme définitifs (confiance 0) ou renvoie la phrase en double : on garde sa meilleure
+        // version, écrite une seule fois quand la phrase se termine (onend).
+        let meilleur = '';
+        let sur = false;
+        for (let i = 0; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          const alt = res?.[0];
+          const text = (alt?.transcript ?? '').trim();
+          if (!res || !text) continue;
+          const fiable = res.isFinal && (alt?.confidence === undefined || alt.confidence > 0);
+          if (fiable || !sur) {
+            meilleur = text;
+            sur = fiable;
+          }
+        }
+        lastInterim = meilleur;
+        h.onInterim(lastInterim);
+        return;
+      }
+      const provisoires: string[] = [];
       for (let i = ev.resultIndex; i < ev.results.length; i++) {
         const res = ev.results[i];
         const text = res?.[0]?.transcript ?? '';
@@ -101,13 +127,15 @@ async function startSession(deps: WebSpeechDeps, h: DictationHandlers): Promise<
             h.onFinal(text.trim(), false);
           }
         } else {
-          interim += text;
+          provisoires.push(text);
         }
       }
-      lastInterim = interim.trim();
+      // Sur iPhone, chaque résultat peut reprendre tout le texte : pas de bout à bout aveugle.
+      lastInterim = fusionnerCumulatifs(provisoires);
       h.onInterim(lastInterim);
     };
     r.onerror = (ev) => {
+      if (clos) return;
       h.onDebug?.(`erreur ${ev.error}`);
       if (ev.error === 'no-speech' || ev.error === 'aborted') return;
       const err = ERRORS[ev.error];
@@ -119,6 +147,7 @@ async function startSession(deps: WebSpeechDeps, h: DictationHandlers): Promise<
       }
     };
     r.onend = () => {
+      if (clos) return;
       if (lastInterim) {
         h.onFinal(lastInterim, false);
         lastInterim = '';
@@ -134,6 +163,7 @@ async function startSession(deps: WebSpeechDeps, h: DictationHandlers): Promise<
         }
       }
       rec = null;
+      clos = true;
       h.onState('idle');
       resolveStop?.();
     };
@@ -156,6 +186,22 @@ async function startSession(deps: WebSpeechDeps, h: DictationHandlers): Promise<
         }
         setTimeout(resolve, 3000);
       });
+      if (!clos) {
+        // Le navigateur n'a pas fini à temps : on écrit les derniers mots maintenant, une seule fois,
+        // pour qu'ils ne reviennent pas plus tard dans un champ déjà envoyé (le Coach le vide).
+        clos = true;
+        if (lastInterim) {
+          h.onFinal(lastInterim, false);
+          lastInterim = '';
+          h.onInterim('');
+        }
+        try {
+          rec?.abort();
+        } catch {
+          /* déjà arrêtée */
+        }
+        rec = null;
+      }
       h.onState('idle');
     },
   };

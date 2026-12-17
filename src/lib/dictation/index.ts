@@ -4,6 +4,8 @@ import { getKey, secretsStore } from '../store/secrets';
 import { settingsStore } from '../store/settings';
 import { createGeminiLiveEngine, DEFAULT_LIVE_MODEL } from './gemini-live';
 import { startMic } from './mic';
+import { log } from '../log/techlog';
+import { filtrerRepetitions } from './repetitions';
 import type { DictationEngine, EngineId } from './types';
 import { VOLLEY_VOCABULARY } from './vocabulary';
 import { createWebSpeechEngine, recognitionCtor } from './web-speech';
@@ -11,8 +13,21 @@ import { createWebSpeechEngine, recognitionCtor } from './web-speech';
 export * from './types';
 export { DEFAULT_LIVE_MODEL };
 
+/** Chaque moteur passe par le garde-fou contre les répétitions (voir repetitions.ts). */
+function sansRepetitions(e: DictationEngine): DictationEngine {
+  return {
+    ...e,
+    start: (h) =>
+      e.start(
+        filtrerRepetitions(h, (n) => {
+          void log('info', 'dictee', `${e.label} : ${n} répétition${n > 1 ? 's' : ''} retirée${n > 1 ? 's' : ''} du texte dicté`);
+        }),
+      ),
+  };
+}
+
 export const ENGINES: Record<EngineId, DictationEngine> = {
-  'gemini-live': createGeminiLiveEngine({
+  'gemini-live': sansRepetitions(createGeminiLiveEngine({
     getKey: () => getKey('gemini'),
     keyLocked: () => secretsStore.get().keys.gemini.state === 'locked',
     isOnline: () => onlineStore.get(),
@@ -20,8 +35,8 @@ export const ENGINES: Record<EngineId, DictationEngine> = {
     mode: () => settingsStore.get().dictation.mode,
     vocabulary: VOLLEY_VOCABULARY,
     mic: startMic,
-  }),
-  'web-speech': createWebSpeechEngine({ continuous: () => platform() !== 'android' }),
+  })),
+  'web-speech': sansRepetitions(createWebSpeechEngine({ continuous: () => platform() !== 'android' })),
 };
 
 export const ENGINE_LABELS: Record<EngineId, string> = {
