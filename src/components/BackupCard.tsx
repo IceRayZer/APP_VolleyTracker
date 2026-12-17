@@ -14,6 +14,8 @@ import { log } from '../lib/log/techlog';
 import { formatBytes } from '../lib/platform/device';
 import { loadSettings } from '../lib/store/settings';
 import { RELECTURE_KEY, rechargerRelecture } from '../lib/base/relecture';
+import { COACH_KEY, rechargerCoach } from '../lib/coach/coach';
+import { PROFIL_KEY, rechargerProfil } from '../lib/store/profil';
 import { DownloadIcon, UploadIcon } from './icons';
 import { Button, Field, inputClass } from './ui';
 
@@ -212,6 +214,8 @@ function ImportForm({ onDone }: { onDone: () => void }) {
       if (summary.kvUpdated.includes('settings')) await loadSettings();
       if (summary.kvUpdated.includes('banc-dictee')) await loadTrials();
       if (summary.kvUpdated.includes(RELECTURE_KEY)) await rechargerRelecture();
+      if (summary.kvUpdated.includes(COACH_KEY)) await rechargerCoach();
+      if (summary.kvUpdated.includes(PROFIL_KEY)) await rechargerProfil();
       const changed =
         summary.changed + summary.kvUpdated.length === 0
           ? 'Tout était déjà à jour sur cet appareil.'

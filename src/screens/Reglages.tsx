@@ -1,10 +1,11 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ROADMAP } from '../app/roadmap';
-import { href, navigate } from '../app/router';
+import { href, navigate, useSubPath } from '../app/router';
 import { BackupCard } from '../components/BackupCard';
 import { InstallCard } from '../components/InstallCard';
 import { KeyCard } from '../components/KeyCard';
 import { LockCard } from '../components/LockCard';
+import { ProfilCard } from '../components/ProfilCard';
 import { CheckIcon, ChevronIcon, CopyIcon, ExternalIcon } from '../components/icons';
 import { Screen } from '../components/Shell';
 import { Button, Card, Chip, cx, Eyebrow, inputClass, LinkButton, Segmented } from '../components/ui';
@@ -333,8 +334,18 @@ function DictationCard() {
 }
 
 export default function Reglages() {
+  const sub = useSubPath();
+  useEffect(() => {
+    // #/reglages/profil : on arrive directement sur le profil (lien du Coach).
+    if (sub[0]) document.getElementById(`reglages-${sub[0]}`)?.scrollIntoView({ block: 'start' });
+  }, [sub]);
   return (
     <Screen title="Réglages" route="reglages" back showAI={false}>
+      <Section title="Mon profil de joueur" id="reglages-profil">
+        <Card>
+          <ProfilCard />
+        </Card>
+      </Section>
       <Section title="Intelligence artificielle">
         <AIStatusCard />
         <Card>
@@ -347,6 +358,9 @@ export default function Reglages() {
           <LockCard />
         </Card>
         <ModelOverrides />
+        <LinkButton href={href('coach', 'essai')} className="justify-between">
+          Essai du Coach : 20 questions types <ChevronIcon size={18} />
+        </LinkButton>
       </Section>
       <Section title="Dictée">
         <DictationCard />

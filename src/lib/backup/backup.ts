@@ -14,6 +14,7 @@ import {
 import { isoDay } from '../data/dates';
 import { profilSchema, TABLE_SCHEMAS, type DataTable, type Job } from '../data/schemas';
 import { relectureSchema } from '../base/relecture';
+import { coachHistoriqueStrictSchema } from '../coach/schemas';
 import { trialSchema } from '../dictation/bench';
 import { log } from '../log/techlog';
 import { db as defaultDb, VolleyDB, type KVRecord } from '../store/db';
@@ -54,6 +55,7 @@ const KV_VALIDATORS: Record<string, z.ZodType> = {
   profil: profilSchema,
   'banc-dictee': z.array(trialSchema),
   'relecture-base': relectureSchema,
+  coach: coachHistoriqueStrictSchema,
 };
 export const BACKUP_KV_KEYS = Object.keys(KV_VALIDATORS);
 
