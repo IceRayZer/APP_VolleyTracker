@@ -98,8 +98,11 @@ function SeanceProposee({ tour }: { tour: CoachTour }) {
           <span className="flex items-center gap-1.5 text-sm font-semibold text-ok">
             <CheckIcon size={16} /> Séance enregistrée
           </span>
+          <LinkButton variant="primary" href={href('seance', tour.seanceId)} className="min-h-11">
+            Lancer la séance
+          </LinkButton>
           <LinkButton href={href('programme')} className="min-h-11">
-            La retrouver dans Programme
+            Voir dans Programme
           </LinkButton>
         </div>
       ) : (

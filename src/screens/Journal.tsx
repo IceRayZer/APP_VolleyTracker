@@ -323,7 +323,8 @@ export default function Journal() {
   const sub = useSubPath();
   if (sub[0] === 'nouvelle') {
     const kind = (NOTE_KINDS as readonly string[]).includes(sub[1] ?? '') ? (sub[1] as Note['kind']) : 'rapide';
-    return <Composer key={kind} initialKind={kind} autoStart={hashQuery().get('micro') === '1'} />;
+    const seanceId = hashQuery().get('seance');
+    return <Composer key={kind} initialKind={kind} autoStart={hashQuery().get('micro') === '1'} {...(seanceId ? { seanceId } : {})} />;
   }
   if (sub[0] === 'note' && sub[1]) return <NoteDetail key={sub[1]} id={sub[1]} />;
   return <Feed />;

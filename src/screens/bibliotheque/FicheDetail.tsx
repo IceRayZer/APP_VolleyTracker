@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { href } from '../../app/router';
-import { AlertIcon, CheckIcon, ChevronIcon, CrossIcon, ExternalIcon, EyeIcon, InfoIcon } from '../../components/icons';
+import { AlertIcon, CheckIcon, ChevronIcon, CrossIcon, ExternalIcon, EyeIcon, InfoIcon, PlayIcon } from '../../components/icons';
 import { Screen } from '../../components/Shell';
 import { Banner, Button, Card, Chip, cx, inputClass } from '../../components/ui';
 import {
@@ -24,7 +24,10 @@ import {
   type Avis,
   type Probleme,
 } from '../../lib/base/relecture';
+import { isoDay } from '../../lib/data/dates';
 import type { Fiche } from '../../lib/data/schemas';
+import { log } from '../../lib/log/techlog';
+import { seances } from '../../lib/store/entities';
 import { POSTE_LABELS, SUJET_LABELS } from '../../lib/data/vocab';
 import { PostureAnimee } from '../../components/visuels/Posture';
 import { Silhouette } from '../../components/visuels/Silhouette';
@@ -208,6 +211,37 @@ function SchemaFiche({ visuel }: { visuel: Visuel }) {
   return null;
 }
 
+/** Une séance d'un seul exercice, lancée tout de suite en mode séance. */
+function FaireMaintenant({ fiche }: { fiche: Fiche }) {
+  const [enCours, setEnCours] = useState(false);
+  const lancer = async () => {
+    setEnCours(true);
+    try {
+      const s = await seances.create({
+        date: isoDay(),
+        titre: fiche.titre,
+        origine: 'moi',
+        blocs: [
+          {
+            titre: 'Exercice',
+            items: [{ ficheId: fiche.id, titre: fiche.titre, ...(fiche.dosage ? { dosage: fiche.dosage } : {}), ...(fiche.dureeMin ? { dureeMin: fiche.dureeMin } : {}), fait: false }],
+          },
+        ],
+        statut: 'prevue',
+      });
+      window.location.hash = href('seance', s.id);
+    } catch (err) {
+      void log('error', 'seance', 'Séance d’un exercice non créée', err);
+      setEnCours(false);
+    }
+  };
+  return (
+    <Button variant="primary" onClick={() => void lancer()} disabled={enCours}>
+      <PlayIcon size={18} /> Faire maintenant
+    </Button>
+  );
+}
+
 export function FicheDetail({
   id,
   pack,
@@ -326,6 +360,7 @@ export function FicheDetail({
 
       <Infos fiche={fiche} />
       {fiche.dosage ? <Dosage dosage={fiche.dosage} /> : null}
+      {fiche.type === 'exercice' ? <FaireMaintenant fiche={fiche} /> : null}
 
       {fiche.repereVisuel ? (
         <div className="flex gap-3 rounded-2xl bg-accent-soft p-4 text-accent-text" data-testid="repere-visuel">

@@ -73,7 +73,7 @@ interface MatchInfo {
   poste?: Poste;
 }
 
-export function Composer({ initialKind, autoStart }: { initialKind: Note['kind']; autoStart: boolean }) {
+export function Composer({ initialKind, autoStart, seanceId }: { initialKind: Note['kind']; autoStart: boolean; seanceId?: string }) {
   const id = useId();
   const settings = useSettings();
   const secrets = useSecrets();
@@ -83,7 +83,8 @@ export function Composer({ initialKind, autoStart }: { initialKind: Note['kind']
   const [oneGo, setOneGo] = useState(false);
   const [carry, setCarry] = useState('');
   const [day, setDay] = useState(() => isoDay());
-  const [contexte, setContexte] = useState<Contexte>({});
+  // Bilan d'une séance du mode séance : c'était une séance perso.
+  const [contexte, setContexte] = useState<Contexte>(seanceId ? { seance: 'perso' } : {});
   const [match, setMatch] = useState<MatchInfo>({});
   const [phase, setPhase] = useState<Phase>('idle');
   const [elapsed, setElapsed] = useState(0);
@@ -301,6 +302,7 @@ export function Composer({ initialKind, autoStart }: { initialKind: Note['kind']
         ...(kind === 'match' ? { match } : {}),
         ...(recording ? { recording } : {}),
         needsTranscription: offline.length > 0,
+        ...(seanceId ? { seanceId } : {}),
       });
       void log('info', 'journal', `Note enregistrée (${note.kind}, ${note.text.length} caractères${recording ? ', avec audio' : ''})`);
       window.location.replace(href('journal', 'note', note.id));

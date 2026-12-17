@@ -24,3 +24,12 @@ export function weekStart(day: string): string {
   const weekday = new Date(dayNumber(day) * 86_400_000).getUTCDay(); // 0 = dimanche
   return addDays(day, -((weekday + 6) % 7));
 }
+
+/** « aujourd’hui », « hier », « demain », sinon « lundi 14 décembre ». */
+export function jourEnClair(day: string, today: string = isoDay()): string {
+  const ecart = dayNumber(day) - dayNumber(today);
+  if (ecart === 0) return 'aujourd’hui';
+  if (ecart === -1) return 'hier';
+  if (ecart === 1) return 'demain';
+  return new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(dayNumber(day) * 86_400_000));
+}

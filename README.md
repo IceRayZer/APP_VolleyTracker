@@ -61,6 +61,10 @@ D'abord, la Bibliothèque montre le **jeu de validation** (48 fiches) : relis-le
 
 Pose ta question au micro ou au clavier : le Coach cherche d'abord dans les fiches de l'app, puis l'IA répond en s'appuyant seulement sur elles, avec des cartes exercice cliquables et, si tu demandes une séance, une séance à enregistrer. Il tient compte de ton profil de joueur (Réglages). Hors ligne, il montre les fiches qui parlent de ta question. Détails et essai des 20 questions types : [docs/coach.md](docs/coach.md).
 
+## Le mode séance
+
+Une séance du Coach, du Programme ou un seul exercice (« Faire maintenant » sur une fiche) se fait en plein écran en touchant seulement « Suivant » : minuteur géant, écran qui reste allumé, voix qui annonce chaque étape, bips sur les 3 dernières secondes. Détails : [docs/mode-seance.md](docs/mode-seance.md).
+
 ## Où en est l'app
 
 | Étape | Contenu | État |
@@ -73,8 +77,8 @@ Pose ta question au micro ou au clavier : le Coach cherche d'abord dans les fich
 | 6 | Base complète et Bibliothèque : un pack par domaine (environ 2 000 exercices + les sujets des manuels), lancement quotidien automatique, recherche par les mots et par le sens | ✅ (les fiches se génèrent dès que la clé Gemini est ajoutée) |
 | 7 | Schémas interactifs : terrain animé (loisir, 4-2, 5-1 ; 6 rotations ; avant et après le service ; règle de position vérifiée), gestes en images animées, silhouette des muscles. Chaque fiche s'ouvre sur son schéma | ✅ |
 | 8 | Coach : question au micro ou au clavier, réponse appuyée sur les fiches de l'app (cartes cliquables), séance proposée à enregistrer, profil de joueur, réponse sans IA hors ligne, essai des 20 questions types | ✅ (essai des 20 questions dès que la clé Gemini et les fiches sont là) |
-| 9 | Mode séance | en cours |
-| 10 | Synthèse | à venir |
+| 9 | Mode séance : minuteur géant, écran maintenu allumé, voix et bips, séries et repos qui s'enchaînent, reprise où tu t'es arrêté, bilan relié dans le Journal ; « Faire maintenant » sur chaque exercice ; tes séances dans Programme | ✅ |
+| 10 | Synthèse | en cours |
 | 11 | Programme | à venir |
 | 12 | Sauvegarde, synchronisation, finitions | à venir |
 | 13 | Ouverture aux amis | à venir |
@@ -100,9 +104,10 @@ npm run base -- --a-blanc   # base de connaissances : rassemble les sources sans
 src/
   app/          navigation, feuille de route, racine de l'app
   components/   interface commune (onglets, bandeaux, clé IA, verrou…) et schémas interactifs (visuels/)
-  screens/      écrans : accueil, Coach (conversation, essai), Journal (fil, écriture, détail), Synthèse, Programme, Bibliothèque (liste, fiche, relecture, terrain, gestes), Réglages, banc d'essai
+  screens/      écrans : accueil, Coach (conversation, essai), Journal (fil, écriture, détail), Synthèse, Programme (mes séances), mode séance, Bibliothèque (liste, fiche, relecture, terrain, gestes), Réglages, banc d'essai
   lib/base/     packs de fiches (format, sommaire, chargement hors ligne), recherche par les mots et par le sens, libellés, relecture
   lib/coach/    Coach : choix des fiches à proposer, consignes de l'IA, conversation gardée, essai des 20 questions
+  lib/seance/   mode séance : déroulé (séries, repos, durées), voix, bips, écran allumé
   lib/visuels/  schémas : terrain et rotations (règle de position), postures des gestes, silhouette des muscles
   lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod, transcription d'audio
   lib/dictation/ dictée en direct : micro en PCM 16 kHz, Gemini Live, dictée du navigateur, banc d'essai
@@ -115,7 +120,7 @@ src/
 scripts/base/   fabrication de la base de connaissances : sources, sélection, consignes de l'IA, contrôle, lots reprenables
 public/base/    packs de fiches générés et leurs photos
 tests/e2e/      scénarios Playwright
-docs/           contrat de données (docs/contrat/ : forme figée de chaque schéma), base de connaissances, Coach, rapports de génération (docs/base/)
+docs/           contrat de données (docs/contrat/ : forme figée de chaque schéma), base de connaissances, Coach, mode séance, rapports de génération (docs/base/)
 ```
 
 Les polices Inter et Space Grotesk (licence SIL Open Font) sont embarquées dans l'app.

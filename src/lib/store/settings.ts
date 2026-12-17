@@ -33,6 +33,11 @@ export const settingsSchema = z.object({
       model: z.string().trim().min(1).optional().catch(undefined),
     })
     .catch({ engine: 'gemini-live', mode: 'SMART' }),
+  /** Mode séance : annonces à voix haute et bips du compte à rebours. */
+  seance: z
+    .object({ voix: z.boolean().catch(true), bips: z.boolean().catch(true) })
+    .catch({ voix: true, bips: true })
+    .default({ voix: true, bips: true }),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;

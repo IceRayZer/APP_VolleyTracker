@@ -40,6 +40,8 @@ export interface NoteDraft {
   recording?: Recording;
   /** L'audio n'a pas encore été transcrit (enregistré sans réseau ou sans clé). */
   needsTranscription?: boolean;
+  /** Bilan d'une séance faite en mode séance : la séance garde le lien vers la note. */
+  seanceId?: string;
 }
 
 function clean<T extends Record<string, unknown>>(obj: T | undefined): T | undefined {
@@ -84,14 +86,19 @@ export async function saveNote(draft: NoteDraft, now = Date.now()): Promise<Note
     ...(audio ? { audio } : {}),
     ...(contexte ? { contexte } : {}),
     ...(match ? { match } : {}),
+    ...(draft.seanceId ? { links: { fiches: [], chantiers: [], seanceId: draft.seanceId } } : {}),
     pipeline: {
       transcription: transcribe ? 'en-attente' : 'sans-objet',
       analyse: transcribe || text ? 'en-attente' : 'sans-objet',
     },
   });
-  await db.transaction('rw', [db.notes, db.media, db.jobs], async () => {
+  await db.transaction('rw', [db.notes, db.media, db.jobs, db.seances], async () => {
     if (media) await db.media.put(media as never);
     await db.notes.put(note);
+    if (draft.seanceId) {
+      const seance = await db.seances.get(draft.seanceId);
+      if (seance) await db.seances.put({ ...seance, noteId: id, updatedAt: Math.max(now, seance.updatedAt + 1) });
+    }
     if (transcribe) await enqueue('transcription', id, now);
     else if (text) await enqueue('analyse', id, now);
   });
