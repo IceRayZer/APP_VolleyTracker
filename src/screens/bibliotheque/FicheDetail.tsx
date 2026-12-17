@@ -26,6 +26,11 @@ import {
 } from '../../lib/base/relecture';
 import type { Fiche } from '../../lib/data/schemas';
 import { POSTE_LABELS, SUJET_LABELS } from '../../lib/data/vocab';
+import { PostureAnimee } from '../../components/visuels/Posture';
+import { Silhouette } from '../../components/visuels/Silhouette';
+import { Terrain } from '../../components/visuels/Terrain';
+import { visuelsPourFiche, type Visuel } from '../../lib/visuels/choix';
+import { POSTURES } from '../../lib/visuels/postures';
 import { ToggleChip } from '../journal/parts';
 import { Section } from './parts';
 
@@ -177,6 +182,32 @@ function CeQuiNeVaPas({ fiche, avis }: { fiche: Fiche; avis: Avis }) {
   );
 }
 
+/** Terrain animé ou posture du geste, en tête de fiche. */
+function SchemaFiche({ visuel }: { visuel: Visuel }) {
+  if (visuel.kind === 'terrain') {
+    return (
+      <Section titre="Sur le terrain">
+        <Terrain
+          systeme={visuel.systeme}
+          contexte={visuel.contexte}
+          phase={visuel.phase}
+          regle={visuel.regle}
+          choixSysteme={visuel.choixSysteme}
+          anime
+        />
+      </Section>
+    );
+  }
+  if (visuel.kind === 'posture') {
+    return (
+      <Section titre={`Le geste : ${POSTURES[visuel.id].titre.toLowerCase()}`}>
+        <PostureAnimee id={visuel.id} />
+      </Section>
+    );
+  }
+  return null;
+}
+
 export function FicheDetail({
   id,
   pack,
@@ -205,6 +236,7 @@ export function FicheDetail({
     );
   }
   const avis = avisActuel(relecture, fiche);
+  const visuels = visuelsPourFiche(fiche);
   const enValidation = pack.lot === 'validation';
   const prochaine = suivante(fiche.id);
   const choisir = (valeur: Avis['avis']) => {
@@ -275,6 +307,12 @@ export function FicheDetail({
           ))}
         </div>
       </div>
+
+      {visuels
+        .filter((v) => v.kind !== 'silhouette')
+        .map((v, i) => (
+          <SchemaFiche key={i} visuel={v} />
+        ))}
 
       <Photos fiche={fiche} />
 
@@ -385,11 +423,15 @@ export function FicheDetail({
 
       {fiche.muscles.length ? (
         <Section titre="Muscles">
-          <div className="flex flex-wrap gap-1.5">
-            {fiche.muscles.map((m) => (
-              <Chip key={m}>{m}</Chip>
-            ))}
-          </div>
+          {visuels.some((v) => v.kind === 'silhouette') ? (
+            <Silhouette muscles={fiche.muscles} />
+          ) : (
+            <div className="flex flex-wrap gap-1.5">
+              {fiche.muscles.map((m) => (
+                <Chip key={m}>{m}</Chip>
+              ))}
+            </div>
+          )}
         </Section>
       ) : null}
 

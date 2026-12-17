@@ -148,3 +148,13 @@ test('base complète : parcourir, chercher par les mots, et retrouver le jeu de 
   await page.getByRole('button', { name: 'Retour' }).click();
   await expect(page.getByTestId('progression')).toHaveText('1 / 3 relues');
 });
+
+test('chaque fiche s’ouvre sur son schéma : posture du geste, silhouette des muscles', async ({ page, context }) => {
+  await servirLot(context);
+  await finishOnboarding(page);
+  await page.goto('./#/bibliotheque/fiche/f_aydn9bnpnqtxsdh4');
+  await expect(page.getByTestId('posture')).toBeVisible();
+  await page.goto('./#/bibliotheque/fiche/f_d9gxw9ykx37gzg4n');
+  await expect(page.getByTestId('silhouette')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Abdominaux' })).toBeVisible();
+});

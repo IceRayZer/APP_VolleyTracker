@@ -192,3 +192,8 @@ export const EyeIcon = make(
   'EyeIcon',
 );
 export const CrossIcon = make(<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />, 'CrossIcon');
+export const PlayIcon = make(<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />, 'PlayIcon');
+export const PauseIcon = make(<path d="M8 5v14M16 5v14" />, 'PauseIcon');
+export const RotateIcon = make(<path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5" />, 'RotateIcon');
+export const CourtIcon = make(<path d="M4 4h16v16H4zM4 12h16M4 9h16" />, 'CourtIcon');
+export const FigureIcon = make(<path d="M12 4.5a1.8 1.8 0 1 0 0 .01M12 8v6M8 10.5l4-1.5 4 1.5M9.5 21l2.5-7 2.5 7" />, 'FigureIcon');

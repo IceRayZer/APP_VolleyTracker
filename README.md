@@ -66,9 +66,9 @@ D'abord, la Bibliothèque montre le **jeu de validation** (48 fiches) : relis-le
 | 3 | Contrat de données, migrations testées, file d'attente IA, sauvegarde chiffrée | ✅ |
 | 4 | Journal de bord : note rapide, bilan guidé, note de match, étiquettes automatiques, fil et recherche, file d'attente hors ligne | ✅ (essai après une vraie séance en cours) |
 | 5 | Base de connaissances, jeu de validation : chaîne de génération sur GitHub Actions, 48 fiches à relire dans la Bibliothèque | ✅ (relecture de l'échantillon dès que la clé Gemini est ajoutée) |
-| 6 | Base complète et Bibliothèque : un pack par domaine (environ 2 000 exercices + les sujets des manuels), lancement quotidien automatique, recherche par les mots et par le sens | en cours |
-| 7 | Schémas interactifs | à venir |
-| 8 | Coach | à venir |
+| 6 | Base complète et Bibliothèque : un pack par domaine (environ 2 000 exercices + les sujets des manuels), lancement quotidien automatique, recherche par les mots et par le sens | ✅ (les fiches se génèrent dès que la clé Gemini est ajoutée) |
+| 7 | Schémas interactifs : terrain animé (loisir, 4-2, 5-1 ; 6 rotations ; avant et après le service ; règle de position vérifiée), gestes en images animées, silhouette des muscles. Chaque fiche s'ouvre sur son schéma | ✅ |
+| 8 | Coach | en cours |
 | 9 | Mode séance | à venir |
 | 10 | Synthèse | à venir |
 | 11 | Programme | à venir |
@@ -95,9 +95,10 @@ npm run base -- --a-blanc   # base de connaissances : rassemble les sources sans
 ```
 src/
   app/          navigation, feuille de route, racine de l'app
-  components/   interface commune (onglets, bandeaux, clé IA, verrou…)
-  screens/      écrans : accueil, Coach, Journal (fil, écriture, détail), Synthèse, Programme, Bibliothèque (liste, fiche, relecture), Réglages, banc d'essai
-  lib/base/     packs de fiches (format, chargement hors ligne), libellés, relecture du jeu de validation
+  components/   interface commune (onglets, bandeaux, clé IA, verrou…) et schémas interactifs (visuels/)
+  screens/      écrans : accueil, Coach, Journal (fil, écriture, détail), Synthèse, Programme, Bibliothèque (liste, fiche, relecture, terrain, gestes), Réglages, banc d'essai
+  lib/base/     packs de fiches (format, sommaire, chargement hors ligne), recherche par les mots et par le sens, libellés, relecture
+  lib/visuels/  schémas : terrain et rotations (règle de position), postures des gestes, silhouette des muscles
   lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod, transcription d'audio
   lib/dictation/ dictée en direct : micro en PCM 16 kHz, Gemini Live, dictée du navigateur, banc d'essai
   lib/journal/  journal de bord : notes, audio d'origine, analyse (étiquettes), recherche, file d'attente

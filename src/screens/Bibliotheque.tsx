@@ -13,6 +13,7 @@ import { avisActuel, chargerRelecture, progression, rapportRelecture, useRelectu
 import { DOMAINES, type Fiche } from '../lib/data/schemas';
 import { observable, useObservable } from '../lib/store/observable';
 import { FicheDetail } from './bibliotheque/FicheDetail';
+import { GestesEcran, LiensOutils, TerrainEcran } from './bibliotheque/Outils';
 import { correspond, FicheCard } from './bibliotheque/parts';
 import { ToggleChip } from './journal/parts';
 
@@ -134,6 +135,7 @@ function ListeValidation({ pack, chemin }: { pack: PackLu; chemin: string[] }) {
       {...(chemin.length ? { onBack: () => window.location.assign(href('bibliotheque')) } : {})}
       showAI={false}
     >
+      {chemin.length === 0 ? <LiensOutils /> : null}
       {enValidation ? <BandeauValidation pack={pack} relecture={relecture} /> : null}
       {pack.ecartees > 0 ? (
         <Banner tone="warn" icon={<AlertIcon size={20} />}>
@@ -196,6 +198,7 @@ function ListeValidation({ pack, chemin }: { pack: PackLu; chemin: string[] }) {
 function PasEncore() {
   return (
     <Screen title="Bibliothèque" route="bibliotheque" back showAI={false}>
+      <LiensOutils />
       <Card>
         <h2 className="m-0 text-[17px] font-semibold">Les premières fiches arrivent bientôt</h2>
         <p className="m-0 text-[15px] leading-relaxed text-soft">
@@ -328,6 +331,7 @@ function ListeBase({ base }: { base: BaseLue }) {
 
   return (
     <Screen title="Bibliothèque" subtitle={`${base.fiches.length} fiches`} route="bibliotheque" back showAI={false}>
+      <LiensOutils />
       {base.validation ? <BandeauRelecture pack={base.validation} /> : null}
       {base.ecartees > 0 ? (
         <Banner tone="warn" icon={<AlertIcon size={20} />}>
@@ -414,6 +418,8 @@ export default function Bibliotheque() {
     void chargerRelecture();
   }, []);
 
+  if (sub[0] === 'terrain') return <TerrainEcran />;
+  if (sub[0] === 'gestes') return <GestesEcran />;
   if (etat.status === 'chargement') return <Screen title="Bibliothèque" route="bibliotheque" back showAI={false}>{null}</Screen>;
   if (etat.status === 'absent') return <PasEncore />;
   if (etat.status === 'erreur') {
