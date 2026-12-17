@@ -404,8 +404,8 @@ export default function Journal() {
     >
       <Card tone="raised">
         <div className="flex flex-wrap items-center gap-2">
-          <Chip tone="accent">Étape 2 sur 13</Chip>
-          <span className="text-xs text-muted">Banc d’essai de la dictée</span>
+          <Chip tone="accent">Banc d’essai</Chip>
+          <span className="text-xs text-muted">Dictée en direct</span>
         </div>
         <p className="m-0 text-[15px] leading-relaxed text-soft">
           Le texte s’écrit pendant que tu parles. Touche un mot pour le corriger sans couper le micro, puis continue.

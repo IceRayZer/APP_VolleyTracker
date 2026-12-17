@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "presentation": {
+      "default": "",
+      "type": "string"
+    },
+    "niveau": {
+      "default": "debutant",
+      "type": "string",
+      "enum": [
+        "debutant",
+        "intermediaire",
+        "avance"
+      ]
+    },
+    "depuis": {
+      "type": "string"
+    },
+    "pratique": {
+      "default": "indoor",
+      "type": "string",
+      "enum": [
+        "indoor",
+        "beach",
+        "les-deux"
+      ]
+    },
+    "postes": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "passeur",
+          "pointu",
+          "central",
+          "receptionneur-attaquant",
+          "libero"
+        ]
+      }
+    },
+    "seancesParSemaine": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 14
+    }
+  },
+  "required": [
+    "niveau",
+    "pratique"
+  ]
+}

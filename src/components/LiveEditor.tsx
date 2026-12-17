@@ -64,7 +64,22 @@ export function LiveEditor({
     onTextChange?.(text);
   };
 
-  /** Point d'insertion : avant l'aperçu en cours, sinon le dernier curseur connu, sinon la fin. */
+  /** Curseur actuel dans la zone de texte, lu directement (l'événement selectionchange arrive en retard). */
+  const liveCaret = (): Range | null => {
+    const el = editorRef.current!;
+    const sel = window.getSelection();
+    if (document.activeElement !== el || !sel || sel.rangeCount === 0) return null;
+    const r = sel.getRangeAt(0);
+    if (!el.contains(r.startContainer) || spanRef.current?.contains(r.startContainer)) return null;
+    const c = r.cloneRange();
+    c.collapse(false);
+    return c;
+  };
+
+  /**
+   * Point d'insertion : avant l'aperçu en cours, sinon le curseur actuel, sinon le dernier curseur
+   * connu, sinon la fin.
+   */
   const insertionRange = (): Range => {
     const el = editorRef.current!;
     const span = spanRef.current;
@@ -74,6 +89,8 @@ export function LiveEditor({
       range.collapse(true);
       return range;
     }
+    const live = liveCaret();
+    if (live) return live;
     const saved = caretRef.current;
     if (saved && el.contains(saved.startContainer)) return saved.cloneRange();
     range.selectNodeContents(el);

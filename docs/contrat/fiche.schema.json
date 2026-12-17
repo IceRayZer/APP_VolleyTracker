@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^fp?_[0-9a-z]+$"
+    },
+    "alias": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "exercice",
+        "theorie",
+        "conseil",
+        "temoignage"
+      ]
+    },
+    "domaine": {
+      "type": "string",
+      "enum": [
+        "technique",
+        "placement",
+        "renfo",
+        "detente",
+        "prevention",
+        "mental"
+      ]
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "resume": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    },
+    "objectif": {
+      "type": "string"
+    },
+    "gestes": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "default": "autre",
+        "type": "string",
+        "enum": [
+          "service",
+          "reception",
+          "passe",
+          "attaque",
+          "contre",
+          "defense",
+          "placement",
+          "deplacements",
+          "physique",
+          "prevention",
+          "mental",
+          "communication",
+          "regles",
+          "autre"
+        ]
+      }
+    },
+    "postes": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "passeur",
+          "pointu",
+          "central",
+          "receptionneur-attaquant",
+          "libero"
+        ]
+      }
+    },
+    "niveau": {
+      "type": "string",
+      "enum": [
+        "debutant",
+        "intermediaire",
+        "avance"
+      ]
+    },
+    "lieux": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "salle",
+          "maison",
+          "exterieur",
+          "plage"
+        ]
+      }
+    },
+    "materiel": {
+      "default": [
+        "aucun"
+      ],
+      "type": "array",
+      "items": {
+        "default": "autre",
+        "type": "string",
+        "enum": [
+          "aucun",
+          "ballon",
+          "mur",
+          "filet",
+          "plots",
+          "elastique",
+          "halteres",
+          "kettlebell",
+          "medecine-ball",
+          "banc",
+          "box",
+          "echelle",
+          "barre",
+          "machine",
+          "tapis",
+          "autre"
+        ]
+      }
+    },
+    "joueurs": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "min"
+      ]
+    },
+    "avecBallon": {
+      "type": "boolean"
+    },
+    "dureeMin": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "dosage": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "repetitions": {
+          "type": "string"
+        },
+        "duree": {
+          "type": "string"
+        },
+        "repos": {
+          "type": "string"
+        }
+      }
+    },
+    "muscles": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "etapes": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pointsCles": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repereVisuel": {
+      "type": "string"
+    },
+    "aEviter": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "faute": {
+            "type": "string"
+          },
+          "correction": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "faute",
+          "correction"
+        ]
+      }
+    },
+    "variantes": {
+      "default": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "type": "object",
+      "properties": {
+        "plusFacile": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "plusDur": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "precautions": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "medias": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "schema"
+              },
+              "ref": {
+                "type": "string"
+              },
+              "legende": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "ref"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "animation"
+              },
+              "url": {
+                "type": "string"
+              },
+              "attribution": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "url"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "image"
+              },
+              "url": {
+                "type": "string"
+              },
+              "attribution": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "url"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "video"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "titre": {
+                "type": "string"
+              },
+              "debutSec": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "langue": {
+                "type": "string"
+              },
+              "enLigneSeulement": {
+                "default": true,
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "kind",
+              "url",
+              "titre"
+            ]
+          }
+        ]
+      }
+    },
+    "sources": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "originalId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "titre": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attribution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "originalId",
+          "licence"
+        ]
+      }
+    },
+    "verification": {
+      "type": "string",
+      "enum": [
+        "generee",
+        "verifiee",
+        "perso"
+      ]
+    },
+    "empreinte": {
+      "type": "string"
+    },
+    "retiree": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "domaine",
+    "titre",
+    "resume",
+    "niveau",
+    "lieux",
+    "joueurs",
+    "avecBallon",
+    "verification"
+  ]
+}

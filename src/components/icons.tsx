@@ -99,6 +99,7 @@ export const KeyIcon = make(
   'KeyIcon',
 );
 export const DownloadIcon = make(<path d="M12 4v11M7 10l5 5 5-5M5 20h14" />, 'DownloadIcon');
+export const UploadIcon = make(<path d="M12 20V9M7 14l5-5 5 5M5 4h14" />, 'UploadIcon');
 export const ShareIcon = make(
   <>
     <path d="M12 3v12M8 7l4-4 4 4" />

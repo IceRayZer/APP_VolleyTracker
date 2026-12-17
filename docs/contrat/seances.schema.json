@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "createdAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "updatedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "deletedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origine": {
+      "type": "string",
+      "enum": [
+        "programme",
+        "coach",
+        "moi"
+      ]
+    },
+    "programmeId": {
+      "type": "string"
+    },
+    "lieu": {
+      "type": "string",
+      "enum": [
+        "salle",
+        "maison",
+        "exterieur",
+        "plage"
+      ]
+    },
+    "blocs": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "titre": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ficheId": {
+                  "type": "string"
+                },
+                "titre": {
+                  "type": "string"
+                },
+                "dosage": {
+                  "type": "object",
+                  "properties": {
+                    "series": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "repetitions": {
+                      "type": "string"
+                    },
+                    "duree": {
+                      "type": "string"
+                    },
+                    "repos": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "dureeMin": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "raison": {
+                  "type": "string"
+                },
+                "chantierId": {
+                  "type": "string"
+                },
+                "fait": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "ressenti": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              "required": [
+                "ficheId",
+                "titre"
+              ]
+            }
+          }
+        },
+        "required": [
+          "titre",
+          "items"
+        ]
+      }
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "prevue",
+        "faite",
+        "sautee"
+      ]
+    },
+    "faiteLe": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "noteId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "createdAt",
+    "updatedAt",
+    "date",
+    "titre",
+    "origine",
+    "statut"
+  ]
+}
