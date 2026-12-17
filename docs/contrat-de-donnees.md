@@ -8,7 +8,7 @@ Tout est dans la base du navigateur (IndexedDB, nommée `volleytracker`), sur to
 
 | Table | Contenu | Clé |
 | --- | --- | --- |
-| `kv` | Réglages, profil, essais de dictée, verrou des clés, date de la dernière sauvegarde | `key` |
+| `kv` | Réglages, profil, essais de dictée, relecture du jeu de validation (`relecture-base`), verrou des clés, date de la dernière sauvegarde | `key` |
 | `secrets` | Clés IA (en clair, ou chiffrées par le verrou) | `id` |
 | `logs` | Journal technique (500 lignes au plus) | auto |
 | `notes` | Notes du journal : texte, dictée, analyse, étiquettes | `id` (`n_…`) |
@@ -102,7 +102,7 @@ Si une version plus récente de l'app s'ouvre dans un autre onglet, l'ancien ong
 
 ## Sauvegarde (fichier .vtbak)
 
-Dans **Réglages → Mes données**. Le fichier contient les notes, audios, photos, fiches perso, favoris, chantiers, séances, programmes, tâches en attente, réglages, profil et essais de dictée. Jamais les clés IA, le verrou ni le journal technique.
+Dans **Réglages → Mes données**. Le fichier contient les notes, audios, photos, fiches perso, favoris, chantiers, séances, programmes, tâches en attente, réglages, profil, essais de dictée et ta relecture des fiches. Jamais les clés IA, le verrou ni le journal technique.
 
 ```
 « VTBK » | format (1 octet) | taille de l'en-tête (4 octets) | en-tête JSON | contenu chiffré

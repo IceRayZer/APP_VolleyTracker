@@ -1,0 +1,100 @@
+name: Base de connaissances
+
+# Fabrique les fiches de la base de connaissances avec l'IA gratuite (Gemini), puis les enregistre
+# dans le dépôt (public/base/ et docs/base/).
+#
+# Deux façons de la lancer :
+# - sur une demande de fusion : poser l'étiquette « base-generer » ; les fiches sont ajoutées à cette
+#   demande de fusion, et l'étiquette est retirée à la fin (la reposer relance) ;
+# - à la main (onglet Actions > Base de connaissances > Run workflow) : depuis main, les fiches
+#   arrivent sur une nouvelle branche base/<lot>-<numéro>.
+#
+# Il faut le secret GEMINI_API_KEY : Settings > Secrets and variables > Actions > New repository secret.
+# La variable GEMINI_MODEL (facultative, même écran, onglet Variables) impose un modèle précis.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      lot:
+        description: Lot à générer
+        default: validation
+        type: choice
+        options: [validation]
+      max:
+        description: Nombre maximal de fiches à (re)générer dans ce lancement
+        default: '50'
+      seulement:
+        description: Ne refaire que ces éléments (clés séparées par des virgules, facultatif)
+        default: ''
+      forcer:
+        description: Refaire aussi les fiches dont rien n'a changé
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: base-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generer:
+    name: Générer les fiches
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'base-generer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BRANCHE: ${{ github.head_ref || github.ref_name }}
+      LOT: ${{ inputs.lot || 'validation' }}
+      MAX: ${{ inputs.max || '50' }}
+      SEULEMENT: ${{ inputs.seulement || '' }}
+      FORCER: ${{ inputs.forcer && '--forcer' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BRANCHE }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Générer et contrôler les fiches
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          args=(--lot "$LOT" --max "$MAX")
+          if [ -n "$SEULEMENT" ]; then args+=(--seulement "$SEULEMENT"); fi
+          if [ -n "$FORCER" ]; then args+=(--forcer); fi
+          node --import ./scripts/ts-resolve.mjs scripts/base/generer.ts "${args[@]}"
+
+      - name: Enregistrer les fiches dans le dépôt
+        if: success() || failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for chemin in public/base docs/base; do
+            if [ -e "$chemin" ]; then git add -A -- "$chemin"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Aucune fiche nouvelle."
+            exit 0
+          fi
+          git commit -m "Base de connaissances : lot $LOT (lancement ${{ github.run_number }})"
+          cible="$BRANCHE"
+          if [ "$cible" = "main" ]; then cible="base/$LOT-${{ github.run_number }}"; fi
+          git push origin "HEAD:$cible"
+          echo "Fiches enregistrées sur la branche $cible." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retirer l'étiquette (la reposer relance)
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/base-generer" || true

@@ -51,6 +51,12 @@ Comme sur Claude : les mots s'affichent pendant que tu parles, avec la ponctuati
 
 Le banc d'essai (Réglages → Dictée) compare les deux sur ton téléphone : note chaque essai, puis « Copier le rapport ». Sans réseau, la dictée en direct ne marche pas : le Journal enregistre alors l'audio seul et le transcrit plus tard (Gemini 3.5 Transcribe, ou Whisper chez Groq en secours).
 
+## La Bibliothèque et la base de connaissances
+
+Des fiches d'exercices, de technique, de placement, de prévention, de mental et de règles, en français, avec leurs étapes, points clés, repère visuel, fautes à éviter, variantes, dosage et sources. Elles sont fabriquées par GitHub Actions à partir de sources ouvertes (free-exercise-db, exercises-dataset, Wikipédia, étude VolleyVeilig, synthèses originales des documents FIVB et mobilesport.ch), rédigées par l'IA gratuite puis contrôlées, et embarquées dans l'app : elles se lisent hors ligne.
+
+Pour l'instant, la Bibliothèque montre le **jeu de validation** (48 fiches) : relis-les une par une, puis « Copier mon avis ». Tout est expliqué dans [docs/base-de-connaissances.md](docs/base-de-connaissances.md).
+
 ## Où en est l'app
 
 | Étape | Contenu | État |
@@ -58,8 +64,9 @@ Le banc d'essai (Réglages → Dictée) compare les deux sur ton téléphone : n
 | 1 | Socle : app installable, hors ligne, clé IA, porte d'entrée unique vers l'IA, mode dégradé, journal technique | ✅ |
 | 2 | Dictée en direct (mots et ponctuation qui s'affichent pendant que tu parles) et banc d'essai | ✅ (essais sur téléphone en cours) |
 | 3 | Contrat de données, migrations testées, file d'attente IA, sauvegarde chiffrée | ✅ |
-| 4 | Journal de bord : note rapide, bilan guidé, note de match, étiquettes automatiques, fil et recherche, file d'attente hors ligne | en cours |
-| 5-6 | Base de connaissances et Bibliothèque | à venir |
+| 4 | Journal de bord : note rapide, bilan guidé, note de match, étiquettes automatiques, fil et recherche, file d'attente hors ligne | ✅ (essai après une vraie séance en cours) |
+| 5 | Base de connaissances, jeu de validation : chaîne de génération sur GitHub Actions, 48 fiches à relire dans la Bibliothèque | en cours |
+| 6 | Base complète et Bibliothèque | à venir |
 | 7 | Schémas interactifs | à venir |
 | 8 | Coach | à venir |
 | 9 | Mode séance | à venir |
@@ -80,15 +87,17 @@ npm test             # tests unitaires (Vitest)
 npm run test:e2e     # tests de bout en bout, téléphone et ordinateur, hors ligne compris (Playwright)
 npm run build        # version de production dans dist/
 npm run icons        # régénère les icônes PNG à partir du dessin SVG
+npm run base -- --a-blanc   # base de connaissances : rassemble les sources sans IA (voir docs/base-de-connaissances.md)
 ```
 
-À chaque modification de `main`, GitHub Actions lance les tests puis publie l'app sur GitHub Pages (`.github/workflows/publier.yml`).
+À chaque modification de `main`, GitHub Actions lance les tests puis publie l'app sur GitHub Pages (`.github/workflows/publier.yml`). Les fiches de la base sont fabriquées par `.github/workflows/base.yml`.
 
 ```
 src/
   app/          navigation, feuille de route, racine de l'app
   components/   interface commune (onglets, bandeaux, clé IA, verrou…)
-  screens/      écrans : accueil, Coach, Journal (fil, écriture, détail), Synthèse, Programme, Bibliothèque, Réglages, banc d'essai
+  screens/      écrans : accueil, Coach, Journal (fil, écriture, détail), Synthèse, Programme, Bibliothèque (liste, fiche, relecture), Réglages, banc d'essai
+  lib/base/     packs de fiches (format, chargement hors ligne), libellés, relecture du jeu de validation
   lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod, transcription d'audio
   lib/dictation/ dictée en direct : micro en PCM 16 kHz, Gemini Live, dictée du navigateur, banc d'essai
   lib/journal/  journal de bord : notes, audio d'origine, analyse (étiquettes), recherche, file d'attente
@@ -97,8 +106,10 @@ src/
   lib/backup/   sauvegarde chiffrée (.vtbak) et restauration par fusion
   lib/crypto/   chiffrement WebCrypto (verrou de la clé, sauvegardes)
   lib/log/      journal technique local et rapport de débogage
+scripts/base/   fabrication de la base de connaissances : sources, sélection, consignes de l'IA, contrôle, lots reprenables
+public/base/    packs de fiches générés et leurs photos
 tests/e2e/      scénarios Playwright
-docs/           contrat de données ; docs/contrat/ garde la forme figée de chaque schéma
+docs/           contrat de données (docs/contrat/ : forme figée de chaque schéma), base de connaissances, rapports de génération (docs/base/)
 ```
 
 Les polices Inter et Space Grotesk (licence SIL Open Font) sont embarquées dans l'app.

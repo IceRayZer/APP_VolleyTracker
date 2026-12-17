@@ -184,3 +184,11 @@ export const TrophyIcon = make(
   'TrophyIcon',
 );
 export const ListIcon = make(<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />, 'ListIcon');
+export const EyeIcon = make(
+  <>
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </>,
+  'EyeIcon',
+);
+export const CrossIcon = make(<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />, 'CrossIcon');

@@ -13,6 +13,7 @@ import { loadTrials } from '../lib/dictation/bench';
 import { log } from '../lib/log/techlog';
 import { formatBytes } from '../lib/platform/device';
 import { loadSettings } from '../lib/store/settings';
+import { RELECTURE_KEY, rechargerRelecture } from '../lib/base/relecture';
 import { DownloadIcon, UploadIcon } from './icons';
 import { Button, Field, inputClass } from './ui';
 
@@ -210,6 +211,7 @@ function ImportForm({ onDone }: { onDone: () => void }) {
       const summary = await importBackup(file, phrase);
       if (summary.kvUpdated.includes('settings')) await loadSettings();
       if (summary.kvUpdated.includes('banc-dictee')) await loadTrials();
+      if (summary.kvUpdated.includes(RELECTURE_KEY)) await rechargerRelecture();
       const changed =
         summary.changed + summary.kvUpdated.length === 0
           ? 'Tout était déjà à jour sur cet appareil.'

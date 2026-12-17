@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "lot": "validation",
+  "consignes": 1,
+  "modele": "gemini-test",
+  "genereLe": "2026-12-17T10:00:00.000Z",
+  "fiches": [
+    {
+      "id": "f_aydn9bnpnqtxsdh4",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "technique",
+      "titre": "La manchette : un plateau stable",
+      "resume": "La manchette sert à recevoir le service et à défendre : les avant-bras forment un plateau qui renvoie le ballon vers la cible.",
+      "objectif": "Recevoir proprement le service pour que le passeur puisse jouer.",
+      "gestes": ["reception", "defense"],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": ["salle", "exterieur"],
+      "materiel": ["ballon"],
+      "joueurs": { "min": 1 },
+      "avecBallon": true,
+      "muscles": [],
+      "etapes": [
+        "Place-toi en position d’attente : pieds écartés, genoux fléchis, poids vers l’avant.",
+        "Déplace-toi pour être derrière le ballon avant de le toucher.",
+        "Joins les mains, bras tendus, pour former un plateau avec les avant-bras.",
+        "Oriente le plateau vers la cible et pousse légèrement avec les jambes."
+      ],
+      "pointsCles": ["Les bras restent tendus.", "Ce sont les jambes qui donnent la force."],
+      "repereVisuel": "Tu vois le ballon toucher tes avant-bras, au-dessus des poignets.",
+      "aEviter": [{ "faute": "Balancer les bras vers le haut.", "correction": "Garde le plateau fixe et pousse avec les jambes." }],
+      "variantes": { "plusFacile": ["Ballon lancé à la main par un partenaire."], "plusDur": ["Réception d’un service réel."] },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "empreinte-manchette",
+      "retiree": false
+    },
+    {
+      "id": "f_d9gxw9ykx37gzg4n",
+      "alias": ["f_1rfyf4jhgcv5qsrv"],
+      "type": "exercice",
+      "domaine": "renfo",
+      "titre": "Dead bug",
+      "resume": "Gainage allongé sur le dos : tu bouges un bras et la jambe opposée sans décoller le bas du dos.",
+      "objectif": "Un tronc solide transmet mieux la force des jambes au bras qui frappe.",
+      "gestes": ["physique", "attaque"],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": ["maison", "salle"],
+      "materiel": ["tapis"],
+      "joueurs": { "min": 1, "max": 1 },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "dosage": { "series": 3, "repetitions": "8 par côté", "repos": "45 s" },
+      "muscles": ["abdominaux", "obliques"],
+      "etapes": [
+        "Allonge-toi sur le dos, bras tendus vers le plafond.",
+        "Monte les genoux à 90 degrés au-dessus des hanches.",
+        "Descends lentement un bras et la jambe opposée sans cambrer.",
+        "Reviens au centre et change de côté."
+      ],
+      "pointsCles": ["Le bas du dos reste collé au sol.", "Expire en descendant."],
+      "repereVisuel": "Tu sens ton bas du dos appuyer contre le sol du début à la fin.",
+      "aEviter": [{ "faute": "Le dos se cambre quand la jambe descend.", "correction": "Réduis l’amplitude." }],
+      "variantes": { "plusFacile": ["Bouge seulement les jambes."], "plusDur": ["Tiens un ballon entre les mains."] },
+      "precautions": [],
+      "medias": [
+        { "kind": "image", "url": "base/medias/f_d9gxw9ykx37gzg4n-0.jpg", "attribution": "Photo : Free Exercise DB, domaine public" },
+        { "kind": "image", "url": "base/medias/f_d9gxw9ykx37gzg4n-1.jpg", "attribution": "Photo : Free Exercise DB, domaine public" }
+      ],
+      "sources": [
+        {
+          "id": "free-exercise-db",
+          "originalId": "Dead_Bug",
+          "titre": "Dead Bug",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dead_Bug.json",
+          "licence": "Unlicense (domaine public)",
+          "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "0276",
+          "titre": "dead bug",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "empreinte-dead-bug",
+      "retiree": false
+    },
+    {
+      "id": "f_6rf0jcpv448vp8x3",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "mental",
+      "titre": "Le libéro : ses droits et ses limites",
+      "resume": "Le libéro est un spécialiste de la défense et de la réception, qui joue seulement à l’arrière.",
+      "gestes": ["regles", "reception"],
+      "postes": ["libero"],
+      "niveau": "debutant",
+      "lieux": ["salle", "maison"],
+      "materiel": ["aucun"],
+      "joueurs": { "min": 1 },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": ["Il porte une tenue d’une autre couleur.", "Il ne sert pas, ne contre pas et n’attaque pas au-dessus du filet."],
+      "pointsCles": ["Il remplace un joueur arrière sans compter dans les remplacements."],
+      "aEviter": [],
+      "variantes": { "plusFacile": [], "plusDur": [] },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-regles",
+          "originalId": "fivb-regles",
+          "titre": "FIVB, Règles officielles du volleyball 2025-2028",
+          "url": "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "empreinte-libero",
+      "retiree": false
+    }
+  ],
+  "revue": {
+    "f_d9gxw9ykx37gzg4n": {
+      "avertissements": [],
+      "ajouts": ["Le lien entre le gainage et la frappe d’attaque."],
+      "doutes": [],
+      "fusion": ["dead bug (exercises-dataset)"],
+      "modele": "gemini-test",
+      "consignes": 1
+    },
+    "f_6rf0jcpv448vp8x3": {
+      "avertissements": ["Mot à remplacer : « libero » (attendu : libéro (avec l’accent))."],
+      "ajouts": [],
+      "doutes": [],
+      "fusion": []
+    }
+  }
+}

@@ -52,7 +52,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        // json et jpg : les fiches de la base de connaissances (public/base/) et leurs photos,
+        // pour que la Bibliothèque marche hors ligne.
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,json,woff2,webmanifest}'],
         navigateFallback: `${BASE}index.html`,
         cleanupOutdatedCaches: true,
       },
