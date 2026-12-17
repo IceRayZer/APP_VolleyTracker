@@ -177,7 +177,19 @@ function CeQuiNeVaPas({ fiche, avis }: { fiche: Fiche; avis: Avis }) {
   );
 }
 
-export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; suivante: (id: string) => string | undefined }) {
+export function FicheDetail({
+  id,
+  pack,
+  suivante,
+  chemin = [],
+}: {
+  id: string;
+  pack: PackLu;
+  suivante: (id: string) => string | undefined;
+  /** Sous-partie de la Bibliothèque d'où l'on vient (['validation'] pour le jeu à relire). */
+  chemin?: string[];
+}) {
+  const retour = chemin.length ? { onBack: () => window.location.assign(href('bibliotheque', ...chemin)) } : { backTo: 'bibliotheque' as const };
   const relecture = useRelecture();
   useEffect(() => {
     void chargerRelecture();
@@ -185,7 +197,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
   const fiche = pack.fiches.find((f) => f.id === id) ?? pack.fiches.find((f) => f.alias.includes(id));
   if (!fiche) {
     return (
-      <Screen title="Fiche" route="bibliotheque" back backTo="bibliotheque">
+      <Screen title="Fiche" route="bibliotheque" back {...retour}>
         <Banner tone="warn" icon={<AlertIcon size={20} />}>
           Cette fiche n’existe plus dans la base.
         </Banner>
@@ -208,7 +220,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
       subtitle={DOMAINE_LABELS[fiche.domaine]}
       route="bibliotheque"
       back
-      backTo="bibliotheque"
+      {...retour}
       banners={false}
       footer={
         enValidation ? (
@@ -229,7 +241,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
             </Button>
             {prochaine ? (
               <a
-                href={href('bibliotheque', 'fiche', prochaine)}
+                href={href('bibliotheque', ...chemin, 'fiche', prochaine)}
                 aria-label="Fiche suivante"
                 className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-on-accent"
               >
@@ -237,7 +249,7 @@ export function FicheDetail({ id, pack, suivante }: { id: string; pack: PackLu; 
               </a>
             ) : (
               <a
-                href={href('bibliotheque')}
+                href={href('bibliotheque', ...chemin)}
                 aria-label="Retour à la liste"
                 className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface text-text"
               >

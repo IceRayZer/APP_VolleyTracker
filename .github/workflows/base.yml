@@ -1,29 +1,33 @@
 name: Base de connaissances
 
 # Fabrique les fiches de la base de connaissances avec l'IA gratuite (Gemini), puis les enregistre
-# dans le dépôt (public/base/ et docs/base/).
+# dans le dépôt (public/base/, docs/base/ et scripts/base/inventaire/).
 #
-# Deux façons de la lancer :
+# Trois façons de la lancer :
+# - tous les jours, tout seul : les lots actifs (scripts/base/lots-actifs.json) avancent jusqu'au
+#   quota gratuit du jour ; les fiches sont enregistrées sur main et l'app est republiée ;
+# - à la main (onglet Actions > Base de connaissances > Run workflow) : même chose, pour les lots choisis ;
 # - sur une demande de fusion : poser l'étiquette « base-generer » ; les fiches sont ajoutées à cette
-#   demande de fusion, et l'étiquette est retirée à la fin (la reposer relance) ;
-# - à la main (onglet Actions > Base de connaissances > Run workflow) : depuis main, les fiches
-#   arrivent sur une nouvelle branche base/<lot>-<numéro>.
+#   demande de fusion, et l'étiquette est retirée à la fin (la reposer relance).
+#
+# Seuls des fichiers de données sont enregistrés sur main par ce lancement, jamais du code.
 #
 # Il faut le secret GEMINI_API_KEY : Settings > Secrets and variables > Actions > New repository secret.
 # La variable GEMINI_MODEL (facultative, même écran, onglet Variables) impose un modèle précis.
 on:
+  schedule:
+    # Tous les jours à 3 h 17 (UTC) : 4 h 17 à Paris en hiver.
+    - cron: '17 3 * * *'
   pull_request:
     types: [labeled]
   workflow_dispatch:
     inputs:
       lot:
-        description: Lot à générer
-        default: validation
-        type: choice
-        options: [validation]
+        description: "Lots à générer : actifs, tous, ou une liste (validation, technique, placement, renfo, detente, prevention, mental)"
+        default: actifs
       max:
-        description: Nombre maximal de fiches à (re)générer dans ce lancement
-        default: '50'
+        description: Nombre maximal de fiches à (re)générer par lot dans ce lancement
+        default: '1000'
       seulement:
         description: Ne refaire que ces éléments (clés séparées par des virgules, facultatif)
         default: ''
@@ -35,6 +39,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # Pour relancer la publication de l'app après l'enregistrement des fiches.
+  actions: write
 
 concurrency:
   group: base-${{ github.head_ref || github.ref }}
@@ -43,13 +49,14 @@ concurrency:
 jobs:
   generer:
     name: Générer les fiches
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'base-generer'
+    if: github.event_name != 'pull_request' || github.event.label.name == 'base-generer'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Le script s'arrête de lui-même avant (option --minutes), en gardant tout ce qui est fait.
+    timeout-minutes: 330
     env:
       BRANCHE: ${{ github.head_ref || github.ref_name }}
-      LOT: ${{ inputs.lot || 'validation' }}
-      MAX: ${{ inputs.max || '50' }}
+      LOT: ${{ inputs.lot || (github.event_name == 'pull_request' && 'validation') || 'actifs' }}
+      MAX: ${{ inputs.max || (github.event_name == 'pull_request' && '50') || '1000' }}
       SEULEMENT: ${{ inputs.seulement || '' }}
       FORCER: ${{ inputs.forcer && '--forcer' || '' }}
     steps:
@@ -70,7 +77,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
-          args=(--lot "$LOT" --max "$MAX")
+          args=(--lot "$LOT" --max "$MAX" --minutes 300)
           if [ -n "$SEULEMENT" ]; then args+=(--seulement "$SEULEMENT"); fi
           if [ -n "$FORCER" ]; then args+=(--forcer); fi
           node --import ./scripts/ts-resolve.mjs scripts/base/generer.ts "${args[@]}"
@@ -80,18 +87,30 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for chemin in public/base docs/base; do
+          for chemin in public/base docs/base scripts/base/inventaire; do
             if [ -e "$chemin" ]; then git add -A -- "$chemin"; fi
           done
           if git diff --cached --quiet; then
             echo "Aucune fiche nouvelle."
             exit 0
           fi
-          git commit -m "Base de connaissances : lot $LOT (lancement ${{ github.run_number }})"
-          cible="$BRANCHE"
-          if [ "$cible" = "main" ]; then cible="base/$LOT-${{ github.run_number }}"; fi
-          git push origin "HEAD:$cible"
-          echo "Fiches enregistrées sur la branche $cible." >> "$GITHUB_STEP_SUMMARY"
+          git commit -m "Base de connaissances : $LOT (lancement ${{ github.run_number }})"
+          # main a pu bouger pendant le lancement (une fusion) : on se remet à jour avant d'envoyer.
+          envoye=0
+          for essai in 1 2 3; do
+            if git pull --rebase origin "$BRANCHE" && git push origin "HEAD:$BRANCHE"; then envoye=1; break; fi
+            sleep $((essai * 10))
+          done
+          if [ "$envoye" != 1 ]; then echo "::error::Impossible d'enregistrer les fiches sur $BRANCHE."; exit 1; fi
+          echo "Fiches enregistrées sur $BRANCHE." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$BRANCHE" = "main" ]; then echo "PUBLIER=1" >> "$GITHUB_ENV"; fi
+
+      # Un envoi fait par ce lancement ne relance pas les autres workflows : on demande la publication.
+      - name: Republier l'app avec les nouvelles fiches
+        if: (success() || failure()) && env.PUBLIER == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/publier.yml/dispatches" -f ref=main
 
       - name: Retirer l'étiquette (la reposer relance)
         if: always() && github.event_name == 'pull_request'

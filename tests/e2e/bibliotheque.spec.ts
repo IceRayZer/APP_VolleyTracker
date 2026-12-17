@@ -89,3 +89,62 @@ test('une fiche se retrouve par un ancien identifiant (fusion)', async ({ page, 
   await page.goto('./#/bibliotheque/fiche/f_inconnue');
   await expect(page.getByText('Cette fiche n’existe plus dans la base.')).toBeVisible();
 });
+
+/** Base complète de test : le sommaire, un pack « renfo » et un pack « technique », plus le jeu de validation. */
+async function servirBase(context: BrowserContext) {
+  await servirLot(context);
+  const validation = JSON.parse(readFileSync(new URL('./fixtures/validation.json', import.meta.url), 'utf8')) as {
+    fiches: Array<{ domaine: string }>;
+  };
+  const pack = (lot: string) => JSON.stringify({ ...validation, lot, fiches: validation.fiches.filter((f) => f.domaine === lot || (lot === 'technique' && f.domaine === 'mental')) });
+  const date = '2026-12-17T10:00:00.000Z';
+  const index = {
+    format: 1,
+    genereLe: date,
+    packs: [
+      { lot: 'validation', fiches: 3, consignes: 1, genereLe: date, vecteurs: false },
+      { lot: 'technique', fiches: 2, consignes: 1, genereLe: date, vecteurs: true },
+      { lot: 'renfo', fiches: 1, consignes: 1, genereLe: date, vecteurs: true },
+    ],
+  };
+  await context.route('**/base/index.json', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(index) }));
+  await context.route('**/base/technique.json', (route) => route.fulfill({ contentType: 'application/json', body: pack('technique') }));
+  await context.route('**/base/renfo.json', (route) => route.fulfill({ contentType: 'application/json', body: pack('renfo') }));
+  await context.route('**/base/*.vec.json', (route) =>
+    route.fulfill({ contentType: 'application/json', body: JSON.stringify({ format: 1, lot: 'renfo', modele: 'gemini-embedding-001', dimension: 3, vecteurs: {} }) }),
+  );
+}
+
+test('base complète : parcourir, chercher par les mots, et retrouver le jeu de validation', async ({ page, context }) => {
+  await servirBase(context);
+  await finishOnboarding(page);
+  await page.getByRole('link', { name: 'Bibliothèque' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Bibliothèque', level: 1 })).toBeVisible();
+  await expect(page.getByText('3 fiches', { exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Technique avec ballon' }).getByTestId('carte-fiche')).toHaveCount(1);
+  await expect(page.getByTestId('carte-fiche')).toHaveCount(3);
+
+  // Recherche par les mots, avec un synonyme du corps ; la recherche par le sens demande la clé.
+  await page.getByLabel('Chercher une fiche').fill('abdos');
+  await expect(page.getByTestId('carte-fiche')).toHaveCount(1);
+  await expect(page.getByTestId('carte-fiche')).toContainText('Dead bug');
+  await expect(page.getByTestId('resultats-sens')).toContainText('ajoute ta clé Gemini');
+
+  // Une fiche de la base se lit sans les boutons de relecture.
+  await page.getByTestId('carte-fiche').click();
+  await expect(page.getByTestId('titre-fiche')).toHaveText('Dead bug');
+  await expect(page.getByRole('button', { name: 'C’est juste' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Retour' }).click();
+
+  // Le jeu de validation reste à relire, à part.
+  await page.getByLabel('Chercher une fiche').fill('');
+  await page.getByRole('link', { name: /Jeu de validation/ }).click();
+  await expect(page.getByRole('heading', { name: 'Jeu de validation', level: 1 })).toBeVisible();
+  await expect(page.getByTestId('progression')).toHaveText('0 / 3 relues');
+  await page.getByTestId('carte-fiche').filter({ hasText: 'La manchette' }).click();
+  await expect(page).toHaveURL(/#\/bibliotheque\/validation\/fiche\//);
+  await page.getByRole('button', { name: 'C’est juste' }).click();
+  await page.getByRole('button', { name: 'Retour' }).click();
+  await expect(page.getByTestId('progression')).toHaveText('1 / 3 relues');
+});

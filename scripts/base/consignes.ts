@@ -47,6 +47,11 @@ export const ficheIASchema = z.object({
 });
 export type FicheIA = z.infer<typeof ficheIASchema>;
 
+/** Plusieurs fiches en un appel (exercices tirés des bases ouvertes) : chacune rappelle sa clé. */
+export const paquetIASchema = z.object({
+  fiches: z.array(ficheIASchema.extend({ cle: z.string().describe('La clé de l’exercice, recopiée telle quelle.') })),
+});
+
 export { DOMAINE_LABELS };
 
 const TYPE_CONSIGNES = {
@@ -112,6 +117,28 @@ export function construirePrompt(element: ElementSelection, materiaux: Materiau[
     'Réponds avec la fiche au format JSON demandé.',
   ]
     .filter((line) => line !== '')
+    .join('\n');
+}
+
+/** Paquet de plusieurs exercices : une fiche par exercice, chacune avec sa clé. */
+export function construirePromptPaquet(paquet: Array<{ element: ElementSelection; materiaux: Materiau[] }>): string {
+  let n = 0;
+  return [
+    `FICHES À RÉDIGER : ${paquet.length} exercices, une fiche par exercice, dans l’ordre.`,
+    'Chaque fiche suit toutes les règles, comme si elle était seule. Recopie la clé de chaque exercice dans le champ « cle ».',
+    ...paquet.flatMap(({ element, materiaux }) => [
+      '',
+      `=== EXERCICE clé « ${element.cle} » ===`,
+      `Domaine : ${DOMAINE_LABELS[element.domaine]}`,
+      `Type : ${element.type}. ${TYPE_CONSIGNES[element.type]}`,
+      `Sujet : ${element.sujet}`,
+      materiaux.length > 1 ? 'Ces documents décrivent le même exercice dans des bases différentes : fais-en une seule fiche.' : '',
+      ...materiaux.map((m) => blocMateriau(m, (n += 1))),
+    ]),
+    '',
+    'Réponds avec { "fiches": [...] } au format JSON demandé.',
+  ]
+    .filter((line, i, all) => line !== '' || (i > 0 && all[i - 1] !== ''))
     .join('\n');
 }
 

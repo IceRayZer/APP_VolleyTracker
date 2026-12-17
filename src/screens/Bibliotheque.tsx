@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSubPath } from '../app/router';
-import { AlertIcon, CheckIcon, CopyIcon, InfoIcon, SearchIcon } from '../components/icons';
+import { href, useSubPath } from '../app/router';
+import { AlertIcon, CheckIcon, ChevronIcon, CopyIcon, InfoIcon, SearchIcon } from '../components/icons';
 import { Screen } from '../components/Shell';
 import { Banner, Button, Card, cx, inputClass } from '../components/ui';
 import { DOMAINE_COURT, DOMAINE_LABELS } from '../lib/base/labels';
-import { useLot } from '../lib/base/load';
+import { useBase, type BaseLue } from '../lib/base/load';
 import type { PackLu } from '../lib/base/pack';
+import { rechercherMots, rechercherSens, type EtatSens } from '../lib/base/recherche';
+import { useOnline } from '../lib/platform/online';
+import { secretsStore } from '../lib/store/secrets';
 import { avisActuel, chargerRelecture, progression, rapportRelecture, useRelecture, type Relecture } from '../lib/base/relecture';
 import { DOMAINES, type Fiche } from '../lib/data/schemas';
 import { observable, useObservable } from '../lib/store/observable';
@@ -14,11 +17,11 @@ import { correspond, FicheCard } from './bibliotheque/parts';
 import { ToggleChip } from './journal/parts';
 
 /**
- * Bibliothèque. Pour l'étape 5, elle montre le jeu de validation : une cinquantaine de fiches
- * générées automatiquement, à relire une par une avant de lancer la génération complète.
+ * Bibliothèque : toutes les fiches de la base (un pack par domaine), avec la recherche par les mots
+ * (hors ligne compris) et par le sens (en ligne, avec ta clé Gemini). Le jeu de validation (une
+ * cinquantaine de fiches à relire avant la génération complète) reste à part, sous
+ * #/bibliotheque/validation ; tant que la base complète n'existe pas, c'est lui qui s'affiche.
  */
-
-const LOT = 'validation';
 
 type Domaine = Fiche['domaine'];
 type FiltreStatut = 'toutes' | 'a-relire' | 'a-revoir';
@@ -110,7 +113,7 @@ function BandeauValidation({ pack, relecture }: { pack: PackLu; relecture: Relec
   );
 }
 
-function Liste({ pack }: { pack: PackLu }) {
+function ListeValidation({ pack, chemin }: { pack: PackLu; chemin: string[] }) {
   const relecture = useRelecture();
   const filtres = useObservable(filtresStore);
   const set = (patch: Partial<Filtres>) => filtresStore.set((f) => ({ ...f, ...patch }));
@@ -123,7 +126,14 @@ function Liste({ pack }: { pack: PackLu }) {
   const parDomaine = DOMAINES.map((d) => ({ domaine: d, fiches: liste.filter((f) => f.domaine === d) })).filter((g) => g.fiches.length > 0);
 
   return (
-    <Screen title="Bibliothèque" subtitle={`${pack.fiches.length} fiches`} route="bibliotheque" back showAI={false}>
+    <Screen
+      title={chemin.length ? 'Jeu de validation' : 'Bibliothèque'}
+      subtitle={`${pack.fiches.length} fiches`}
+      route="bibliotheque"
+      back
+      {...(chemin.length ? { onBack: () => window.location.assign(href('bibliotheque')) } : {})}
+      showAI={false}
+    >
       {enValidation ? <BandeauValidation pack={pack} relecture={relecture} /> : null}
       {pack.ecartees > 0 ? (
         <Banner tone="warn" icon={<AlertIcon size={20} />}>
@@ -175,7 +185,7 @@ function Liste({ pack }: { pack: PackLu }) {
             {DOMAINE_LABELS[g.domaine]} · {g.fiches.length}
           </h2>
           {g.fiches.map((f) => (
-            <FicheCard key={f.id} fiche={f} avis={avisActuel(relecture, f)} relecture={enValidation} />
+            <FicheCard key={f.id} fiche={f} avis={avisActuel(relecture, f)} relecture={enValidation} chemin={chemin} />
           ))}
         </section>
       ))}
@@ -197,9 +207,209 @@ function PasEncore() {
   );
 }
 
+// --- Base complète ---------------------------------------------------------------------------
+
+interface FiltresBase {
+  domaine: Domaine | 'tous';
+  maison: boolean;
+  ballon: boolean;
+  recherche: string;
+}
+
+const filtresBaseStore = observable<FiltresBase>({ domaine: 'tous', maison: false, ballon: false, recherche: '' });
+const PAR_PAGE = 40;
+const APERCU = 6;
+
+type Sens = EtatSens | { status: 'en-cours' };
+
+/** Recherche par le sens, lancée un instant après la dernière frappe. */
+function useRechercheSens(base: BaseLue, recherche: string, fiches: Fiche[]): Sens {
+  const enLigne = useOnline();
+  const cle = useObservable(secretsStore).keys.gemini.state;
+  const [etat, setEtat] = useState<Sens>({ status: 'inactif' });
+  useEffect(() => {
+    const requete = recherche.trim();
+    if (requete.length < 3 || base.vecteurs.length === 0) {
+      setEtat({ status: 'inactif' });
+      return;
+    }
+    if (!enLigne) {
+      setEtat({ status: 'hors-ligne' });
+      return;
+    }
+    const controle = new AbortController();
+    setEtat({ status: 'en-cours' });
+    const minuteur = setTimeout(() => {
+      void rechercherSens({ fiches, lots: base.vecteurs, requete, signal: controle.signal }).then((e) => {
+        if (!controle.signal.aborted) setEtat(e);
+      });
+    }, 700);
+    return () => {
+      clearTimeout(minuteur);
+      controle.abort();
+    };
+  }, [base.vecteurs, recherche, fiches, enLigne, cle]);
+  return etat;
+}
+
+function filtrerBase(fiches: Fiche[], f: FiltresBase): Fiche[] {
+  return fiches.filter(
+    (x) => (f.domaine === 'tous' || x.domaine === f.domaine) && (!f.maison || x.lieux.includes('maison')) && (!f.ballon || x.avecBallon),
+  );
+}
+
+function ResultatsSens({ sens, dejaMontrees }: { sens: Sens; dejaMontrees: Set<string> }) {
+  if (sens.status === 'inactif' || sens.status === 'indisponible') return null;
+  const note = (texte: React.ReactNode) => <p className="m-0 text-sm text-muted">{texte}</p>;
+  let contenu: React.ReactNode;
+  if (sens.status === 'en-cours') contenu = note('Recherche par le sens…');
+  else if (sens.status === 'hors-ligne') contenu = note('Hors ligne : recherche par les mots seulement.');
+  else if (sens.status === 'sans-cle')
+    contenu = note(
+      <>
+        Pour chercher aussi par le sens, ajoute ta clé Gemini dans les{' '}
+        <a href={href('reglages')} className="font-semibold text-accent-text underline">
+          réglages
+        </a>
+        .
+      </>,
+    );
+  else if (sens.status === 'erreur') contenu = note(`Recherche par le sens impossible pour le moment (${sens.message}).`);
+  else {
+    const autres = sens.resultats.filter((r) => !dejaMontrees.has(r.fiche.id));
+    if (autres.length === 0) return null;
+    contenu = autres.map((r) => <FicheCard key={r.fiche.id} fiche={r.fiche} avis={undefined} relecture={false} />);
+  }
+  return (
+    <section className="flex flex-col gap-2" aria-label="Par le sens" data-testid="resultats-sens">
+      <h2 className="m-0 mt-1 text-xs font-semibold tracking-[0.06em] text-muted uppercase">Proches par le sens</h2>
+      {contenu}
+    </section>
+  );
+}
+
+function BandeauRelecture({ pack }: { pack: PackLu }) {
+  const relecture = useRelecture();
+  const p = progression(pack, relecture);
+  if (p.total === 0) return null;
+  return (
+    <a
+      href={href('bibliotheque', 'validation')}
+      className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 text-text no-underline hover:bg-surface-2/60"
+    >
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="text-[15px] font-semibold">Jeu de validation</span>
+        <span className="text-[13px] text-muted">
+          {p.relues} / {p.total} fiches relues
+        </span>
+      </span>
+      <ChevronIcon size={20} className="text-faint" />
+    </a>
+  );
+}
+
+function ListeBase({ base }: { base: BaseLue }) {
+  const filtres = useObservable(filtresBaseStore);
+  const set = (patch: Partial<FiltresBase>) => {
+    filtresBaseStore.set((f) => ({ ...f, ...patch }));
+    setPages(1);
+  };
+  const [pages, setPages] = useState(1);
+  const filtrees = useMemo(() => filtrerBase(base.fiches, filtres), [base.fiches, filtres]);
+  const mots = useMemo(() => rechercherMots(filtrees, filtres.recherche), [filtrees, filtres.recherche]);
+  const sens = useRechercheSens(base, filtres.recherche, filtrees);
+  const cherche = filtres.recherche.trim().length > 0;
+  const montrees = mots.fiches.slice(0, pages * PAR_PAGE);
+  useEffect(() => {
+    ordreAffiche = montrees.map((f) => f.id);
+  }, [montrees]);
+
+  const groupes = DOMAINES.map((d) => ({ domaine: d, fiches: filtrees.filter((f) => f.domaine === d) })).filter((g) => g.fiches.length > 0);
+
+  return (
+    <Screen title="Bibliothèque" subtitle={`${base.fiches.length} fiches`} route="bibliotheque" back showAI={false}>
+      {base.validation ? <BandeauRelecture pack={base.validation} /> : null}
+      {base.ecartees > 0 ? (
+        <Banner tone="warn" icon={<AlertIcon size={20} />}>
+          {base.ecartees} fiche(s) abîmée(s) ont été écartées.
+        </Banner>
+      ) : null}
+
+      <div className="relative">
+        <SearchIcon size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-faint" />
+        <input
+          type="search"
+          aria-label="Chercher une fiche"
+          placeholder="Chercher : manchette, épaule, mal aux genoux…"
+          value={filtres.recherche}
+          onChange={(e) => set({ recherche: e.target.value })}
+          className={cx(inputClass, 'pl-11')}
+        />
+      </div>
+      <div className="vt-noscroll -mx-5 flex gap-2 overflow-x-auto px-5" role="group" aria-label="Filtrer par domaine">
+        <ToggleChip pressed={filtres.domaine === 'tous'} onClick={() => set({ domaine: 'tous' })}>
+          Toutes
+        </ToggleChip>
+        {DOMAINES.map((d) => (
+          <ToggleChip key={d} pressed={filtres.domaine === d} onClick={() => set({ domaine: d })}>
+            {DOMAINE_COURT[d]}
+          </ToggleChip>
+        ))}
+      </div>
+      <div className="flex gap-2" role="group" aria-label="Autres filtres">
+        <ToggleChip pressed={filtres.maison} onClick={() => set({ maison: !filtres.maison })}>
+          À la maison
+        </ToggleChip>
+        <ToggleChip pressed={filtres.ballon} onClick={() => set({ ballon: !filtres.ballon })}>
+          Avec ballon
+        </ToggleChip>
+      </div>
+
+      {cherche || filtres.domaine !== 'tous' ? (
+        <>
+          {cherche ? (
+            <p className="m-0 text-sm text-muted" role="status">
+              {mots.fiches.length === 0
+                ? 'Aucune fiche ne contient ces mots.'
+                : mots.partiel
+                  ? 'Aucune fiche ne contient tous ces mots : voici celles qui en contiennent le plus.'
+                  : `${mots.fiches.length} fiche(s) trouvée(s).`}
+            </p>
+          ) : null}
+          <div className="flex flex-col gap-2">
+            {montrees.map((f) => (
+              <FicheCard key={f.id} fiche={f} avis={undefined} relecture={false} />
+            ))}
+          </div>
+          {mots.fiches.length > montrees.length ? (
+            <Button onClick={() => setPages((p) => p + 1)}>Afficher plus ({mots.fiches.length - montrees.length} restantes)</Button>
+          ) : null}
+          {cherche ? <ResultatsSens sens={sens} dejaMontrees={new Set(montrees.map((f) => f.id))} /> : null}
+        </>
+      ) : (
+        groupes.map((g) => (
+          <section key={g.domaine} className="flex flex-col gap-2" aria-label={DOMAINE_LABELS[g.domaine]}>
+            <h2 className="m-0 mt-1 text-xs font-semibold tracking-[0.06em] text-muted uppercase">
+              {DOMAINE_LABELS[g.domaine]} · {g.fiches.length}
+            </h2>
+            {g.fiches.slice(0, APERCU).map((f) => (
+              <FicheCard key={f.id} fiche={f} avis={undefined} relecture={false} />
+            ))}
+            {g.fiches.length > APERCU ? (
+              <Button variant="ghost" onClick={() => set({ domaine: g.domaine })}>
+                Voir les {g.fiches.length} fiches
+              </Button>
+            ) : null}
+          </section>
+        ))
+      )}
+    </Screen>
+  );
+}
+
 export default function Bibliotheque() {
   const sub = useSubPath();
-  const etat = useLot(LOT);
+  const etat = useBase();
   useEffect(() => {
     void chargerRelecture();
   }, []);
@@ -215,14 +425,43 @@ export default function Bibliotheque() {
       </Screen>
     );
   }
-  const pack = etat.pack;
-  if (sub[0] === 'fiche' && sub[1]) {
-    const suivante = (id: string) => {
-      const ordre = ordreAffiche.length ? ordreAffiche : pack.fiches.map((f) => f.id);
-      const i = ordre.indexOf(id);
-      return i >= 0 ? ordre[i + 1] : undefined;
-    };
-    return <FicheDetail key={sub[1]} id={sub[1]} pack={pack} suivante={suivante} />;
+  const base = etat.base;
+  const complete = base.packs.length > 0;
+  const suivante = (fiches: Fiche[]) => (id: string) => {
+    const ordre = ordreAffiche.length ? ordreAffiche : fiches.map((f) => f.id);
+    const i = ordre.indexOf(id);
+    return i >= 0 ? ordre[i + 1] : undefined;
+  };
+
+  // Le jeu de validation, à part, quand la base complète existe.
+  if (complete && sub[0] === 'validation' && base.validation) {
+    const pack = base.validation;
+    if (sub[1] === 'fiche' && sub[2]) {
+      return <FicheDetail key={sub[2]} id={sub[2]} pack={pack} suivante={suivante(pack.fiches)} chemin={['validation']} />;
+    }
+    return <ListeValidation pack={pack} chemin={['validation']} />;
   }
-  return <Liste pack={pack} />;
+
+  if (!complete) {
+    const pack = base.validation;
+    if (!pack) return <PasEncore />;
+    if (sub[0] === 'fiche' && sub[1]) return <FicheDetail key={sub[1]} id={sub[1]} pack={pack} suivante={suivante(pack.fiches)} />;
+    return <ListeValidation pack={pack} chemin={[]} />;
+  }
+
+  if (sub[0] === 'fiche' && sub[1]) {
+    // Une fiche du jeu de validation pas encore reprise dans un pack se lit quand même.
+    const enPlus = (base.validation?.fiches ?? []).filter((f) => !base.fiches.some((x) => x.id === f.id));
+    const pack: PackLu = {
+      lot: 'base',
+      consignes: 0,
+      modele: '',
+      genereLe: '',
+      fiches: [...base.fiches, ...enPlus],
+      revue: base.revue,
+      ecartees: 0,
+    };
+    return <FicheDetail key={sub[1]} id={sub[1]} pack={pack} suivante={suivante(base.fiches)} />;
+  }
+  return <ListeBase base={base} />;
 }

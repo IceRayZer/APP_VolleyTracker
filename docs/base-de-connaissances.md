@@ -17,6 +17,42 @@ Avant de générer toute la base (étape 6), la chaîne tourne sur **48 fiches r
 
 Tu relis chaque fiche dans l'app (Bibliothèque : « C'est juste » ou « À revoir », avec ce qui ne va pas), puis « Copier mon avis » et tu me l'envoies. J'ajuste les consignes (`scripts/base/consignes.ts`), on relance, et l'étape 5 est terminée quand l'échantillon te va.
 
+## Étape 6 : la base complète
+
+Une fois l'échantillon validé, la même chaîne fabrique **un pack par domaine** (`scripts/base/lots.ts`) :
+
+| Lot | Ce qu'il contient |
+| --- | --- |
+| `technique`, `placement`, `mental` | Les fiches du jeu de validation, puis les **sujets inventoriés** dans les documents (voir plus bas) |
+| `renfo`, `detente`, `prevention` | Tous les exercices de free-exercise-db et d'exercises-dataset, rangés par domaine (`scripts/base/domaines.ts`), plus les sujets de prévention inventoriés. Environ 1 650 en renfo, 130 en détente, 170 en prévention |
+
+- **Ordre** : le jeu de validation d'abord, puis free-exercise-db (avec photos), puis l'autre base ; dans chaque base, le matériel simple (poids du corps, élastique, haltères…) avant les machines. Le quota de chaque jour sert d'abord aux fiches les plus utiles.
+- **Paquets** : les exercices des bases ouvertes partent par 5 dans un seul appel à l'IA (3 fois moins d'appels). Une fiche absente du paquet ou refusée par le contrôle repart seule, avec une seconde chance.
+- **Reprise** : une fiche déjà faite dans un autre pack (le jeu de validation) avec la même empreinte est reprise telle quelle, sans appel.
+- **Photos** : celles des gros lots restent sur free-exercise-db (domaine public) au lieu d'être copiées dans le dépôt ; l'app les garde après le premier affichage pour les revoir hors ligne.
+
+### Inventaire des documents
+
+`scripts/base/inventaire.ts` lit chaque document (manuels des entraîneurs FIVB niveaux I et II, cahier mobilesport.ch, règles FIVB, étude VolleyVeilig) par groupes d'environ 12 000 caractères et demande à l'IA la liste des sujets qui méritent une fiche : gestes, exercices avec ballon, systèmes de jeu, règles utiles, prévention, mental. Il ignore l'organisation de club, l'arbitrage officiel, l'enseignement aux enfants.
+
+- Chaque sujet garde 2 à 6 mots-clés **vérifiés** dans les pages (sinon il est écarté), qui servent ensuite à retrouver ses passages.
+- Un sujet présent dans plusieurs documents ne donne qu'une fiche, qui puise dans chacun ; un sujet déjà couvert par le jeu de validation n'est pas refait.
+- L'inventaire est rangé dans `scripts/base/inventaire/<document>.json` : seulement des titres et des consignes rédigés par l'IA, plus les mots-clés, jamais de texte des documents. Un groupe de pages déjà lu n'est jamais relu.
+
+### Recherche par le sens
+
+Après les lots, le script calcule les **vecteurs de sens** de chaque fiche (modèle d'embedding de Gemini, 256 dimensions rangées sur 8 bits) dans `public/base/<lot>.vec.json`. Dans l'app, ta question est changée en vecteur avec ta clé (un petit appel gratuit) et comparée aux fiches : « j'ai mal aux genoux après les sauts » trouve des fiches qui ne contiennent aucun de ces mots. Hors ligne ou sans clé, la recherche par les mots (avec synonymes du volley et du corps) marche seule.
+
+### Lancement quotidien
+
+Le workflow tourne **tous les jours à 3 h 17 (UTC)** sur les lots listés dans `scripts/base/lots-actifs.json` (au départ : `validation` seulement). Il avance jusqu'au quota gratuit du jour ou jusqu'à 5 heures de travail, enregistre les fichiers de données directement sur `main` (jamais de code), puis relance la publication de l'app. Le lendemain, il reprend là où il s'est arrêté.
+
+Quand l'échantillon te va, il suffit d'y mettre tous les domaines :
+
+```json
+["validation", "technique", "placement", "renfo", "detente", "prevention", "mental"]
+```
+
 ## Droits des sources
 
 | Source | Licence | Ce qu'on en fait |
@@ -46,17 +82,24 @@ Le contrôle automatique refuse une fiche qui reprend 12 mots à la suite d'un d
 Il faut une fois le secret **`GEMINI_API_KEY`** (ta clé gratuite Google AI Studio) : *Settings → Secrets and variables → Actions → New repository secret*. La variable facultative `GEMINI_MODEL` impose un modèle précis.
 
 - **Sur une demande de fusion** : poser l'étiquette `base-generer`. Les fiches sont ajoutées à la demande de fusion et l'étiquette est retirée à la fin (la reposer relance).
-- **À la main** : onglet *Actions → Base de connaissances → Run workflow* (lot, nombre maximal, éléments à refaire, forcer). Depuis `main`, les fiches arrivent sur une nouvelle branche `base/<lot>-<numéro>`.
+- **Tous les jours, tout seul** : les lots actifs (voir plus haut). Les fiches arrivent sur `main` et l'app est republiée.
+- **À la main** : onglet *Actions → Base de connaissances → Run workflow* (lots : `actifs`, `tous` ou une liste ; nombre maximal par lot ; éléments à refaire ; forcer). Même enregistrement sur `main`.
 
 En local :
 
 ```bash
 node --import ./scripts/ts-resolve.mjs scripts/base/generer.ts --a-blanc           # rassemble les sources, sans IA
 GEMINI_API_KEY=… node --import ./scripts/ts-resolve.mjs scripts/base/generer.ts --lot validation --max 5
+GEMINI_API_KEY=… node --import ./scripts/ts-resolve.mjs scripts/base/generer.ts --lot renfo,detente --minutes 30
 ```
 
-Options : `--max N`, `--seulement technique/manchette,Plank`, `--forcer`. Les téléchargements sont gardés dans `.cache/base/` (non versionné).
+Options : `--lot actifs|tous|liste`, `--max N` (par lot), `--seulement technique/manchette,Plank`, `--forcer`, `--minutes N` (arrêt propre après N minutes). Variables facultatives : `GEMINI_MODEL`, `GEMINI_EMBED_MODEL`. Les téléchargements sont gardés dans `.cache/base/` (non versionné).
 
 ## Format d'un pack
 
 `src/lib/base/pack.ts` : `{ format, lot, consignes, modele, genereLe, fiches, revue }`. Chaque fiche suit `ficheSchema` (`src/lib/data/schemas.ts`) ; l'app valide les fiches une par une et écarte celles qui sont abîmées. `revue` garde, par fiche, les avertissements du contrôle, les ajouts hors source, les doutes de l'IA et les fusions, pour la relecture.
+
+À côté des packs (`src/lib/base/catalogue.ts`) :
+
+- `public/base/index.json` : le sommaire `{ format, genereLe, packs: [{ lot, fiches, consignes, genereLe, vecteurs }] }`. L'app le lit en premier ; sans sommaire, elle montre le jeu de validation seul.
+- `public/base/<lot>.vec.json` : `{ format, lot, modele, dimension, vecteurs: { <id>: { e: empreinte, v: base64 } } }`. Pas copié pour le hors ligne (la recherche par le sens a besoin du réseau).

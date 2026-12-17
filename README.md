@@ -55,7 +55,7 @@ Le banc d'essai (Réglages → Dictée) compare les deux sur ton téléphone : n
 
 Des fiches d'exercices, de technique, de placement, de prévention, de mental et de règles, en français, avec leurs étapes, points clés, repère visuel, fautes à éviter, variantes, dosage et sources. Elles sont fabriquées par GitHub Actions à partir de sources ouvertes (free-exercise-db, exercises-dataset, Wikipédia, étude VolleyVeilig, synthèses originales des documents FIVB et mobilesport.ch), rédigées par l'IA gratuite puis contrôlées, et embarquées dans l'app : elles se lisent hors ligne.
 
-Pour l'instant, la Bibliothèque montre le **jeu de validation** (48 fiches) : relis-les une par une, puis « Copier mon avis ». Tout est expliqué dans [docs/base-de-connaissances.md](docs/base-de-connaissances.md).
+D'abord, la Bibliothèque montre le **jeu de validation** (48 fiches) : relis-les une par une, puis « Copier mon avis ». Une fois l'échantillon validé, toute la base se fabrique toute seule, un peu chaque jour (quota gratuit), et la Bibliothèque montre toutes les fiches par domaine, avec la recherche par les mots (hors ligne compris) et par le sens (avec ta clé Gemini). Le jeu de validation reste accessible en haut de la liste. Tout est expliqué dans [docs/base-de-connaissances.md](docs/base-de-connaissances.md).
 
 ## Où en est l'app
 
@@ -65,8 +65,8 @@ Pour l'instant, la Bibliothèque montre le **jeu de validation** (48 fiches) : r
 | 2 | Dictée en direct (mots et ponctuation qui s'affichent pendant que tu parles) et banc d'essai | ✅ (essais sur téléphone en cours) |
 | 3 | Contrat de données, migrations testées, file d'attente IA, sauvegarde chiffrée | ✅ |
 | 4 | Journal de bord : note rapide, bilan guidé, note de match, étiquettes automatiques, fil et recherche, file d'attente hors ligne | ✅ (essai après une vraie séance en cours) |
-| 5 | Base de connaissances, jeu de validation : chaîne de génération sur GitHub Actions, 48 fiches à relire dans la Bibliothèque | en cours |
-| 6 | Base complète et Bibliothèque | à venir |
+| 5 | Base de connaissances, jeu de validation : chaîne de génération sur GitHub Actions, 48 fiches à relire dans la Bibliothèque | ✅ (relecture de l'échantillon dès que la clé Gemini est ajoutée) |
+| 6 | Base complète et Bibliothèque : un pack par domaine (environ 2 000 exercices + les sujets des manuels), lancement quotidien automatique, recherche par les mots et par le sens | en cours |
 | 7 | Schémas interactifs | à venir |
 | 8 | Coach | à venir |
 | 9 | Mode séance | à venir |

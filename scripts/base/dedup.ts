@@ -32,8 +32,19 @@ function singulier(mot: string): string {
   return mot;
 }
 
+const cache = new Map<string, { mots: string; colle: string }>();
+
 /** Les deux clés de comparaison d'un nom d'exercice : mots triés, et mots collés (push-up = pushups). */
 export function clesDeNom(nom: string): { mots: string; colle: string } {
+  let cles = cache.get(nom);
+  if (!cles) {
+    cles = calculerCles(nom);
+    cache.set(nom, cles);
+  }
+  return cles;
+}
+
+function calculerCles(nom: string): { mots: string; colle: string } {
   const mots = plier(nom.replace(/-/g, ' '))
     .split(' ')
     .filter((m) => m && !MOTS_VIDES.has(m))
