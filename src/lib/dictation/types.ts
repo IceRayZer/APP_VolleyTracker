@@ -39,6 +39,11 @@ export interface DictationHandlers {
   onError(error: DictationError): void;
   /** Messages bruts du service, pour le rapport du banc d'essai. */
   onDebug?(line: string): void;
+  /**
+   * Flux du micro, quand le moteur l'ouvre lui-même (Gemini en direct) : permet d'enregistrer
+   * l'audio d'origine en parallèle. La dictée du navigateur ne le fournit pas.
+   */
+  onStream?(stream: MediaStream): void;
 }
 
 export interface DictationSession {

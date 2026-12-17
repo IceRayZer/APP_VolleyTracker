@@ -64,12 +64,22 @@ export function retryPlan(failure: JobFailure, attempts: number): RetryPlan {
   }
 }
 
-/** Ajoute une tâche, sauf si la même (même type, même élément) attend déjà. */
+/**
+ * Ajoute une tâche, sauf si la même (même type, même élément) attend déjà : elle est alors
+ * avancée à maintenant. Si la même tâche est en cours, une nouvelle passe après elle
+ * (la note a changé pendant son analyse) ; une tâche en échec est remplacée.
+ */
 export async function enqueue(kind: JobKind, targetId: string, now = Date.now()): Promise<Job> {
   return db.transaction('rw', db.jobs, async () => {
-    const existing = await db.jobs.where('[kind+targetId]').equals([kind, targetId]).first();
-    if (existing && existing.status !== 'echec') return existing;
-    if (existing) await db.jobs.delete(existing.id);
+    const existing = await db.jobs.where('[kind+targetId]').equals([kind, targetId]).toArray();
+    const waiting = existing.find((j) => j.status === 'en-attente');
+    if (waiting) {
+      if (waiting.notBefore <= now) return waiting;
+      const sooner: Job = { ...waiting, notBefore: now, updatedAt: now };
+      await db.jobs.put(sooner);
+      return sooner;
+    }
+    for (const j of existing) if (j.status === 'echec') await db.jobs.delete(j.id);
     const job = jobSchema.parse({
       id: newId('job', now),
       createdAt: now,

@@ -162,3 +162,25 @@ export function BallMark({ size = 56 }: { size?: number }) {
     </svg>
   );
 }
+export const SearchIcon = make(
+  <>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16l4.5 4.5" />
+  </>,
+  'SearchIcon',
+);
+export const PencilIcon = make(
+  <>
+    <path d="M4 20h4L19 9l-4-4L4 16z" />
+    <path d="M13.5 6.5l4 4" />
+  </>,
+  'PencilIcon',
+);
+export const TrophyIcon = make(
+  <>
+    <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
+    <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7" />
+  </>,
+  'TrophyIcon',
+);
+export const ListIcon = make(<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />, 'ListIcon');

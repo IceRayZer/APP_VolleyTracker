@@ -6,6 +6,7 @@ import {
   MATERIEL,
   NIVEAUX,
   POSTES,
+  SEANCE_TYPES,
   sujetSchema,
 } from './vocab';
 
@@ -49,6 +50,8 @@ export const segmentSchema = z.object({
   locuteur: z.enum(LOCUTEURS).catch('moi'),
   /** La phrase d'origine, telle que dans la note. */
   citation: z.string(),
+  /** Pour une question : date à laquelle tu l'as marquée résolue (elle quitte « Mes questions »). */
+  resolueLe: timestamp.optional(),
 });
 export type Segment = z.infer<typeof segmentSchema>;
 
@@ -60,6 +63,8 @@ export const analysisSchema = z.object({
   promptVersion: z.number().int().min(1),
   resume: z.string().optional(),
   segments: z.array(segmentSchema),
+  /** Date de ta dernière retouche des étiquettes : l'app ne les écrase plus sans te demander. */
+  editedAt: timestamp.optional(),
 });
 export type Analysis = z.infer<typeof analysisSchema>;
 
@@ -82,6 +87,26 @@ export const audioRefSchema = z.object({
   durationMs: z.number().nonnegative(),
   bytes: z.number().int().nonnegative(),
 });
+
+const scale = z.number().int().min(1).max(5);
+
+/** Contexte facultatif d'une note, posé en un geste. */
+export const contexteSchema = z.object({
+  seance: z.enum(SEANCE_TYPES).optional(),
+  /** Énergie, fatigue, humeur et confiance de 1 (très bas) à 5 (très haut). */
+  energie: scale.optional(),
+  fatigue: scale.optional(),
+  humeur: scale.optional(),
+  confiance: scale.optional(),
+  douleur: z
+    .object({
+      zone: z.string().trim().min(1),
+      /** De 0 (rien) à 10 (insupportable). */
+      intensite: z.number().int().min(0).max(10),
+    })
+    .optional(),
+});
+export type Contexte = z.infer<typeof contexteSchema>;
 
 export const noteSchema = z.object({
   ...stamps,
@@ -111,8 +136,11 @@ export const noteSchema = z.object({
       adversaire: z.string().optional(),
       score: z.string().optional(),
       resultat: z.enum(['victoire', 'defaite', 'nul']).optional(),
+      /** Poste joué pendant ce match. */
+      poste: z.enum(POSTES).optional(),
     })
     .optional(),
+  contexte: contexteSchema.optional(),
   links: z
     .object({
       fiches: z.array(z.string()).default([]),

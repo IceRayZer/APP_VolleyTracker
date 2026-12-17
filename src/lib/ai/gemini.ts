@@ -4,7 +4,8 @@ import type { AIProvider } from './types';
 
 /** Google Gemini, appelé directement depuis le navigateur avec la clé gratuite de l'utilisateur. */
 
-const BASE = 'https://generativelanguage.googleapis.com/v1beta';
+export const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+const BASE = GEMINI_BASE;
 
 interface GeminiErrorBody {
   error?: {
@@ -30,7 +31,7 @@ interface GeminiResponse {
 
 const BLOCKED_REASONS = new Set(['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII', 'RECITATION']);
 
-async function toError(res: Response): Promise<AIError> {
+export async function geminiError(res: Response): Promise<AIError> {
   const body = (await readErrorBody(res)) as GeminiErrorBody | null;
   const details = body?.error?.details ?? [];
   const detail = body?.error?.message?.slice(0, 200);
@@ -78,7 +79,7 @@ export const gemini: AIProvider = {
     } catch (err) {
       throw fetchFailure(err, 'gemini', signal);
     }
-    if (!res.ok) throw await toError(res);
+    if (!res.ok) throw await geminiError(res);
     const data = (await res.json()) as GeminiResponse;
     if (data.promptFeedback?.blockReason) {
       throw new AIError('blocked', { provider: 'gemini', detail: data.promptFeedback.blockReason });
@@ -105,7 +106,7 @@ export const gemini: AIProvider = {
     } catch (err) {
       throw fetchFailure(err, 'gemini', signal);
     }
-    if (!res.ok) throw await toError(res);
+    if (!res.ok) throw await geminiError(res);
     const data = (await res.json()) as {
       models?: Array<{ name?: string; supportedGenerationMethods?: string[] }>;
     };

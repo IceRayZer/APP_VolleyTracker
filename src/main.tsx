@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { startJournalQueue } from './lib/journal/runtime';
 import { installGlobalErrorHandlers, log } from './lib/log/techlog';
 import { isStandalone, requestPersistentStorage } from './lib/platform/device';
 import { reportIntegrity } from './lib/store/integrity';
@@ -34,6 +35,8 @@ async function boot() {
       <App />
     </StrictMode>,
   );
+  // Transcriptions et analyses en attente : elles repartent toutes seules dès que possible.
+  startJournalQueue();
   // En tâche de fond : signale dans le journal technique toute donnée qui ne respecte pas le contrat.
   setTimeout(() => void reportIntegrity(), 4_000);
 }

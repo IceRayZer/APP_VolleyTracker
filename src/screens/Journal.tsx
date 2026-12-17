@@ -1,499 +1,330 @@
-import { useEffect, useRef, useState } from 'react';
-import { href } from '../app/router';
-import { PreviewList } from '../components/ComingSoon';
-import { CopyIcon, MicIcon, StopIcon, TrashIcon } from '../components/icons';
-import { LiveEditor, type LiveEditorHandle } from '../components/LiveEditor';
+import { useMemo } from 'react';
+import { href, useSubPath } from '../app/router';
+import { CheckIcon, MicIcon, OfflineIcon, PencilIcon, SearchIcon } from '../components/icons';
 import { Screen } from '../components/Shell';
-import { Banner, Button, Card, Chip, cx, Eyebrow, Segmented } from '../components/ui';
+import { Banner, Button, Card, cx, inputClass, LinkButton } from '../components/ui';
+import { useAIMode, type AIMode } from '../lib/ai';
+import { noteStatus, NOTE_KINDS, type Note } from '../lib/data/schemas';
+import { SUJET_LABELS, SUJETS, type Sujet } from '../lib/data/vocab';
+import { retryNote, setQuestionResolved, useNotes } from '../lib/journal/notes';
 import {
-  buildBenchReport,
-  clearTrials,
-  countWords,
-  detectCapabilities,
-  loadTrials,
-  saveTrial,
-  summarize,
-  trialsStore,
-  type Capabilities,
-  type Trial,
-} from '../lib/dictation/bench';
-import {
-  DEFAULT_LIVE_MODEL,
-  DictationError,
-  ENGINE_LABELS,
-  ENGINES,
-  engineAvailability,
-  type DictationSession,
-  type DictationState,
-  type EngineId,
-} from '../lib/dictation';
-import { log } from '../lib/log/techlog';
+  FILTRE_LABELS,
+  FILTRES,
+  filterNotes,
+  PERIODE_LABELS,
+  PERIODES,
+  questionsOf,
+  type Filtre,
+  type OpenQuestion,
+  type Periode,
+} from '../lib/journal/search';
 import { useOnline } from '../lib/platform/online';
-import { useObservable } from '../lib/store/observable';
-import { useSecrets } from '../lib/store/secrets';
-import { updateSettings, useSettings } from '../lib/store/settings';
+import { observable, useObservable } from '../lib/store/observable';
+import { Composer } from './journal/Composer';
+import { NoteDetail } from './journal/NoteDetail';
+import { formatDayShort, NoteCard, ToggleChip } from './journal/parts';
 
-const ACTIVE: DictationState[] = ['connecting', 'listening', 'reconnecting', 'stopping'];
+/**
+ * Journal de bord : le fil de tes notes (filtres, recherche, « Mes questions »), l'écriture d'une
+ * note (rapide, bilan guidé, match) et le détail de chaque note.
+ */
 
-interface Metrics {
-  startAt: number;
-  firstTextAt: number | null;
-  finals: number;
-  edits: number;
-  debug: string[];
-  error?: string;
-  engine: EngineId;
-  mode?: 'SMART' | 'VERBATIM';
-  model?: string;
+interface FeedState {
+  filtre: Filtre;
+  sujet: Sujet | 'tous';
+  periode: Periode;
+  query: string;
 }
 
-function plural(n: number, word: string): string {
-  return `${n} ${word}${n > 1 ? 's' : ''}`;
+const INITIAL: FeedState = { filtre: 'tout', sujet: 'tous', periode: 'tout', query: '' };
+/** Filtres gardés le temps de la visite : on les retrouve en revenant d'une note. */
+const feedState = observable<FeedState>(INITIAL);
+
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n > 1 ? many : one}`;
 }
 
-function formatClock(ms: number): string {
-  const s = Math.floor(ms / 1000);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
+function JournalBanner({ notes, ai, online }: { notes: Note[]; ai: AIMode; online: boolean }) {
+  const audio = notes.filter((n) => n.pipeline.transcription === 'en-attente').length;
+  const analyse = notes.filter((n) => n.pipeline.analyse === 'en-attente' && n.pipeline.transcription !== 'en-attente').length;
+  const failed = notes.filter((n) => noteStatus(n) === 'echec');
+  const waiting = audio + analyse;
 
-function StatusLine({ state, elapsed }: { state: DictationState; elapsed: number }) {
-  const label: Record<DictationState, string> = {
-    idle: 'Touche le micro et parle normalement.',
-    connecting: 'Connexion…',
-    listening: `Je t’écoute · ${formatClock(elapsed)}`,
-    reconnecting: 'Reconnexion… je garde le son en attendant.',
-    stopping: 'Je termine la phrase…',
-  };
+  if (!online) {
+    let text = 'Hors ligne : tes notes sont gardées sur ton appareil.';
+    if (audio) {
+      text = `Hors ligne : ${plural(audio, 'note vocale attend', 'notes vocales attendent')} le réseau pour être ${audio > 1 ? 'transcrites' : 'transcrite'}.`;
+    } else if (analyse) {
+      text = `Hors ligne : ${plural(analyse, 'note attend', 'notes attendent')} le réseau pour être ${analyse > 1 ? 'analysées' : 'analysée'}.`;
+    }
+    return (
+      <Banner tone="warn" icon={<OfflineIcon size={18} />}>
+        {text}
+      </Banner>
+    );
+  }
+  if (failed.length) {
+    return (
+      <Banner
+        tone="danger"
+        action={
+          <button
+            type="button"
+            className="min-h-11 shrink-0 font-semibold underline"
+            onClick={() => failed.forEach((n) => void retryNote(n.id))}
+          >
+            Réessayer
+          </button>
+        }
+      >
+        {failed.length > 1 ? `${failed.length} notes n’ont pas pu être traitées.` : 'Une note n’a pas pu être traitée.'}
+      </Banner>
+    );
+  }
+  if (!waiting || ai.level !== 'degrade') return null;
+  const who = plural(waiting, 'note attend', 'notes attendent');
+  if (ai.reason === 'no-key' || ai.reason === 'locked') {
+    return (
+      <Banner
+        tone="warn"
+        action={
+          <a href={href('reglages')} className="shrink-0 font-semibold underline">
+            {ai.reason === 'locked' ? 'Déverrouiller' : 'Ajouter'}
+          </a>
+        }
+      >
+        {ai.reason === 'locked'
+          ? `${who} que tu déverrouilles ta clé IA.`
+          : `${who} ta clé IA gratuite pour ${audio ? 'la transcription et ' : ''}les étiquettes.`}
+      </Banner>
+    );
+  }
   return (
-    <p role="status" className="m-0 flex items-center gap-2 text-sm text-muted" data-testid="etat-dictee">
-      {state === 'listening' ? (
-        <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-danger" aria-hidden="true" />
-      ) : null}
-      {label[state]}
-    </p>
+    <Banner tone="warn">
+      Quota gratuit atteint pour le moment : {who} et {waiting > 1 ? 'repartiront toutes seules' : 'repartira toute seule'}{' '}
+      plus tard.
+    </Banner>
   );
 }
 
-function RatingCard({
-  trial,
-  onSave,
-  onDiscard,
-}: {
-  trial: Trial;
-  onSave: (t: Trial) => void;
-  onDiscard: () => void;
-}) {
-  const [rating, setRating] = useState<number | null>(null);
-  const [context, setContext] = useState<Trial['context']>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    boxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, []);
+function QuestionItem({ q }: { q: OpenQuestion }) {
+  const resolved = q.segment.resolueLe !== undefined;
   return (
-    <div ref={boxRef}>
-    <Card tone="raised">
-      <span className="text-sm font-semibold text-accent-text">Comment c’était ?</span>
-      <p className="m-0 text-sm text-muted">
-        {trial.words} mots en {Math.round(trial.durationMs / 1000)} s
-        {trial.firstTextMs !== null ? `, premiers mots affichés après ${(trial.firstTextMs / 1000).toFixed(1).replace('.', ',')} s` : ''}
-        {trial.edits ? `, ${plural(trial.edits, 'correction')} à la main` : ''}.
-      </p>
-      <div className="flex flex-col gap-2">
-        <span className="text-sm text-soft">Tu parlais…</span>
-        <div className="flex flex-wrap gap-2">
-          {(
-            [
-              ['calme', 'Au calme'],
-              ['essouffle', 'Essoufflé'],
-              ['bruit', 'Avec du bruit'],
-            ] as const
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={context === value}
-              onClick={() => setContext(value)}
-              className={cx(
-                'min-h-11 rounded-full border px-4 text-sm',
-                context === value ? 'border-accent bg-accent-soft font-semibold text-accent-text' : 'border-line text-soft',
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+    <li className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4" data-testid="question">
+      <p className={cx('m-0 text-[15px] leading-relaxed', resolved && 'text-muted line-through')}>« {q.segment.citation} »</p>
+      <div className="flex items-center gap-2">
+        <a href={href('journal', 'note', q.note.id)} className="text-sm text-muted underline">
+          {formatDayShort(q.note.day)}
+          {q.segment.sujet !== 'autre' ? ` · ${SUJET_LABELS[q.segment.sujet]}` : ''}
+        </a>
+        <span className="flex-1" />
+        <button
+          type="button"
+          onClick={() => void setQuestionResolved(q.note.id, q.index, !resolved)}
+          className="flex min-h-11 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-soft"
+        >
+          {resolved ? (
+            'Rouvrir'
+          ) : (
+            <>
+              <CheckIcon size={16} /> Résolue
+            </>
+          )}
+        </button>
       </div>
-      <div className="flex flex-col gap-2">
-        <span className="text-sm text-soft">Ta note, de 1 (inutilisable) à 5 (parfait)</span>
-        <div className="flex gap-2" role="radiogroup" aria-label="Note de l’essai">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button
-              key={n}
-              type="button"
-              role="radio"
-              aria-checked={rating === n}
-              onClick={() => setRating(n)}
-              className={cx(
-                'h-12 w-12 rounded-xl border text-base font-semibold',
-                rating !== null && n <= rating ? 'border-accent bg-accent text-on-accent' : 'border-line text-soft',
-              )}
-            >
-              {n}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <Button variant="primary" disabled={rating === null} onClick={() => onSave({ ...trial, rating, context })}>
-          Enregistrer l’essai
-        </Button>
-        <Button variant="ghost" onClick={onDiscard}>
-          Ne pas garder
-        </Button>
-      </div>
-      <p className="m-0 text-xs leading-snug text-faint">
-        Pour bien choisir, essaie les deux moteurs au calme, essoufflé après l’effort et avec du bruit.
-      </p>
-    </Card>
-    </div>
+    </li>
   );
 }
 
-function Results({ caps }: { caps: Capabilities | null }) {
-  const trials = useObservable(trialsStore);
-  const [copied, setCopied] = useState(false);
-  const summary = summarize(trials);
-  if (trials.length === 0) return null;
+function QuestionsView({ notes, sujet }: { notes: Note[]; sujet: Sujet | 'tous' }) {
+  const { open, resolved } = questionsOf(notes);
+  const keep = (q: OpenQuestion) => sujet === 'tous' || q.segment.sujet === sujet;
+  const o = open.filter(keep);
+  const r = resolved.filter(keep);
   return (
-    <Card>
-      <h2 className="m-0 font-display text-[17px] font-semibold">Résultats du banc d’essai</h2>
-      <ul className="m-0 flex list-none flex-col gap-2 p-0">
-        {summary.map((s) => (
-          <li key={s.engine} className="flex flex-col gap-0.5 rounded-xl bg-surface-2 px-3 py-2.5">
-            <span className="text-[15px] font-semibold">{ENGINE_LABELS[s.engine]}</span>
-            <span className="text-sm text-muted">
-              {plural(s.count, 'essai')} · note {s.avgRating ?? '–'}/5 · premiers mots{' '}
-              {s.medianFirstTextMs !== null ? `${(s.medianFirstTextMs / 1000).toFixed(1).replace('.', ',')} s` : '–'} ·{' '}
-              {s.editsPer100Words ?? '–'} corrections / 100 mots
-            </span>
-          </li>
-        ))}
-      </ul>
-      <details>
-        <summary className="min-h-8 cursor-pointer text-sm text-soft">
-          {trials.length === 1 ? 'Voir l’essai' : `Voir les ${trials.length} essais`}
-        </summary>
-        <ul className="mt-2 flex list-none flex-col gap-2 p-0">
-          {trials.map((t) => (
-            <li key={t.id} className="flex flex-col gap-1 border-t border-line pt-2 text-sm">
-              <span className="text-muted">
-                {new Date(t.at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} ·{' '}
-                {ENGINE_LABELS[t.engine]}
-                {t.mode === 'VERBATIM' ? ' (mot à mot)' : ''} · {t.rating ?? '–'}/5
-                {t.error ? ` · erreur ${t.error}` : ''}
-              </span>
-              <span className="line-clamp-3 text-soft">{t.text || '(vide)'}</span>
-            </li>
+    <section className="flex flex-col gap-3" aria-label="Mes questions">
+      {o.length ? (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {o.map((q) => (
+            <QuestionItem key={`${q.note.id}-${q.index}`} q={q} />
           ))}
         </ul>
-      </details>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          onClick={() =>
-            void navigator.clipboard
-              .writeText(buildBenchReport(trials, caps))
-              .then(() => setCopied(true))
-              .catch(() => setCopied(false))
-          }
-        >
-          <CopyIcon size={18} /> Copier le rapport
-        </Button>
-        <Button variant="ghost" onClick={() => void clearTrials()}>
-          Effacer les essais
-        </Button>
-        {copied ? <span className="text-sm text-ok">Copié : colle-le-moi dans la conversation.</span> : null}
-      </div>
+      ) : (
+        <Card>
+          <p className="m-0 text-[15px] text-soft">
+            Aucune question ouverte. Quand tu te demandes quelque chose dans une note (« comment mieux lire le
+            passeur ? »), elle arrive ici et y reste jusqu’à ce que tu la marques résolue.
+          </p>
+        </Card>
+      )}
+      {r.length ? (
+        <details>
+          <summary className="min-h-10 cursor-pointer text-sm text-soft">
+            {plural(r.length, 'question résolue', 'questions résolues')}
+          </summary>
+          <ul className="mt-2 flex list-none flex-col gap-2 p-0">
+            {r.map((q) => (
+              <QuestionItem key={`${q.note.id}-${q.index}`} q={q} />
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </section>
+  );
+}
+
+function EmptyJournal() {
+  return (
+    <Card tone="raised">
+      <h2 className="m-0 font-display text-[19px] font-semibold">Ton journal est vide</h2>
+      <p className="m-0 text-[15px] leading-relaxed text-soft">
+        Après ta prochaine séance, touche le micro et raconte : ce qui a marché, ce qui a coincé, ce qu’on t’a dit.
+        Le texte s’écrit pendant que tu parles, et l’app range tout : positif, à travailler, conseils, questions.
+      </p>
+      <p className="m-0 text-sm leading-snug text-muted">
+        Pas de réseau au gymnase ? L’audio est gardé et transcrit plus tard, tout seul.
+      </p>
     </Card>
   );
 }
 
-function CapabilitiesCard({ caps }: { caps: Capabilities | null }) {
-  if (!caps) return null;
-  const yes = (v: boolean) => (v ? 'oui' : 'non');
-  return (
-    <details className="rounded-2xl border border-line bg-surface p-4">
-      <summary className="min-h-8 cursor-pointer text-[15px] font-medium">Ce que ton appareil sait faire</summary>
-      <ul className="m-0 mt-2 flex list-none flex-col gap-1 p-0 text-sm text-soft">
-        <li>Dictée intégrée au navigateur : {yes(caps.webSpeech)}</li>
-        <li>Traitement audio en direct (AudioWorklet) : {yes(caps.audioWorklet)}</li>
-        <li>Carte graphique pour l’IA locale (WebGPU) : {caps.webGpu}</li>
-        <li>
-          Mémoire annoncée : {caps.deviceMemoryGb !== null ? `${caps.deviceMemoryGb} Go` : 'inconnue'} · cœurs : {caps.cores ?? '?'}
-        </li>
-        <li>
-          Stockage : {caps.storageQuota} disponibles, protégé :{' '}
-          {caps.storagePersisted === null ? 'inconnu' : yes(caps.storagePersisted)}
-        </li>
-      </ul>
-    </details>
-  );
-}
-
-export default function Journal() {
-  const settings = useSettings();
-  const secrets = useSecrets();
+function Feed() {
+  const all = useNotes();
   const online = useOnline();
-  const engineId = settings.dictation.engine;
-  const editor = useRef<LiveEditorHandle>(null);
-  const session = useRef<DictationSession | null>(null);
-  const metrics = useRef<Metrics | null>(null);
-  const [state, setState] = useState<DictationState>('idle');
-  const [error, setError] = useState<string | null>(null);
-  const [elapsed, setElapsed] = useState(0);
-  const [pending, setPending] = useState<Trial | null>(null);
-  const [hasText, setHasText] = useState(false);
-  const [caps, setCaps] = useState<Capabilities | null>(null);
-  const [copied, setCopied] = useState(false);
+  const ai = useAIMode();
+  const state = useObservable(feedState);
+  const notes = useMemo(() => all ?? [], [all]);
+  const list = useMemo(() => filterNotes(notes, state), [notes, state]);
+  const openCount = useMemo(() => questionsOf(notes).open.length, [notes]);
+  const set = (patch: Partial<FeedState>) => feedState.set((s) => ({ ...s, ...patch }));
+  const filtered = state.filtre !== 'tout' || state.sujet !== 'tous' || state.periode !== 'tout' || state.query.trim() !== '';
 
-  const active = ACTIVE.includes(state);
-  const availability = engineAvailability(engineId, { online, geminiKey: secrets.keys.gemini.state });
-
-  useEffect(() => {
-    void loadTrials();
-    void detectCapabilities().then(setCaps);
-    return () => {
-      void session.current?.stop();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!active || !metrics.current) return;
-    const id = setInterval(() => setElapsed(performance.now() - (metrics.current?.startAt ?? 0)), 250);
-    return () => clearInterval(id);
-  }, [active]);
-
-  const finishTrial = () => {
-    const m = metrics.current;
-    if (!m) return;
-    metrics.current = null;
-    session.current = null;
-    const text = editor.current?.getText() ?? '';
-    const trial: Trial = {
-      id: `${Date.now()}`,
-      at: Date.now(),
-      engine: m.engine,
-      ...(m.mode ? { mode: m.mode } : {}),
-      ...(m.model ? { model: m.model } : {}),
-      durationMs: Math.round(performance.now() - m.startAt),
-      firstTextMs: m.firstTextAt !== null ? Math.round(m.firstTextAt - m.startAt) : null,
-      finals: m.finals,
-      words: countWords(text),
-      edits: m.edits,
-      rating: null,
-      context: null,
-      ...(m.error ? { error: m.error } : {}),
-      text,
-      debug: m.debug,
-    };
-    void log('info', 'dictee', `Essai ${m.engine} : ${trial.words} mots, premiers mots ${trial.firstTextMs ?? '–'} ms`);
-    if (trial.words > 0 || trial.error) setPending(trial);
-  };
-
-  const onState = (s: DictationState) => {
-    setState(s);
-    if (s === 'idle') finishTrial();
-  };
-
-  const start = async () => {
-    setError(null);
-    setPending(null);
-    setCopied(false);
-    setElapsed(0);
-    const m: Metrics = {
-      startAt: performance.now(),
-      firstTextAt: null,
-      finals: 0,
-      edits: 0,
-      debug: [],
-      engine: engineId,
-      ...(engineId === 'gemini-live'
-        ? { mode: settings.dictation.mode, model: settings.dictation.model ?? DEFAULT_LIVE_MODEL }
-        : {}),
-    };
-    metrics.current = m;
-    const markFirst = (t: string) => {
-      if (m.firstTextAt === null && t.trim()) m.firstTextAt = performance.now();
-    };
-    try {
-      session.current = await ENGINES[engineId].start({
-        onInterim: (t) => {
-          markFirst(t);
-          editor.current?.setInterim(t);
-        },
-        onFinal: (t, continuation) => {
-          markFirst(t);
-          m.finals += 1;
-          editor.current?.commit(t, continuation);
-        },
-        onState,
-        onError: (e) => {
-          m.error = e.kind;
-          setError(e.message);
-          void log('warn', 'dictee', e.message, e.detail);
-        },
-        onDebug: (line) => m.debug.push(line),
-      });
-    } catch (err) {
-      const message = err instanceof DictationError ? err.message : 'Impossible de démarrer la dictée.';
-      setError(message);
-      metrics.current = null;
-      setState('idle');
-      void log('warn', 'dictee', message, err instanceof DictationError ? err.detail : err);
-    }
-  };
-
-  const stop = async () => {
-    await session.current?.stop();
-  };
+  const subtitle = all
+    ? `${plural(notes.length, 'note', 'notes')} · ${plural(openCount, 'question ouverte', 'questions ouvertes')}`
+    : '';
 
   return (
     <Screen
       title="Journal"
       route="journal"
-      showAI={false}
+      subtitle={subtitle}
+      banners={false}
       footer={
-        <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-5 py-3">
-          <Button
-            variant="ghost"
-            aria-label="Effacer le texte"
-            disabled={!hasText || active}
-            onClick={() => {
-              editor.current?.clear();
-              setPending(null);
-            }}
+        <div className="mx-auto flex w-full max-w-2xl items-center gap-2 px-5 py-3">
+          <div className="flex min-w-0 flex-1 gap-2">
+            <LinkButton href={href('journal', 'nouvelle', 'bilan')} className="min-h-11 rounded-full px-3 text-sm">
+              Bilan guidé
+            </LinkButton>
+            <LinkButton href={href('journal', 'nouvelle', 'match')} className="min-h-11 rounded-full px-3 text-sm">
+              Match
+            </LinkButton>
+          </div>
+          <a
+            href={href('journal', 'nouvelle', 'rapide')}
+            aria-label="Écrire une note"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-text"
           >
-            <TrashIcon size={20} />
-          </Button>
-          <button
-            type="button"
-            aria-label={active ? 'Arrêter la dictée' : 'Démarrer la dictée'}
-            disabled={(!active && !availability.ok) || state === 'stopping'}
-            onClick={() => void (active ? stop() : start())}
-            className={cx(
-              'flex h-16 w-16 shrink-0 items-center justify-center rounded-full transition disabled:opacity-40',
-              active ? 'bg-danger text-white' : 'bg-accent text-on-accent',
-            )}
+            <PencilIcon size={20} />
+          </a>
+          <a
+            href={`${href('journal', 'nouvelle', 'rapide')}?micro=1`}
+            aria-label="Note vocale rapide"
+            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent"
           >
-            {active ? <StopIcon size={26} /> : <MicIcon size={28} strokeWidth={2.2} />}
-          </button>
-          <Button
-            variant="ghost"
-            aria-label="Copier le texte"
-            disabled={!hasText}
-            onClick={() =>
-              void navigator.clipboard
-                .writeText(editor.current?.getText() ?? '')
-                .then(() => setCopied(true))
-                .catch(() => setCopied(false))
-            }
-          >
-            <CopyIcon size={20} />
-          </Button>
+            <MicIcon size={28} strokeWidth={2.2} />
+          </a>
         </div>
       }
     >
-      <Card tone="raised">
-        <div className="flex flex-wrap items-center gap-2">
-          <Chip tone="accent">Banc d’essai</Chip>
-          <span className="text-xs text-muted">Dictée en direct</span>
-        </div>
-        <p className="m-0 text-[15px] leading-relaxed text-soft">
-          Le texte s’écrit pendant que tu parles. Touche un mot pour le corriger sans couper le micro, puis continue.
-        </p>
-      </Card>
+      <JournalBanner notes={notes} ai={ai} online={online} />
 
-      <div className={cx('flex flex-col gap-2', active && 'pointer-events-none opacity-60')}>
-        <Eyebrow>Moteur</Eyebrow>
-        <Segmented
-          label="Moteur de dictée"
-          value={engineId}
-          options={[
-            { value: 'gemini-live', label: ENGINE_LABELS['gemini-live'] },
-            { value: 'web-speech', label: ENGINE_LABELS['web-speech'] },
-          ]}
-          onChange={(engine) => void updateSettings({ dictation: { ...settings.dictation, engine } })}
-        />
-        {engineId === 'gemini-live' ? (
-          <Segmented
-            label="Ponctuation"
-            value={settings.dictation.mode}
-            options={[
-              { value: 'SMART', label: 'Ponctuée' },
-              { value: 'VERBATIM', label: 'Mot à mot' },
-            ]}
-            onChange={(mode) => void updateSettings({ dictation: { ...settings.dictation, mode } })}
-          />
-        ) : (
-          <p className="m-0 text-xs leading-snug text-faint">
-            Gratuite et sans clé, mais en général sans ponctuation sur téléphone.
-          </p>
-        )}
-      </div>
+      {all && notes.length === 0 ? <EmptyJournal /> : null}
 
-      {!availability.ok && !active ? (
-        <Banner
-          tone="accent"
-          action={
-            availability.action === 'reglages' ? (
-              <a href={href('reglages')} className="shrink-0 font-semibold text-accent-text underline">
-                {secrets.keys.gemini.state === 'locked' ? 'Déverrouiller' : 'Ajouter ma clé'}
-              </a>
-            ) : undefined
-          }
-        >
-          {availability.reason}
-        </Banner>
+      {notes.length > 0 ? (
+        <>
+          <div className="relative">
+            <SearchIcon size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-faint" />
+            <input
+              type="search"
+              aria-label="Chercher dans le journal"
+              placeholder="Chercher : bloc, manchette, ce qu’on m’a dit…"
+              value={state.query}
+              onChange={(e) => set({ query: e.target.value })}
+              className={cx(inputClass, 'pl-11')}
+            />
+          </div>
+          <div className="vt-noscroll -mx-5 flex gap-2 overflow-x-auto px-5" role="group" aria-label="Filtrer par étiquette">
+            {FILTRES.map((f) => (
+              <ToggleChip key={f} pressed={state.filtre === f} onClick={() => set({ filtre: f })}>
+                {FILTRE_LABELS[f]}
+                {f === 'questions' && openCount ? ` (${openCount})` : ''}
+              </ToggleChip>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <select
+              aria-label="Sujet"
+              value={state.sujet}
+              onChange={(e) => set({ sujet: e.target.value as Sujet | 'tous' })}
+              className={cx(inputClass, 'h-11 min-w-0 flex-1 text-sm')}
+            >
+              <option value="tous">Tous les sujets</option>
+              {SUJETS.map((s) => (
+                <option key={s} value={s}>
+                  {SUJET_LABELS[s]}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Période"
+              value={state.periode}
+              onChange={(e) => set({ periode: e.target.value as Periode })}
+              className={cx(inputClass, 'h-11 min-w-0 flex-1 text-sm')}
+            >
+              {PERIODES.map((p) => (
+                <option key={p} value={p}>
+                  {PERIODE_LABELS[p]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {state.filtre === 'questions' ? (
+            <QuestionsView notes={filterNotes(notes, { ...state, filtre: 'tout', sujet: 'tous' })} sujet={state.sujet} />
+          ) : list.length ? (
+            <div className="flex flex-col gap-3" data-testid="fil-journal">
+              {list.map((n) => (
+                <NoteCard key={n.id} note={n} ai={ai} online={online} />
+              ))}
+            </div>
+          ) : (
+            <Card>
+              <p className="m-0 text-[15px] text-soft">Aucune note ne correspond.</p>
+              {filtered ? (
+                <div>
+                  <Button variant="ghost" className="px-0" onClick={() => feedState.set(INITIAL)}>
+                    Tout afficher
+                  </Button>
+                </div>
+              ) : null}
+            </Card>
+          )}
+        </>
       ) : null}
-
-      <div className="flex flex-col gap-2">
-        <StatusLine state={state} elapsed={elapsed} />
-        <LiveEditor
-          ref={editor}
-          placeholder="Ce qui a marché, ce qui coince, ce qu’on t’a dit…"
-          onUserEdit={() => {
-            if (metrics.current) metrics.current.edits += 1;
-          }}
-          onTextChange={(t) => setHasText(t.trim().length > 0)}
-        />
-        {copied ? <span className="text-sm text-ok">Texte copié.</span> : null}
-      </div>
-
-      {error ? <Banner tone="danger">{error}</Banner> : null}
-
-      {pending ? (
-        <RatingCard
-          trial={pending}
-          onSave={(t) => {
-            void saveTrial(t);
-            setPending(null);
-          }}
-          onDiscard={() => setPending(null)}
-        />
-      ) : null}
-
-      <Results caps={caps} />
-      <CapabilitiesCard caps={caps} />
-
-      <div className="flex flex-col gap-2 pt-2">
-        <Eyebrow>Le Journal de bord complet arrive à l’étape 4</Eyebrow>
-        <PreviewList
-          items={[
-            'Bilan de séance guidé : ce qui a marché, ce qui coince, ce qu’on t’a dit.',
-            'Étiquettes automatiques : positif, à travailler, conseil, question…',
-            'Notes gardées sur ton appareil, même sans réseau.',
-          ]}
-        />
-      </div>
     </Screen>
   );
+}
+
+function hashQuery(): URLSearchParams {
+  return new URLSearchParams(window.location.hash.split('?')[1] ?? '');
+}
+
+export default function Journal() {
+  const sub = useSubPath();
+  if (sub[0] === 'nouvelle') {
+    const kind = (NOTE_KINDS as readonly string[]).includes(sub[1] ?? '') ? (sub[1] as Note['kind']) : 'rapide';
+    return <Composer key={kind} initialKind={kind} autoStart={hashQuery().get('micro') === '1'} />;
+  }
+  if (sub[0] === 'note' && sub[1]) return <NoteDetail key={sub[1]} id={sub[1]} />;
+  return <Feed />;
 }

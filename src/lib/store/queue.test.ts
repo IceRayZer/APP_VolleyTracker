@@ -18,6 +18,20 @@ describe('file d’attente des tâches IA', () => {
     expect(await db.jobs.count()).toBe(2);
   });
 
+  it('une tâche déjà en cours : la nouvelle passe après elle ; une tâche repoussée est avancée', async () => {
+    const first = await enqueue('analyse', 'n_1', T);
+    await claimNext('A', { now: T });
+    const second = await enqueue('analyse', 'n_1', T + 10);
+    expect(second.id).not.toBe(first.id);
+    expect(await db.jobs.count()).toBe(2);
+    await fail(first.id, 'A', { kind: 'offline', message: 'hors ligne' }, T + 20);
+    const pushed = await db.jobs.get(first.id);
+    expect(pushed?.notBefore).toBe(T + 60_020);
+    await db.jobs.delete(second.id);
+    const again = await enqueue('analyse', 'n_1', T + 30);
+    expect(again).toMatchObject({ id: first.id, notBefore: T + 30 });
+  });
+
   it('deux onglets en même temps : un seul prend la tâche', async () => {
     await enqueue('analyse', 'n_1', T);
     const [a, b] = await Promise.all([claimNext('onglet-A', { now: T }), claimNext('onglet-B', { now: T })]);

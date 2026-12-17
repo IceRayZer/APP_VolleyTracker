@@ -4,9 +4,10 @@ import type { AIProvider } from './types';
 
 /** Groq (API compatible OpenAI) : moteur de secours, avec sa propre clé gratuite. */
 
-const BASE = 'https://api.groq.com/openai/v1';
+export const GROQ_BASE = 'https://api.groq.com/openai/v1';
+const BASE = GROQ_BASE;
 
-async function toError(res: Response): Promise<AIError> {
+export async function groqError(res: Response): Promise<AIError> {
   const body = (await readErrorBody(res)) as { error?: { message?: string; code?: string } } | null;
   const detail = body?.error?.message?.slice(0, 200);
   if (res.status === 429) {
@@ -54,7 +55,7 @@ export const groq: AIProvider = {
     } catch (err) {
       throw fetchFailure(err, 'groq', signal);
     }
-    if (!res.ok) throw await toError(res);
+    if (!res.ok) throw await groqError(res);
     const data = (await res.json()) as {
       choices?: Array<{ message?: { content?: string | null }; finish_reason?: string }>;
     };
@@ -73,7 +74,7 @@ export const groq: AIProvider = {
     } catch (err) {
       throw fetchFailure(err, 'groq', signal);
     }
-    if (!res.ok) throw await toError(res);
+    if (!res.ok) throw await groqError(res);
     const data = (await res.json()) as { data?: Array<{ id?: string; active?: boolean }> };
     return (data.data ?? []).filter((m) => m.active !== false).map((m) => m.id ?? '').filter(Boolean);
   },

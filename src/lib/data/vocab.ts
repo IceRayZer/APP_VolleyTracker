@@ -85,6 +85,32 @@ export type Locuteur = (typeof LOCUTEURS)[number];
 export const POSTES = ['passeur', 'pointu', 'central', 'receptionneur-attaquant', 'libero'] as const;
 export type Poste = (typeof POSTES)[number];
 
+export const POSTE_LABELS: Record<Poste, string> = {
+  passeur: 'Passeur',
+  pointu: 'Pointu',
+  central: 'Central',
+  'receptionneur-attaquant': 'Réceptionneur-attaquant',
+  libero: 'Libéro',
+};
+
+export const LOCUTEUR_LABELS: Record<Locuteur, string> = {
+  moi: 'Moi',
+  coach: 'Coach',
+  coequipier: 'Coéquipier',
+  autre: 'Quelqu’un d’autre',
+};
+
+/** Type de séance dont parle une note du journal. */
+export const SEANCE_TYPES = ['entrainement', 'match', 'perso', 'muscu'] as const;
+export type SeanceType = (typeof SEANCE_TYPES)[number];
+
+export const SEANCE_TYPE_LABELS: Record<SeanceType, string> = {
+  entrainement: 'Entraînement',
+  match: 'Match',
+  perso: 'Séance perso',
+  muscu: 'Muscu',
+};
+
 export const NIVEAUX = ['debutant', 'intermediaire', 'avance'] as const;
 export type Niveau = (typeof NIVEAUX)[number];
 

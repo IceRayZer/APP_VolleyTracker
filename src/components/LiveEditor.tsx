@@ -43,11 +43,23 @@ export function LiveEditor({
   placeholder,
   onUserEdit,
   onTextChange,
+  onFocus,
+  initialText,
+  label = 'Ta note dictée',
+  testId = 'editeur-dictee',
+  compact = false,
 }: {
   ref?: Ref<LiveEditorHandle>;
   placeholder: string;
   onUserEdit?: () => void;
   onTextChange?: (text: string) => void;
+  onFocus?: () => void;
+  /** Texte de départ (lu une seule fois, au montage). */
+  initialText?: string;
+  label?: string;
+  testId?: string;
+  /** Plus petit, pour les questions du bilan guidé. */
+  compact?: boolean;
 }) {
   const editorRef = useRef<HTMLDivElement>(null);
   const spanRef = useRef<HTMLSpanElement | null>(null);
@@ -216,6 +228,9 @@ export function LiveEditor({
       caretRef.current = c;
     };
     document.addEventListener('selectionchange', onSelection);
+    if (initialText && editorRef.current && !editorRef.current.textContent) {
+      editorRef.current.textContent = initialText;
+    }
     refreshEmpty();
     return () => document.removeEventListener('selectionchange', onSelection);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -226,15 +241,16 @@ export function LiveEditor({
       ref={editorRef}
       role="textbox"
       aria-multiline="true"
-      aria-label="Ta note dictée"
+      aria-label={label}
       data-placeholder={placeholder}
-      data-testid="editeur-dictee"
+      data-testid={testId}
       contentEditable="plaintext-only"
       suppressContentEditableWarning
       spellCheck
       lang="fr"
       onBeforeInput={() => onUserEdit?.()}
       onInput={refreshEmpty}
+      onFocus={onFocus}
       onCompositionStart={() => {
         composingRef.current = true;
       }}
@@ -244,7 +260,7 @@ export function LiveEditor({
         queueRef.current = [];
         ops.forEach(run);
       }}
-      className="vt-editor vt-scroll max-h-[50vh] min-h-48 overflow-y-auto rounded-2xl border border-line bg-surface p-4 text-[17px] leading-relaxed whitespace-pre-wrap text-text outline-none focus:border-accent"
+      className={`vt-editor vt-scroll max-h-[50vh] overflow-y-auto rounded-2xl border border-line bg-surface p-4 text-[17px] leading-relaxed whitespace-pre-wrap text-text outline-none focus:border-accent ${compact ? 'min-h-24' : 'min-h-48'}`}
     />
   );
 }

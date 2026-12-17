@@ -92,10 +92,11 @@ export function Chip({
   tone = 'neutral',
 }: {
   children: ReactNode;
-  tone?: 'neutral' | 'info' | 'accent' | 'ok' | 'danger';
+  tone?: 'neutral' | 'info' | 'accent' | 'ok' | 'danger' | 'warn';
 }) {
   const tones = {
     neutral: 'bg-surface-2 text-soft',
+    warn: 'bg-warn-soft text-warn font-semibold',
     info: 'bg-info-soft text-info-text font-semibold',
     accent: 'bg-accent-soft text-accent-text font-semibold',
     ok: 'bg-ok-soft text-ok font-semibold',
@@ -110,12 +111,13 @@ export function Banner({
   children,
   action,
 }: {
-  tone: 'info' | 'accent' | 'danger';
+  tone: 'info' | 'accent' | 'danger' | 'warn';
   icon?: ReactNode;
   children: ReactNode;
   action?: ReactNode;
 }) {
   const tones = {
+    warn: 'bg-warn-soft text-warn',
     info: 'bg-info-soft text-info-text',
     accent: 'bg-accent-soft text-accent-text',
     danger: 'bg-danger-soft text-danger',

@@ -42,7 +42,16 @@ Le même vocabulaire sert au Journal, à la Synthèse, au Programme et à la Bib
 
 ## Une note
 
-Une note garde trois choses : le texte affiché (avec tes corrections), ce que la dictée a produit (version mot à mot et version propre, moteur, modèle) et l'audio d'origine avec son format exact (`audio/webm` sur Android et ordinateur, `audio/mp4` sur iPhone). Son avancement est suivi en deux temps, transcription puis analyse, chacun `sans-objet`, `en-attente`, `faite` ou `echec`. L'app en tire l'état affiché : enregistrée, en attente, transcrite, analysée.
+Une note garde trois choses : le texte affiché (avec tes corrections), ce que la dictée a produit (version mot à mot et version propre, moteur, modèle) et l'audio d'origine avec son format exact (`audio/webm` sur Android et ordinateur, `audio/mp4` sur iPhone, `audio/wav` quand plusieurs enregistrements ont été mis bout à bout). Son avancement est suivi en deux temps, transcription puis analyse, chacun `sans-objet`, `en-attente`, `faite` ou `echec`. L'app en tire l'état affiché : enregistrée, en attente, transcrite, analysée.
+
+Ajouts de l'étape 4 (champs facultatifs, donc sans migration) :
+
+- `contexte` : type de séance (entraînement, match, séance perso, muscu), énergie, fatigue, humeur et confiance de 1 à 5, douleur (zone et intensité de 0 à 10) ;
+- `match.poste` : le poste joué pendant le match ;
+- `analysis.segments[].resolueLe` : date à laquelle une question a été marquée résolue (elle quitte « Mes questions ») ;
+- `analysis.editedAt` : date de ta dernière retouche des étiquettes. Tant qu'elle existe, corriger le texte ne relance plus l'analyse toute seule : l'app propose « Relancer ».
+
+L'analyse (`src/lib/journal/analyse.ts`) découpe la note en morceaux. Chaque morceau garde la phrase exacte de la note : une citation que l'IA aurait reformulée est recalée sur le texte (accents, ponctuation, un mot changé sur une phrase longue), et une citation introuvable est écartée. Le numéro de version des consignes (`promptVersion`) permettra de refaire les anciennes notes si elles changent.
 
 ## Tendances de la Synthèse
 
@@ -69,7 +78,7 @@ Ce qui attend le réseau, une clé ou la fin d'un quota part en file d'attente (
 | Clé refusée, modèle introuvable | 30 min | oui, 6 au plus |
 | Demande refusée, réponse bloquée ou mal formée | 5 min | oui, 3 au plus |
 
-Après le dernier essai, la tâche passe en échec et attend un « Réessayer ». Le moteur qui vide la file (et la relance au retour du réseau ou quand la clé arrive) se branche avec le Journal, à l'étape 4. Un verrou de 2 minutes, prolongé pendant les longues tâches, garantit qu'un seul onglet traite une tâche ; si l'onglet se ferme, le verrou expire et un autre reprend.
+Après le dernier essai, la tâche passe en échec et attend un « Réessayer ». Le moteur qui vide la file (`src/lib/journal/runtime.ts`) tourne tant que l'app est ouverte : au démarrage, après chaque note, au retour du réseau, quand une clé est ajoutée ou déverrouillée, quand l'app revient au premier plan, et à l'heure prévue du prochain essai. Ajouter une tâche qui attend déjà l'avance à maintenant ; si la même tâche est en cours (texte corrigé pendant l'analyse), une nouvelle passe après elle et le résultat périmé est jeté. Un verrou de 2 minutes, prolongé pendant les longues tâches, garantit qu'un seul onglet traite une tâche ; si l'onglet se ferme, le verrou expire et un autre reprend.
 
 ## Évolutions de la base (migrations)
 
