@@ -34,6 +34,13 @@ export const JournalIcon = make(
   </>,
   'JournalIcon',
 );
+export const CalendarIcon = make(
+  <>
+    <rect x="4" y="5" width="16" height="15" rx="2" />
+    <path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5" />
+  </>,
+  'CalendarIcon',
+);
 export const SyntheseIcon = make(<path d="M5 20V11M12 20V5M19 20v-6" />, 'SyntheseIcon');
 export const ProgrammeIcon = make(
   <>

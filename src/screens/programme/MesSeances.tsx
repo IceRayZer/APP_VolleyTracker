@@ -72,7 +72,7 @@ export function MesSeances() {
       {aFaire.length === 0 ? (
         <p className="m-0 text-[15px] leading-relaxed text-muted">
           Aucune séance prévue. Demande-en une au{' '}
-          <a href={href('coach')} className="font-semibold text-accent-ink">
+          <a href={href('coach')} className="font-semibold text-accent-ink underline underline-offset-2">
             Coach
           </a>{' '}
           (« 20 minutes de renfo »), ou touche « Faire maintenant » sur une fiche de la Bibliothèque.

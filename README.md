@@ -28,9 +28,13 @@ L'IA utilise **ta propre clé gratuite** Google AI Studio (compte Google, pas de
 
 ## Tes données, et leur sauvegarde
 
-Tout ton suivi (notes, audios, chantiers, programme, réglages) reste dans le navigateur de ton appareil. Dans **Réglages → Mes données**, « Créer une sauvegarde » produit un fichier `.vtbak` chiffré par une phrase secrète (PBKDF2-SHA256 puis AES-GCM) : range-le dans Drive ou Fichiers, ou envoie-le-toi. « Restaurer une sauvegarde » le recharge sur n'importe quel appareil ; rien n'est effacé, la version la plus récente de chaque élément est gardée. Ta clé IA n'est jamais dans le fichier.
+Tout ton suivi (notes, audios, chantiers, programme, réglages) reste dans le navigateur de ton appareil. Dans **Réglages → Mes données** :
 
-Le détail des données, de leurs évolutions et du format de sauvegarde est dans [docs/contrat-de-donnees.md](docs/contrat-de-donnees.md).
+- **Créer une sauvegarde** produit un fichier `.vtbak` chiffré par une phrase secrète (PBKDF2-SHA256 puis AES-GCM). Sur téléphone, « Envoyer le fichier » ouvre le menu Partager (Drive, Fichiers, mail). « Restaurer une sauvegarde » le recharge sur n'importe quel appareil ; rien n'est effacé, la version la plus récente de chaque élément est gardée. Tes clés ne sont jamais dans le fichier.
+- **Synchroniser mes appareils** (option avancée, avec un compte GitHub) : une copie chiffrée dans un Gist privé de ton compte, que ton téléphone et ton ordinateur fusionnent à chaque ouverture. Toujours gratuit, sans serveur ; GitHub ne voit qu'un texte illisible.
+- Un **rappel** s'affiche à l'ouverture si ta dernière sauvegarde date de plus de 7 jours.
+
+Détails : [docs/sauvegarde-et-synchro.md](docs/sauvegarde-et-synchro.md). Le format des données et de leurs évolutions : [docs/contrat-de-donnees.md](docs/contrat-de-donnees.md).
 
 ## Le journal de bord
 
@@ -79,6 +83,7 @@ Ce que tu fais entre deux entraînements, composé sur ton appareil (sans IA, do
 - **Favoris** : « Ajouter à mon programme » sur une fiche ou sous une réponse du Coach ; « Pas pour moi » l'écarte.
 - **Boucle de progression** : à la fin d'une séance, « Facile », « Bien » ou « Dur » ; la fois suivante, la variante plus facile ou plus dure de chaque exercice.
 - **Garde-fous** : pas de renfo ni de sauts la veille du volley, séance raccourcie après une grosse semaine, « va voir un pro » si une douleur revient.
+- **Rappels et agenda** : à l'ouverture, la séance du jour, le bilan d'hier ou le point d'étape d'un chantier (deux au plus, « Plus tard » les range) ; « Ajouter à mon agenda » met les séances de ta semaine dans Google Agenda ou Calendrier, avec une alerte 15 minutes avant.
 
 Détails et règles : [docs/programme.md](docs/programme.md).
 
@@ -97,8 +102,8 @@ Détails et règles : [docs/programme.md](docs/programme.md).
 | 9 | Mode séance : minuteur géant, écran maintenu allumé, voix et bips, séries et repos qui s'enchaînent, reprise où tu t'es arrêté, bilan relié dans le Journal ; « Faire maintenant » sur chaque exercice ; tes séances dans Programme | ✅ |
 | 10 | Synthèse : priorité n°1 en une phrase chiffrée, forces, points à travailler avec leur tendance, ce qu'on te dit, questions ouvertes, santé, mental ; chaque point avec ses preuves ; récaps de la semaine, du mois et de la saison ; mise en mots par l'IA ; exemple sur un journal fictif | ✅ (à juger sur 2 semaines de ton journal) |
 | 11 | Programme : séance du jour selon le lieu, le temps et le but (chaque exercice dit pourquoi il est là), semaine planifiée autour de tes jours de volley, chantiers avec critère de réussite et progression, favoris et « Pas pour moi », difficulté notée en un geste qui ajuste la suite, garde-fous (douleur, veille de match, grosse semaine) | ✅ (à juger en suivant une semaine complète) |
-| 12 | Sauvegarde, synchronisation, finitions | en cours |
-| 13 | Ouverture aux amis | à venir |
+| 12 | Sauvegarde envoyée par le menu Partager, synchronisation chiffrée entre tes appareils par un Gist privé (option), rappels à l'ouverture, séances de la semaine dans ton agenda, accessibilité WCAG AA vérifiée sur chaque écran, format iPhone dans les tests | ✅ (essais sur Android, iPhone et ordinateur : [docs/essais-appareils.md](docs/essais-appareils.md)) |
+| 13 | Ouverture aux amis | en cours |
 
 ## Pour les développeurs
 
@@ -109,7 +114,7 @@ npm install
 npm run dev          # app en local sur http://localhost:5173/APP_VolleyTracker/
 npm run typecheck    # vérification des types
 npm test             # tests unitaires (Vitest)
-npm run test:e2e     # tests de bout en bout, téléphone et ordinateur, hors ligne compris (Playwright)
+npm run test:e2e     # tests de bout en bout, téléphone, petit iPhone et ordinateur, hors ligne et accessibilité compris (Playwright)
 npm run build        # version de production dans dist/
 npm run icons        # régénère les icônes PNG à partir du dessin SVG
 npm run base -- --a-blanc   # base de connaissances : rassemble les sources sans IA (voir docs/base-de-connaissances.md)
@@ -125,7 +130,7 @@ src/
   lib/base/     packs de fiches (format, sommaire, chargement hors ligne), recherche par les mots et par le sens, libellés, relecture
   lib/coach/    Coach : choix des fiches à proposer, consignes de l'IA, conversation gardée, essai des 20 questions
   lib/synthese/ Synthèse : calculs (priorité, tendances, santé, mental, récaps, frise), rédaction par l'IA, journal d'exemple
-  lib/programme/ Programme : fiches faisables et leur classement, séance du jour, semaine, chantiers, garde-fous, boucle de progression
+  lib/programme/ Programme : fiches faisables et leur classement, séance du jour, semaine, chantiers, garde-fous, boucle de progression, export agenda (.ics)
   lib/seance/   mode séance : déroulé (séries, repos, durées), voix, bips, écran allumé
   lib/visuels/  schémas : terrain et rotations (règle de position), postures des gestes, silhouette des muscles
   lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod, transcription d'audio
@@ -134,12 +139,14 @@ src/
   lib/data/     contrat de données : schémas Zod, identifiants, vocabulaire, tendances de la Synthèse
   lib/store/    base locale Dexie et ses migrations, accès aux données, file d'attente IA, réglages, clés
   lib/backup/   sauvegarde chiffrée (.vtbak) et restauration par fusion
+  lib/sync/     synchronisation par un Gist privé : client GitHub, découpage, fusion, déclencheurs
+  lib/rappels/  rappels à l'ouverture (séance du jour, bilan, chantier, semaine, sauvegarde)
   lib/crypto/   chiffrement WebCrypto (verrou de la clé, sauvegardes)
   lib/log/      journal technique local et rapport de débogage
 scripts/base/   fabrication de la base de connaissances : sources, sélection, consignes de l'IA, contrôle, lots reprenables
 public/base/    packs de fiches générés et leurs photos
 tests/e2e/      scénarios Playwright
-docs/           contrat de données (docs/contrat/ : forme figée de chaque schéma), base de connaissances, Coach, mode séance, Synthèse, Programme, rapports de génération (docs/base/)
+docs/           contrat de données (docs/contrat/ : forme figée de chaque schéma), base de connaissances, Coach, mode séance, Synthèse, Programme, sauvegarde et synchronisation, essais sur les appareils, rapports de génération (docs/base/)
 ```
 
 Les polices Inter et Space Grotesk (licence SIL Open Font) sont embarquées dans l'app.

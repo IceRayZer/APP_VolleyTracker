@@ -12,6 +12,7 @@ import { log } from '../lib/log/techlog';
 import { seances } from '../lib/store/entities';
 import { chargerProfil, profilEnClair, useProfil } from '../lib/store/profil';
 import { BoutonsProgramme } from '../components/BoutonsProgramme';
+import { Rappels } from '../components/Rappels';
 import { FicheCard } from './bibliotheque/parts';
 import EssaiCoach from './coach/Essai';
 
@@ -183,7 +184,7 @@ function Accueil({ onChoisir }: { onChoisir: (q: string) => void }) {
       </div>
       <p className="m-0 text-sm leading-relaxed text-muted">
         Le Coach te connaît ainsi : {profilEnClair(profil).replace(/^Joueur loisir /, '')}{' '}
-        <a href={href('reglages', 'profil')} className="font-semibold text-accent-ink">
+        <a href={href('reglages', 'profil')} className="font-semibold text-accent-ink underline underline-offset-2">
           Modifier mon profil
         </a>
       </p>
@@ -267,6 +268,7 @@ function Conversation() {
         />
       }
     >
+      <Rappels />
       {pasDeFiches ? (
         <Banner tone="warn">Les fiches d’exercices ne sont pas encore là : le Coach répondra avec des conseils généraux, sans cartes exercice.</Banner>
       ) : null}

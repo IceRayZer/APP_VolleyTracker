@@ -45,11 +45,11 @@ export function MesFavoris({ d }: { d: DonneesProgramme }) {
         ) : (
           <p className="m-0 text-[15px] leading-relaxed text-muted">
             Aucun favori pour l’instant. Touche « Ajouter à mon programme » sur une fiche de la{' '}
-            <a href={href('bibliotheque')} className="font-semibold text-accent-ink">
+            <a href={href('bibliotheque')} className="font-semibold text-accent-ink underline underline-offset-2">
               Bibliothèque
             </a>{' '}
             ou sous un exercice proposé par le{' '}
-            <a href={href('coach')} className="font-semibold text-accent-ink">
+            <a href={href('coach')} className="font-semibold text-accent-ink underline underline-offset-2">
               Coach
             </a>
             .

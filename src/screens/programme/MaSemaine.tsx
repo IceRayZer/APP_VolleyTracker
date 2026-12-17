@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { href } from '../../app/router';
-import { CheckIcon, InfoIcon, PlayIcon, RefreshIcon } from '../../components/icons';
-import { Banner, Button, Card, Chip, cx, Eyebrow, LinkButton, Segmented } from '../../components/ui';
+import { CalendarIcon, CheckIcon, InfoIcon, PlayIcon, RefreshIcon } from '../../components/icons';
+import { Banner, Button, Card, Chip, cx, Eyebrow, inputClass, LinkButton, Segmented } from '../../components/ui';
 import { addDays, isoDay, weekStart } from '../../lib/data/dates';
 import type { Programme, Seance } from '../../lib/data/schemas';
 import { log } from '../../lib/log/techlog';
+import { agendaIcs } from '../../lib/programme/agenda';
 import { estJourDeVolley } from '../../lib/programme/composer';
 import {
   avancement,
@@ -45,14 +46,14 @@ function Reglages({ d }: { d: DonneesProgramme }) {
               key={nom}
               type="button"
               aria-pressed={jours.includes(j)}
-              aria-label={JOURS_LONGS[j]}
               onClick={() => basculer(j)}
               className={cx(
                 'min-h-11 rounded-xl border text-sm',
                 jours.includes(j) ? 'border-accent bg-accent-soft font-semibold text-accent-text' : 'border-line bg-surface text-muted',
               )}
             >
-              {nom}
+              <span aria-hidden="true">{nom}</span>
+              <span className="sr-only">{JOURS_LONGS[j]}</span>
             </button>
           ))}
         </div>
@@ -145,12 +146,58 @@ function CarteSemaine({ d, programme, onRefaire, occupe }: { d: DonneesProgramme
           );
         })}
       </ol>
+      {siennes.some((s) => s.statut === 'prevue') ? <Agenda programme={programme} seances={siennes} /> : null}
       {programme.semaine >= weekStart(today) ? (
         <Button variant="ghost" className="self-start" disabled={occupe} onClick={onRefaire}>
           <RefreshIcon size={16} /> Refaire cette semaine (les séances faites restent)
         </Button>
       ) : null}
     </section>
+  );
+}
+
+const HEURES = ['07:00', '08:00', '09:00', '12:00', '12:30', '17:00', '18:00', '18:30', '19:00', '20:00', '21:00'];
+
+/** « Ajouter à mon agenda » : un fichier calendrier, avec un rappel 15 minutes avant chaque séance. */
+function Agenda({ programme, seances }: { programme: Programme; seances: Seance[] }) {
+  const id = useId();
+  const [heure, setHeure] = useState('18:00');
+  const [fait, setFait] = useState(false);
+  const telecharger = () => {
+    const ics = agendaIcs(seances, { heure, maintenant: Date.now(), urlApp: `${window.location.origin}${import.meta.env.BASE_URL}` });
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `volleytracker-${programme.semaine}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    setFait(true);
+  };
+  return (
+    <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3.5" data-testid="agenda">
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="flex flex-col gap-1">
+          <label htmlFor={id} className="text-sm font-medium text-soft">
+            À quelle heure ?
+          </label>
+          <select id={id} value={heure} onChange={(e) => setHeure(e.target.value)} className={cx(inputClass, 'w-28')}>
+            {HEURES.map((h) => (
+              <option key={h} value={h}>
+                {h.replace(':', ' h ').replace(' h 00', ' h')}
+              </option>
+            ))}
+          </select>
+        </div>
+        <Button onClick={telecharger}>
+          <CalendarIcon size={18} /> Ajouter à mon agenda
+        </Button>
+      </div>
+      <span className="text-xs leading-snug text-faint" role={fait ? 'status' : undefined}>
+        {fait
+          ? 'Fichier calendrier téléchargé : ouvre-le pour ajouter les séances à ton agenda. Il te préviendra 15 minutes avant.'
+          : 'Un fichier calendrier avec tes séances à faire, et un rappel 15 minutes avant chacune.'}
+      </span>
+    </div>
   );
 }
 

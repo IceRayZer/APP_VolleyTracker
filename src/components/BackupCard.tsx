@@ -9,14 +9,10 @@ import {
   type DataCounts,
 } from '../lib/backup/backup';
 import { BackupError, type BackupHeader } from '../lib/backup/format';
-import { loadTrials } from '../lib/dictation/bench';
 import { log } from '../lib/log/techlog';
 import { formatBytes } from '../lib/platform/device';
-import { loadSettings } from '../lib/store/settings';
-import { RELECTURE_KEY, rechargerRelecture } from '../lib/base/relecture';
-import { COACH_KEY, rechargerCoach } from '../lib/coach/coach';
-import { PROFIL_KEY, rechargerProfil } from '../lib/store/profil';
-import { DownloadIcon, UploadIcon } from './icons';
+import { rechargerApresImport } from '../lib/backup/recharger';
+import { DownloadIcon, ShareIcon, UploadIcon } from './icons';
 import { Button, Field, inputClass } from './ui';
 
 type Feedback = { tone: 'ok' | 'danger' | 'info'; text: string } | null;
@@ -99,7 +95,7 @@ function ExportForm({ onDone }: { onDone: () => void }) {
   const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
-  const [file, setFile] = useState<{ url: string; name: string } | null>(null);
+  const [file, setFile] = useState<{ url: string; name: string; partage: File | null } | null>(null);
 
   useEffect(() => () => {
     if (file) URL.revokeObjectURL(file.url);
@@ -111,14 +107,21 @@ function ExportForm({ onDone }: { onDone: () => void }) {
     try {
       const out = await exportBackup(phrase);
       const url = URL.createObjectURL(out.blob);
-      setFile({ url, name: out.fileName });
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = out.fileName;
-      a.click();
+      // Sur téléphone : le menu Partager (Drive, Fichiers, WhatsApp, AirDrop…). Sinon : téléchargement.
+      const fichier = new File([out.blob], out.fileName, { type: 'application/octet-stream' });
+      const partage = typeof navigator.canShare === 'function' && navigator.canShare({ files: [fichier] }) ? fichier : null;
+      setFile({ url, name: out.fileName, partage });
+      if (!partage) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = out.fileName;
+        a.click();
+      }
       setFeedback({
         tone: 'ok',
-        text: `Sauvegarde créée (${formatBytes(out.bytes)}). Range le fichier dans Drive ou Fichiers, ou envoie-le-toi. Garde ta phrase : sans elle, personne ne peut l’ouvrir, toi compris.`,
+        text: `Sauvegarde créée (${formatBytes(out.bytes)}). ${
+          partage ? 'Touche « Envoyer le fichier » pour le ranger dans Drive ou Fichiers, ou te l’envoyer.' : 'Range le fichier dans Drive ou Fichiers, ou envoie-le-toi.'
+        } Garde ta phrase : sans elle, personne ne peut l’ouvrir, toi compris.`,
       });
       setPhrase('');
       setConfirm('');
@@ -167,9 +170,22 @@ function ExportForm({ onDone }: { onDone: () => void }) {
         <DownloadIcon size={18} /> Créer la sauvegarde
       </Button>
       <Message value={feedback} />
+      {file && !busy && file.partage ? (
+        <Button
+          variant="primary"
+          className="self-start"
+          onClick={() =>
+            void navigator.share({ files: [file.partage!], title: 'Sauvegarde VolleyTracker' }).catch((err: unknown) => {
+              if (!(err instanceof DOMException && err.name === 'AbortError')) void log('warn', 'sauvegarde', 'Partage du fichier impossible', err);
+            })
+          }
+        >
+          <ShareIcon size={18} /> Envoyer le fichier
+        </Button>
+      ) : null}
       {file && !busy ? (
         <a href={file.url} download={file.name} className="self-start text-sm font-semibold text-info-text underline">
-          Télécharger encore {file.name}
+          {file.partage ? `Ou le télécharger : ${file.name}` : `Télécharger encore ${file.name}`}
         </a>
       ) : null}
     </div>
@@ -211,11 +227,7 @@ function ImportForm({ onDone }: { onDone: () => void }) {
     setFeedback({ tone: 'info', text: 'Déchiffrement et fusion en cours…' });
     try {
       const summary = await importBackup(file, phrase);
-      if (summary.kvUpdated.includes('settings')) await loadSettings();
-      if (summary.kvUpdated.includes('banc-dictee')) await loadTrials();
-      if (summary.kvUpdated.includes(RELECTURE_KEY)) await rechargerRelecture();
-      if (summary.kvUpdated.includes(COACH_KEY)) await rechargerCoach();
-      if (summary.kvUpdated.includes(PROFIL_KEY)) await rechargerProfil();
+      await rechargerApresImport(summary);
       const changed =
         summary.changed + summary.kvUpdated.length === 0
           ? 'Tout était déjà à jour sur cet appareil.'

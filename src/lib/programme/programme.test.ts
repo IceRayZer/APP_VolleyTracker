@@ -8,6 +8,7 @@ import { chantiers as chantiersStore, programmes, seances as seancesStore } from
 import { basculerEcartee, basculerFavori, preferencesDe, toutesFichesUser } from '../store/ficheUser';
 import { profilEnClair } from '../store/profil';
 import type { Sante } from '../synthese/calcul';
+import { agendaIcs, echapper } from './agenda';
 import { CRITERES, etatChantier, nouveauChantier, nouvellesPriorites, progressionEnClair, propositions } from './chantiers';
 import { composerSeance, gardeFous, jourDeSemaine, materielDe, type Situation } from './composer';
 import { ajuster, dureeEstimee, faisable, fichesPourSujet, historiqueDe, type Cadre } from './selection';
@@ -315,5 +316,32 @@ describe('enregistrement', () => {
     await basculerFavori(f, true);
     prefs = preferencesDe(await toutesFichesUser());
     expect(prefs.ecartees.has(f.id)).toBe(false);
+  });
+});
+
+describe('agenda', () => {
+  it('écrit un fichier calendrier avec un rappel 15 minutes avant', () => {
+    const s = seanceSchema.parse({
+      id: 's_agenda',
+      createdAt: 1,
+      updatedAt: 1,
+      date: '2026-12-18',
+      titre: 'Contre · 25 min à la maison',
+      origine: 'programme',
+      statut: 'prevue',
+      blocs: [{ titre: 'b', items: [{ ficheId: 'f_a', titre: 'Sauts de contre, face au mur', dureeMin: 25, raison: 'Ton chantier « Contre »', fait: false }] }],
+    });
+    const ics = agendaIcs([s, { ...s, id: 's_faite', statut: 'faite' }], { heure: '18:30', maintenant: Date.UTC(2026, 11, 14, 8, 0, 0), urlApp: 'https://exemple.test/app/' });
+    const lignes = ics.split('\r\n');
+    expect(lignes[0]).toBe('BEGIN:VCALENDAR');
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+    expect(lignes).toContain('DTSTART:20261218T183000');
+    expect(lignes).toContain('DURATION:PT25M');
+    expect(lignes).toContain('DTSTAMP:20261214T080000Z');
+    expect(lignes).toContain('TRIGGER:-PT15M');
+    expect(ics).toContain('SUMMARY:Volley : Contre · 25 min à la maison');
+    expect(ics).toContain('Sauts de contre\\, face au mur');
+    for (const l of lignes) expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75);
+    expect(echapper('a;b,c\nd\\')).toBe('a\\;b\\,c\\nd\\\\');
   });
 });

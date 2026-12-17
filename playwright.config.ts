@@ -21,6 +21,13 @@ export default defineConfig({
   projects: [
     { name: 'telephone', use: { ...devices['Pixel 7'] } },
     { name: 'ordinateur', use: { ...devices['Desktop Chrome'] } },
+    // Petit écran d'iPhone (SE, 375 px) et son agent utilisateur, rendus par Chromium : la mise en page
+    // et les consignes propres à l'iPhone. Le vrai Safari reste à essayer sur l'appareil (docs/essais-appareils.md).
+    {
+      name: 'iphone',
+      use: { ...devices['iPhone SE (3rd gen)'], browserName: 'chromium' },
+      testMatch: /(socle|accessibilite|donnees|synchro|programme)\.spec\.ts/,
+    },
   ],
   webServer: {
     // En CI, l'app est déjà construite par l'étape précédente du workflow.

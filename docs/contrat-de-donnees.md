@@ -8,8 +8,8 @@ Tout est dans la base du navigateur (IndexedDB, nommée `volleytracker`), sur to
 
 | Table | Contenu | Clé |
 | --- | --- | --- |
-| `kv` | Réglages, profil de joueur (`profil`), conversation avec le Coach (`coach`, 40 derniers échanges), essais de dictée, relecture du jeu de validation (`relecture-base`), verrou des clés, date de la dernière sauvegarde | `key` |
-| `secrets` | Clés IA (en clair, ou chiffrées par le verrou) | `id` |
+| `kv` | Réglages, profil de joueur (`profil`), conversation avec le Coach (`coach`, 40 derniers échanges), essais de dictée, relecture du jeu de validation (`relecture-base`), verrou des clés, date de la dernière sauvegarde ; propres à l'appareil et jamais sauvegardés : état de la synchronisation (`synchro`), rappels écartés (`rappels-vus`) | `key` |
+| `secrets` | Clés IA, jeton GitHub (`github`) et phrase de synchronisation (`sync`), en clair ou chiffrés par le verrou | `id` |
 | `logs` | Journal technique (500 lignes au plus) | auto |
 | `notes` | Notes du journal : texte, dictée, analyse, étiquettes | `id` (`n_…`) |
 | `media` | Audios des notes et photos épinglées | `id` (`m_…`) |
@@ -30,7 +30,8 @@ Les schémas exacts (Zod) sont dans `src/lib/data/schemas.ts`, et leur version J
 - **Suppression douce** : supprimer pose `deletedAt` au lieu d'effacer, pour que la suppression se propage quand on fusionne deux appareils.
 - **Lecture tolérante** : un élément qui ne respecte plus le contrat n'est jamais effacé. Il est laissé de côté à l'affichage et signalé dans le journal technique (vérification au démarrage).
 - **Listes fermées** (sujets, étiquettes, postes, matériel…) : on ajoute des valeurs, on n'en retire jamais. Une valeur inconnue retombe sur une valeur sûre (`autre`, `affirmation`…) au lieu de faire planter l'écran.
-- **Clés IA** : jamais dans une sauvegarde, jamais dans le journal technique.
+- **Clés IA, jeton GitHub et phrase de synchronisation** : jamais dans une sauvegarde, jamais dans le journal technique.
+- **Copie de synchronisation** (Gist) : la même sauvegarde chiffrée, sans les médias, sans les réglages propres à l'appareil (`settings`, `banc-dictee`) ni la table `jobs`. Voir [sauvegarde-et-synchro.md](sauvegarde-et-synchro.md).
 
 ## Vocabulaire commun
 
