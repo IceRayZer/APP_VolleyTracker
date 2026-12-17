@@ -69,6 +69,19 @@ Ce que ton journal dit de ton jeu : ta priorité n°1 en une phrase chiffrée, t
 
 Une séance du Coach, du Programme ou un seul exercice (« Faire maintenant » sur une fiche) se fait en plein écran en touchant seulement « Suivant » : minuteur géant, écran qui reste allumé, voix qui annonce chaque étape, bips sur les 3 dernières secondes. Détails : [docs/mode-seance.md](docs/mode-seance.md).
 
+## Le Programme
+
+Ce que tu fais entre deux entraînements, composé sur ton appareil (sans IA, donc hors ligne aussi) :
+
+- **Aujourd'hui** : dis où tu es (maison, salle, dehors), combien de temps tu as et pour quoi (séance complète, légère, échauffement avant le match, récup) ; la séance arrive tout de suite, bloc par bloc, et chaque exercice dit pourquoi il est là.
+- **Semaine** : coche tes jours de volley, choisis combien de séances perso tu veux ; le Programme les place autour (récup le lendemain, séance légère la veille) et suit ce que tu as fait.
+- **Chantiers** : un point faible à la fois, avec un critère de réussite concret, sa progression et ses exercices. Ils naissent de la Synthèse (« En faire mon chantier ») ou de toi ; après 2 semaines sans difficulté notée, l'app te demande si c'est réglé.
+- **Favoris** : « Ajouter à mon programme » sur une fiche ou sous une réponse du Coach ; « Pas pour moi » l'écarte.
+- **Boucle de progression** : à la fin d'une séance, « Facile », « Bien » ou « Dur » ; la fois suivante, la variante plus facile ou plus dure de chaque exercice.
+- **Garde-fous** : pas de renfo ni de sauts la veille du volley, séance raccourcie après une grosse semaine, « va voir un pro » si une douleur revient.
+
+Détails et règles : [docs/programme.md](docs/programme.md).
+
 ## Où en est l'app
 
 | Étape | Contenu | État |
@@ -83,8 +96,8 @@ Une séance du Coach, du Programme ou un seul exercice (« Faire maintenant » s
 | 8 | Coach : question au micro ou au clavier, réponse appuyée sur les fiches de l'app (cartes cliquables), séance proposée à enregistrer, profil de joueur, réponse sans IA hors ligne, essai des 20 questions types | ✅ (essai des 20 questions dès que la clé Gemini et les fiches sont là) |
 | 9 | Mode séance : minuteur géant, écran maintenu allumé, voix et bips, séries et repos qui s'enchaînent, reprise où tu t'es arrêté, bilan relié dans le Journal ; « Faire maintenant » sur chaque exercice ; tes séances dans Programme | ✅ |
 | 10 | Synthèse : priorité n°1 en une phrase chiffrée, forces, points à travailler avec leur tendance, ce qu'on te dit, questions ouvertes, santé, mental ; chaque point avec ses preuves ; récaps de la semaine, du mois et de la saison ; mise en mots par l'IA ; exemple sur un journal fictif | ✅ (à juger sur 2 semaines de ton journal) |
-| 11 | Programme | en cours |
-| 12 | Sauvegarde, synchronisation, finitions | à venir |
+| 11 | Programme : séance du jour selon le lieu, le temps et le but (chaque exercice dit pourquoi il est là), semaine planifiée autour de tes jours de volley, chantiers avec critère de réussite et progression, favoris et « Pas pour moi », difficulté notée en un geste qui ajuste la suite, garde-fous (douleur, veille de match, grosse semaine) | ✅ (à juger en suivant une semaine complète) |
+| 12 | Sauvegarde, synchronisation, finitions | en cours |
 | 13 | Ouverture aux amis | à venir |
 
 ## Pour les développeurs
@@ -108,10 +121,11 @@ npm run base -- --a-blanc   # base de connaissances : rassemble les sources sans
 src/
   app/          navigation, feuille de route, racine de l'app
   components/   interface commune (onglets, bandeaux, clé IA, verrou…) et schémas interactifs (visuels/)
-  screens/      écrans : accueil, Coach (conversation, essai), Journal (fil, écriture, détail), Synthèse, Programme (mes séances), mode séance, Bibliothèque (liste, fiche, relecture, terrain, gestes), Réglages, banc d'essai
+  screens/      écrans : accueil, Coach (conversation, essai), Journal (fil, écriture, détail), Synthèse, Programme (aujourd'hui, semaine, chantiers, favoris, séances), mode séance, Bibliothèque (liste, fiche, relecture, terrain, gestes), Réglages, banc d'essai
   lib/base/     packs de fiches (format, sommaire, chargement hors ligne), recherche par les mots et par le sens, libellés, relecture
   lib/coach/    Coach : choix des fiches à proposer, consignes de l'IA, conversation gardée, essai des 20 questions
   lib/synthese/ Synthèse : calculs (priorité, tendances, santé, mental, récaps, frise), rédaction par l'IA, journal d'exemple
+  lib/programme/ Programme : fiches faisables et leur classement, séance du jour, semaine, chantiers, garde-fous, boucle de progression
   lib/seance/   mode séance : déroulé (séries, repos, durées), voix, bips, écran allumé
   lib/visuels/  schémas : terrain et rotations (règle de position), postures des gestes, silhouette des muscles
   lib/ai/       porte d'entrée unique vers l'IA (Gemini, Groq), essais, bascule, contrôle Zod, transcription d'audio
@@ -125,7 +139,7 @@ src/
 scripts/base/   fabrication de la base de connaissances : sources, sélection, consignes de l'IA, contrôle, lots reprenables
 public/base/    packs de fiches générés et leurs photos
 tests/e2e/      scénarios Playwright
-docs/           contrat de données (docs/contrat/ : forme figée de chaque schéma), base de connaissances, Coach, mode séance, Synthèse, rapports de génération (docs/base/)
+docs/           contrat de données (docs/contrat/ : forme figée de chaque schéma), base de connaissances, Coach, mode séance, Synthèse, Programme, rapports de génération (docs/base/)
 ```
 
 Les polices Inter et Space Grotesk (licence SIL Open Font) sont embarquées dans l'app.

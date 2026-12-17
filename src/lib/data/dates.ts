@@ -31,5 +31,10 @@ export function jourEnClair(day: string, today: string = isoDay()): string {
   if (ecart === 0) return 'aujourd’hui';
   if (ecart === -1) return 'hier';
   if (ecart === 1) return 'demain';
+  return jourLong(day);
+}
+
+/** « lundi 14 décembre ». */
+export function jourLong(day: string): string {
   return new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(dayNumber(day) * 86_400_000));
 }

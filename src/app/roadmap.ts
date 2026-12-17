@@ -18,7 +18,7 @@ export const ROADMAP: RoadmapStep[] = [
   { n: 8, title: 'Coach', done: true },
   { n: 9, title: 'Mode séance', done: true },
   { n: 10, title: 'Synthèse', done: true },
-  { n: 11, title: 'Programme', current: true },
-  { n: 12, title: 'Sauvegarde, synchronisation et finitions' },
+  { n: 11, title: 'Programme', done: true },
+  { n: 12, title: 'Sauvegarde, synchronisation et finitions', current: true },
   { n: 13, title: 'Ouverture aux amis' },
 ];

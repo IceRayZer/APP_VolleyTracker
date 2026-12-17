@@ -43,6 +43,10 @@ test('une séance entière en touchant seulement « Suivant », puis son bilan',
   }
   await expect(page.getByTestId('seance-finie')).toBeVisible();
 
+  // Difficulté en un geste : la prochaine fois, le Programme ajuste.
+  await page.getByRole('group', { name: 'Difficulté de la séance' }).getByRole('button', { name: 'Dur' }).click();
+  await expect(page.getByTestId('ressenti').getByRole('status')).toHaveText('Noté : la prochaine fois, une version plus facile.');
+
   // Le bilan part dans le Journal, relié à la séance.
   await page.getByRole('link', { name: 'Faire le bilan dans le Journal' }).click();
   await expect(page.getByRole('heading', { name: 'Bilan de séance', level: 1 })).toBeVisible();

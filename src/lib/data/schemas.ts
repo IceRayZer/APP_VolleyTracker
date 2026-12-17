@@ -293,6 +293,8 @@ export const ficheUserSchema = z.object({
     .array(z.object({ url: z.url(), titre: z.string().optional(), debutSec: z.number().int().nonnegative().optional() }))
     .default([]),
   remarque: z.string().optional(),
+  /** « Pas pour moi » : le Programme ne la propose plus (absente si elle peut revenir). */
+  ecarteeLe: timestamp.optional(),
   /** Copie de la fiche au moment où tu t'en es servi : une fiche retirée reste lisible. */
   copie: z.object(ficheShape).optional(),
 });
@@ -318,6 +320,8 @@ export const chantierSchema = z.object({
     .default([]),
   fiches: z.array(z.string()).default([]),
   resoluLe: timestamp.optional(),
+  /** Dernière fois que tu as répondu « oui, encore » à « Tu notes encore des soucis ? ». */
+  verifieLe: timestamp.optional(),
 });
 export type Chantier = z.infer<typeof chantierSchema>;
 
@@ -331,7 +335,7 @@ export const seanceItemSchema = z.object({
   raison: z.string().optional(),
   chantierId: z.string().optional(),
   fait: z.boolean().default(false),
-  /** Ressenti de 1 à 5. */
+  /** Difficulté ressentie de 1 (très facile) à 5 (très dur) ; le Programme ajuste la suite. */
   ressenti: z.number().int().min(1).max(5).optional(),
 });
 
@@ -377,6 +381,12 @@ export const profilSchema = z.object({
   /** Vide : pas de poste fixe. */
   postes: z.array(z.enum(POSTES)).catch([]).default([]),
   seancesParSemaine: z.number().int().min(0).max(14).optional().catch(undefined),
+  /** Jours de volley (club, entraînement, match) : 0 = lundi … 6 = dimanche. */
+  joursVolley: z.array(z.number().int().min(0).max(6)).catch([]).optional(),
+  /** Séances perso voulues en plus du volley, par semaine. */
+  seancesPerso: z.number().int().min(0).max(7).optional().catch(undefined),
+  /** Matériel que tu as chez toi (en plus de ton poids du corps). */
+  materiel: z.array(z.enum(MATERIEL)).catch([]).optional(),
 });
 export type Profil = z.infer<typeof profilSchema>;
 

@@ -45,6 +45,45 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 14
+    },
+    "joursVolley": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6
+      }
+    },
+    "seancesPerso": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7
+    },
+    "materiel": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "aucun",
+          "ballon",
+          "mur",
+          "filet",
+          "plots",
+          "elastique",
+          "halteres",
+          "kettlebell",
+          "medecine-ball",
+          "banc",
+          "box",
+          "echelle",
+          "barre",
+          "machine",
+          "tapis",
+          "autre"
+        ]
+      }
     }
   },
   "required": [

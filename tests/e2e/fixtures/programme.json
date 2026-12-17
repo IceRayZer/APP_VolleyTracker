@@ -1,0 +1,809 @@
+{
+ "format": 1,
+ "lot": "validation",
+ "consignes": 1,
+ "modele": "gemini-test",
+ "genereLe": "2026-12-17T10:00:00.000Z",
+ "fiches": [
+  {
+   "id": "f_prog01",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p1",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "aucun"
+   ],
+   "domaine": "prevention",
+   "titre": "Rotations d’épaules et de hanches",
+   "resume": "Échauffement articulaire : cercles des bras, des hanches et des chevilles.",
+   "lieux": [
+    "maison",
+    "salle",
+    "exterieur"
+   ],
+   "gestes": [
+    "prevention"
+   ],
+   "dureeMin": 4
+  },
+  {
+   "id": "f_prog02",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p2",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "aucun"
+   ],
+   "domaine": "detente",
+   "titre": "Montées de genoux et pas chassés",
+   "resume": "Réveille tes appuis : montées de genoux sur place puis pas chassés latéraux.",
+   "lieux": [
+    "maison",
+    "salle",
+    "exterieur"
+   ],
+   "gestes": [
+    "deplacements"
+   ],
+   "dosage": {
+    "series": 3,
+    "duree": "30 s",
+    "repos": "20 s"
+   }
+  },
+  {
+   "id": "f_prog03",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [
+     "Sans sauter, bras tendus au-dessus de la tête"
+    ],
+    "plusDur": [
+     "Avec un pas chassé avant chaque saut"
+    ]
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p3",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "mur"
+   ],
+   "domaine": "detente",
+   "titre": "Sauts de contre face au mur",
+   "resume": "Saute bras tendus face au mur, mains ouvertes, comme au contre.",
+   "lieux": [
+    "maison",
+    "salle"
+   ],
+   "gestes": [
+    "contre",
+    "deplacements"
+   ],
+   "dosage": {
+    "series": 3,
+    "repetitions": "6 sauts",
+    "repos": "45 s"
+   }
+  },
+  {
+   "id": "f_prog04",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p4",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "aucun"
+   ],
+   "domaine": "technique",
+   "titre": "Mains de contre en miroir",
+   "resume": "Devant un miroir, place tes mains de contre : pouces vers le haut, doigts écartés.",
+   "lieux": [
+    "maison",
+    "salle"
+   ],
+   "gestes": [
+    "contre"
+   ],
+   "dureeMin": 5
+  },
+  {
+   "id": "f_prog05",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p5",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "aucun"
+   ],
+   "domaine": "placement",
+   "titre": "Lire la passeuse en vidéo",
+   "resume": "Regarde un match et annonce où la passeuse va jouer avant qu’elle touche le ballon.",
+   "lieux": [
+    "maison"
+   ],
+   "gestes": [
+    "contre",
+    "placement"
+   ],
+   "dureeMin": 6
+  },
+  {
+   "id": "f_prog06",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": true,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p6",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "ballon",
+    "mur"
+   ],
+   "domaine": "technique",
+   "titre": "Manchettes contre le mur",
+   "resume": "Enchaîne les manchettes contre un mur en gardant les bras tendus.",
+   "lieux": [
+    "maison",
+    "salle",
+    "exterieur"
+   ],
+   "gestes": [
+    "reception",
+    "defense"
+   ],
+   "dosage": {
+    "series": 3,
+    "duree": "1 min",
+    "repos": "30 s"
+   }
+  },
+  {
+   "id": "f_prog07",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 2
+   },
+   "avecBallon": true,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p7",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "ballon"
+   ],
+   "domaine": "technique",
+   "titre": "Réception à deux, ballon lancé",
+   "resume": "Ton partenaire lance, tu réceptionnes vers une cible.",
+   "lieux": [
+    "salle",
+    "exterieur"
+   ],
+   "gestes": [
+    "reception"
+   ],
+   "dureeMin": 10
+  },
+  {
+   "id": "f_prog08",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": true,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p8",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "ballon"
+   ],
+   "domaine": "technique",
+   "titre": "Passes hautes au-dessus de soi",
+   "resume": "Passes hautes à deux mains au-dessus de ta tête, sans faire tomber le ballon.",
+   "lieux": [
+    "maison",
+    "salle",
+    "exterieur"
+   ],
+   "gestes": [
+    "passe"
+   ],
+   "dosage": {
+    "series": 3,
+    "repetitions": "20 passes",
+    "repos": "30 s"
+   }
+  },
+  {
+   "id": "f_prog09",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": [
+     "Squat sauté"
+    ]
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p9",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "aucun"
+   ],
+   "domaine": "renfo",
+   "titre": "Squat au poids du corps",
+   "resume": "Des cuisses solides pour sauter plus haut et mieux amortir.",
+   "lieux": [
+    "maison",
+    "salle"
+   ],
+   "gestes": [
+    "physique",
+    "attaque"
+   ],
+   "dosage": {
+    "series": 3,
+    "repetitions": "12",
+    "repos": "45 s"
+   }
+  },
+  {
+   "id": "f_prog10",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p10",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "aucun"
+   ],
+   "domaine": "renfo",
+   "titre": "Gainage planche",
+   "resume": "Tiens la planche sur les avant-bras, le corps bien droit.",
+   "lieux": [
+    "maison",
+    "salle"
+   ],
+   "gestes": [
+    "physique"
+   ],
+   "dosage": {
+    "series": 3,
+    "duree": "30 s",
+    "repos": "30 s"
+   }
+  },
+  {
+   "id": "f_prog11",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p11",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "elastique"
+   ],
+   "domaine": "renfo",
+   "titre": "Rotation externe à l’élastique",
+   "resume": "Renforce l’arrière de l’épaule pour protéger tes frappes.",
+   "lieux": [
+    "maison",
+    "salle"
+   ],
+   "gestes": [
+    "attaque",
+    "service",
+    "prevention"
+   ],
+   "dosage": {
+    "series": 3,
+    "repetitions": "12",
+    "repos": "30 s"
+   }
+  },
+  {
+   "id": "f_prog12",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p12",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "aucun"
+   ],
+   "domaine": "prevention",
+   "titre": "Étirements des épaules et des hanches",
+   "resume": "Retour au calme : étirements doux des épaules, des hanches et des mollets.",
+   "lieux": [
+    "maison",
+    "salle"
+   ],
+   "gestes": [
+    "prevention"
+   ],
+   "dureeMin": 5
+  },
+  {
+   "id": "f_prog13",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "debutant",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p13",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "aucun"
+   ],
+   "domaine": "mental",
+   "titre": "Respiration carrée",
+   "resume": "Inspire 4 s, bloque 4 s, expire 4 s, bloque 4 s : pour te recentrer.",
+   "lieux": [
+    "maison",
+    "salle",
+    "exterieur"
+   ],
+   "gestes": [
+    "mental"
+   ],
+   "dureeMin": 4
+  },
+  {
+   "id": "f_prog14",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "avance",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": false,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p14",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "box"
+   ],
+   "domaine": "detente",
+   "titre": "Pliométrie sur box",
+   "resume": "Sauts sur box en enchaînement rapide, pour joueurs confirmés.",
+   "lieux": [
+    "salle"
+   ],
+   "gestes": [
+    "attaque"
+   ],
+   "dosage": {
+    "series": 4,
+    "repetitions": "6",
+    "repos": "1 min"
+   }
+  },
+  {
+   "id": "f_prog15",
+   "alias": [],
+   "type": "exercice",
+   "postes": [],
+   "niveau": "intermediaire",
+   "joueurs": {
+    "min": 1
+   },
+   "avecBallon": true,
+   "muscles": [],
+   "etapes": [
+    "Mets-toi en place.",
+    "Fais le mouvement lentement."
+   ],
+   "pointsCles": [
+    "Respire.",
+    "Garde le dos droit."
+   ],
+   "aEviter": [],
+   "variantes": {
+    "plusFacile": [],
+    "plusDur": []
+   },
+   "precautions": [],
+   "medias": [],
+   "sources": [
+    {
+     "id": "test",
+     "originalId": "p15",
+     "licence": "Fiche de test (fictive)"
+    }
+   ],
+   "verification": "generee",
+   "retiree": false,
+   "materiel": [
+    "ballon",
+    "filet"
+   ],
+   "domaine": "technique",
+   "titre": "Service flottant sur cible",
+   "resume": "Vise une zone du terrain avec un service flottant, sans rotation du ballon.",
+   "lieux": [
+    "salle",
+    "exterieur"
+   ],
+   "gestes": [
+    "service"
+   ],
+   "dureeMin": 10
+  }
+ ],
+ "revue": {}
+}

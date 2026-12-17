@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { LIEUX } from '../data/vocab';
 import { db } from './db';
 import { observable, useObservable } from './observable';
 
@@ -38,6 +39,15 @@ export const settingsSchema = z.object({
     .object({ voix: z.boolean().catch(true), bips: z.boolean().catch(true) })
     .catch({ voix: true, bips: true })
     .default({ voix: true, bips: true }),
+  /** Dernier cadre choisi pour la séance du jour (Programme). */
+  seanceDuJour: z
+    .object({
+      lieu: z.enum(LIEUX).catch('maison'),
+      minutes: z.number().int().min(5).max(120).catch(20),
+      partenaire: z.boolean().catch(false),
+    })
+    .catch({ lieu: 'maison', minutes: 20, partenaire: false })
+    .default({ lieu: 'maison', minutes: 20, partenaire: false }),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;

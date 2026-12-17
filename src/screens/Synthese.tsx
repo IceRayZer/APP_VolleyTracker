@@ -5,7 +5,7 @@ import { CourbeMental } from '../components/graphes/CourbeMental';
 import { FriseSaison, niveau } from '../components/graphes/FriseSaison';
 import { AlertIcon, BackIcon, ChevronIcon, SparkIcon } from '../components/icons';
 import { Screen } from '../components/Shell';
-import { Banner, Card, Chip, cx, Eyebrow, LinkButton, Segmented } from '../components/ui';
+import { Banner, Button, Card, Chip, cx, Eyebrow, LinkButton, Segmented } from '../components/ui';
 import { useAIMode } from '../lib/ai';
 import { useBase } from '../lib/base/load';
 import { rechercherMots } from '../lib/base/recherche';
@@ -16,6 +16,7 @@ import { ETIQUETTE_LABELS, LOCUTEUR_LABELS, SUJET_LABELS } from '../lib/data/voc
 import { saveNote } from '../lib/journal/notes';
 import { questionsOf } from '../lib/journal/search';
 import { log } from '../lib/log/techlog';
+import { creerChantier } from '../lib/programme/store';
 import { chantiers, notes as notesStore, seances as seancesStore } from '../lib/store/entities';
 import { useLiveQuery } from '../lib/store/live';
 import { chargerProfil, useProfil } from '../lib/store/profil';
@@ -133,7 +134,35 @@ function LigneSujet({ row, exemple }: { row: TrendRow; exemple: boolean }) {
 
 // --- Maintenant -------------------------------------------------------------------------------
 
-function Priorite({ s, ia, exemple }: { s: SyntheseCalculee; ia: SyntheseIA | null; exemple: boolean }) {
+/** « En faire mon chantier » : le Programme en tire un critère de réussite et des exercices. */
+function BoutonChantier({ row, phrase, mesChantiers }: { row: TrendRow; phrase: string; mesChantiers: Chantier[] }) {
+  const [enCours, setEnCours] = useState(false);
+  const ouvert = mesChantiers.find((c) => c.deletedAt === undefined && c.sujet === row.sujet && c.statut !== 'resolu');
+  if (ouvert) {
+    return (
+      <LinkButton href={href('programme', 'chantiers')} className="min-h-11">
+        Voir mon chantier
+      </LinkButton>
+    );
+  }
+  const creer = async () => {
+    setEnCours(true);
+    try {
+      await creerChantier(row.sujet, { origine: 'synthese', description: phrase, preuves: row.preuves.map((p) => ({ noteId: p.noteId, segment: p.segment })) });
+      window.location.hash = href('programme', 'chantiers');
+    } catch (err) {
+      void log('error', 'programme', 'Chantier non créé', err);
+      setEnCours(false);
+    }
+  };
+  return (
+    <Button className="min-h-11" disabled={enCours} onClick={() => void creer()}>
+      En faire mon chantier
+    </Button>
+  );
+}
+
+function Priorite({ s, ia, exemple, mesChantiers }: { s: SyntheseCalculee; ia: SyntheseIA | null; exemple: boolean; mesChantiers: Chantier[] }) {
   const row = s.trends.rows.find((r) => r.sujet === s.trends.priorite);
   if (!row || !s.phrasePriorite) {
     return (
@@ -152,6 +181,7 @@ function Priorite({ s, ia, exemple }: { s: SyntheseCalculee; ia: SyntheseIA | nu
         <LinkButton variant="primary" className="min-h-11" href={questionAuCoach(`Donne-moi des exercices pour travailler mon point faible : ${SUJET_LABELS[row.sujet].toLowerCase()}. ${row.preuves[0] ? `Dans mon journal : « ${row.preuves[0].citation} »` : ''}`.trim())}>
           Des exercices pour ça
         </LinkButton>
+        {!exemple ? <BoutonChantier row={row} phrase={s.phrasePriorite} mesChantiers={mesChantiers} /> : null}
       </div>
       <Preuves preuves={row.preuves} exemple={exemple} />
     </section>
@@ -305,13 +335,13 @@ function Dialogue() {
   );
 }
 
-function VueMaintenant({ s, notes, ia, exemple }: { s: SyntheseCalculee; notes: Note[]; ia: SyntheseIA | null; exemple: boolean }) {
+function VueMaintenant({ s, notes, ia, exemple, mesChantiers }: { s: SyntheseCalculee; notes: Note[]; ia: SyntheseIA | null; exemple: boolean; mesChantiers: Chantier[] }) {
   const forces = s.trends.forces.map((f) => s.trends.rows.find((r) => r.sujet === f)!);
   const aTravailler = s.trends.aTravailler.filter((x) => x !== s.trends.priorite).map((f) => s.trends.rows.find((r) => r.sujet === f)!);
   const autres = s.trends.rows.filter((r) => r.current.mentions > 0 && !s.trends.forces.includes(r.sujet) && !s.trends.aTravailler.includes(r.sujet) && r.sujet !== 'autre');
   return (
     <>
-      <Priorite s={s} ia={ia} exemple={exemple} />
+      <Priorite s={s} ia={ia} exemple={exemple} mesChantiers={mesChantiers} />
       {forces.length ? (
         <Bloc titre="Tes forces">
           <TexteIA texte={ia?.forces} />
@@ -593,7 +623,7 @@ export default function Synthese() {
             <p className="m-0 text-sm text-muted">Rédaction par l’IA impossible pour l’instant ({redaction.message}). Les chiffres et les preuves restent justes.</p>
           ) : null}
           <div className={cx('flex flex-col gap-6')}>
-            {vueSure === 'maintenant' ? <VueMaintenant s={s} notes={notes} ia={ia} exemple={exemple} /> : null}
+            {vueSure === 'maintenant' ? <VueMaintenant s={s} notes={notes} ia={ia} exemple={exemple} mesChantiers={mesChantiers ?? []} /> : null}
             {vueSure === 'semaine' ? <VueSemaine notes={notes} seances={seances} today={s.today} ia={ia} /> : null}
             {vueSure === 'mois' ? <VueMois notes={notes} seances={seances} today={s.today} resolus={exemple ? [] : (mesChantiers ?? [])} /> : null}
             {vueSure === 'saison' ? <VueSaison notes={notes} today={s.today} /> : null}

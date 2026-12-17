@@ -40,6 +40,8 @@ export function useProfil(): Profil {
   return useObservable(profilStore);
 }
 
+const JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+
 /** Le profil en une phrase, pour les consignes de l'IA. */
 export function profilEnClair(p: Profil): string {
   const niveau = { debutant: 'débutant', intermediaire: 'intermédiaire', avance: 'avancé' }[p.niveau];
@@ -49,6 +51,8 @@ export function profilEnClair(p: Profil): string {
     p.depuis ? `joue depuis ${p.depuis}` : '',
     p.postes.length ? `postes : ${p.postes.map((x) => POSTE_LABELS[x].toLowerCase()).join(', ')}` : 'sans poste fixe (veut connaître tous les postes)',
     p.seancesParSemaine ? `${p.seancesParSemaine} séance(s) par semaine` : '',
+    p.joursVolley?.length ? `joue au volley le ${[...p.joursVolley].sort((a, b) => a - b).map((j) => JOURS[j]).join(', le ')}` : '',
+    p.seancesPerso !== undefined ? `veut ${p.seancesPerso} séance(s) perso par semaine en plus` : '',
   ]
     .filter(Boolean)
     .join(', ')

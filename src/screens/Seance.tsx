@@ -21,6 +21,7 @@ import {
   type Chrono,
   type Etape,
 } from '../lib/seance/deroule';
+import { noterSeance } from '../lib/programme/store';
 import { bip, garderEcranAllume, parler, preparerSon, taire, vibrer, type EtatEcran } from '../lib/seance/guidage';
 import { seances } from '../lib/store/entities';
 import { useLiveQuery } from '../lib/store/live';
@@ -109,6 +110,47 @@ function Apercu({ seance, fiches, onCommencer }: { seance: SeanceT; fiches: Map<
   );
 }
 
+const RESSENTIS: Array<{ valeur: number; label: string }> = [
+  { valeur: 2, label: 'Facile' },
+  { valeur: 3, label: 'Bien' },
+  { valeur: 4, label: 'Dur' },
+];
+
+/** Note de difficulté en un geste : le Programme propose ensuite la variante plus facile ou plus dure. */
+function Ressenti({ seanceId }: { seanceId: string }) {
+  const [choix, setChoix] = useState<number | null>(null);
+  const noter = async (valeur: number) => {
+    setChoix(valeur);
+    try {
+      await noterSeance(seanceId, valeur);
+    } catch (err) {
+      void log('error', 'seance', 'Ressenti non enregistré', err);
+    }
+  };
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-2" data-testid="ressenti">
+      <span className="text-[15px] font-semibold">C’était comment ?</span>
+      <div className="grid grid-cols-3 gap-2" role="group" aria-label="Difficulté de la séance">
+        {RESSENTIS.map((r) => (
+          <Button
+            key={r.valeur}
+            aria-pressed={choix === r.valeur}
+            className={cx('min-h-12', choix === r.valeur && 'border-accent bg-accent-soft font-semibold text-accent-text')}
+            onClick={() => void noter(r.valeur)}
+          >
+            {r.label}
+          </Button>
+        ))}
+      </div>
+      {choix !== null ? (
+        <span role="status" className="text-sm text-muted">
+          {choix === 4 ? 'Noté : la prochaine fois, une version plus facile.' : choix === 2 ? 'Noté : la prochaine fois, une version plus dure.' : 'Noté : on garde ce niveau.'}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 function Fin({ seance, duree }: { seance: SeanceT; duree: number }) {
   const min = Math.max(1, Math.round(duree / 60_000));
   return (
@@ -120,6 +162,7 @@ function Fin({ seance, duree }: { seance: SeanceT; duree: number }) {
       <p className="m-0 text-[17px] text-soft">
         {seance.titre} · {min} min
       </p>
+      <Ressenti seanceId={seance.id} />
       <div className="flex w-full max-w-sm flex-col gap-2">
         <LinkButton variant="primary" className="min-h-14" href={`${href('journal', 'nouvelle', 'bilan')}?seance=${encodeURIComponent(seance.id)}`}>
           Faire le bilan dans le Journal

@@ -11,6 +11,7 @@ import type { Fiche } from '../lib/data/schemas';
 import { log } from '../lib/log/techlog';
 import { seances } from '../lib/store/entities';
 import { chargerProfil, profilEnClair, useProfil } from '../lib/store/profil';
+import { BoutonsProgramme } from '../components/BoutonsProgramme';
 import { FicheCard } from './bibliotheque/parts';
 import EssaiCoach from './coach/Essai';
 
@@ -53,6 +54,7 @@ function Exercice({ fiche, titre, pourquoi }: { fiche: Fiche | undefined; titre:
         <span className="rounded-2xl border border-dashed border-line px-3 py-2.5 text-sm text-muted">{titre} (fiche plus disponible)</span>
       )}
       {pourquoi ? <span className="px-1 text-sm leading-snug text-soft">{pourquoi}</span> : null}
+      {fiche && fiche.type === 'exercice' ? <BoutonsProgramme fiche={fiche} compact /> : null}
     </li>
   );
 }

@@ -1,8 +1,12 @@
 import { useEffect, useId, useState } from 'react';
 import type { Profil } from '../lib/data/schemas';
-import { POSTE_LABELS, POSTES, type Poste } from '../lib/data/vocab';
+import { MATERIEL_LABELS } from '../lib/base/labels';
+import { POSTE_LABELS, POSTES, type Materiel, type Poste } from '../lib/data/vocab';
+import { materielDe } from '../lib/programme/composer';
 import { chargerProfil, enregistrerProfil, useProfil } from '../lib/store/profil';
 import { cx, Field, inputClass, Segmented } from './ui';
+
+const MATERIEL_CHEZ_SOI: Materiel[] = ['ballon', 'tapis', 'elastique', 'halteres', 'kettlebell', 'medecine-ball', 'box', 'banc', 'echelle', 'plots', 'barre'];
 
 /**
  * Ton profil de joueur : le Coach, la Synthèse et le Programme s'en servent pour adapter leurs
@@ -24,6 +28,8 @@ export function ProfilCard() {
   const garder = (patch: Partial<Profil>) => void enregistrerProfil(patch);
   const basculerPoste = (p: Poste) =>
     garder({ postes: profil.postes.includes(p) ? profil.postes.filter((x) => x !== p) : [...profil.postes, p] });
+  const materiel = materielDe(profil);
+  const basculerMateriel = (m: Materiel) => garder({ materiel: materiel.includes(m) ? materiel.filter((x) => x !== m) : [...materiel, m] });
 
   return (
     <div className="flex flex-col gap-4" data-testid="profil">
@@ -90,6 +96,29 @@ export function ProfilCard() {
           })}
         </div>
         <span className="text-xs leading-snug text-faint">Aucun choisi : pas de poste fixe, le Coach t’explique tous les postes.</span>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium text-soft">Ton matériel chez toi</span>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Ton matériel chez toi">
+          {MATERIEL_CHEZ_SOI.map((m) => {
+            const actif = materiel.includes(m);
+            return (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={actif}
+                onClick={() => basculerMateriel(m)}
+                className={cx(
+                  'min-h-11 rounded-full border px-3.5 text-sm',
+                  actif ? 'border-accent bg-accent-soft font-semibold text-accent-text' : 'border-line bg-surface text-muted',
+                )}
+              >
+                {MATERIEL_LABELS[m]}
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-xs leading-snug text-faint">Le Programme ne te propose à la maison que ce que tu peux faire avec. En salle, ballon, filet et plots sont comptés d’office.</span>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Tu joues depuis" htmlFor={ids.depuis}>

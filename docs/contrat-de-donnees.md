@@ -14,8 +14,8 @@ Tout est dans la base du navigateur (IndexedDB, nommée `volleytracker`), sur to
 | `notes` | Notes du journal : texte, dictée, analyse, étiquettes | `id` (`n_…`) |
 | `media` | Audios des notes et photos épinglées | `id` (`m_…`) |
 | `fichesPerso` | Fiches créées à partir de ce que ton coach t'a montré | `id` (`fp_…`) |
-| `ficheUser` | Ce que tu ajoutes à une fiche : favori, photos, liens, remarque, copie | `ficheId` |
-| `chantiers` | Points à travailler, avec critère de réussite et preuves | `id` (`c_…`) |
+| `ficheUser` | Ce que tu ajoutes à une fiche : favori, « Pas pour moi », photos, liens, remarque, copie | `ficheId` |
+| `chantiers` | Points à travailler, avec critère de réussite, preuves et dernier point d'étape | `id` (`c_…`) |
 | `seances` | Séances prévues ou faites, exercice par exercice | `id` (`s_…`) |
 | `programmes` | Programme de la semaine | `id` (`p_…`) |
 | `jobs` | File d'attente des tâches IA | `id` (`j_…`) |

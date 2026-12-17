@@ -26,6 +26,7 @@ import {
 } from '../../lib/base/relecture';
 import { isoDay } from '../../lib/data/dates';
 import type { Fiche } from '../../lib/data/schemas';
+import { BoutonsProgramme } from '../../components/BoutonsProgramme';
 import { log } from '../../lib/log/techlog';
 import { seances } from '../../lib/store/entities';
 import { POSTE_LABELS, SUJET_LABELS } from '../../lib/data/vocab';
@@ -360,7 +361,12 @@ export function FicheDetail({
 
       <Infos fiche={fiche} />
       {fiche.dosage ? <Dosage dosage={fiche.dosage} /> : null}
-      {fiche.type === 'exercice' ? <FaireMaintenant fiche={fiche} /> : null}
+      {fiche.type === 'exercice' ? (
+        <div className="flex flex-col gap-2">
+          <FaireMaintenant fiche={fiche} />
+          <BoutonsProgramme fiche={fiche} />
+        </div>
+      ) : null}
 
       {fiche.repereVisuel ? (
         <div className="flex gap-3 rounded-2xl bg-accent-soft p-4 text-accent-text" data-testid="repere-visuel">
