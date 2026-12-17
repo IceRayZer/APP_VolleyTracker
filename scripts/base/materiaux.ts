@@ -88,7 +88,9 @@ async function textePdf(data: Buffer): Promise<string[]> {
     .filter((p) => p.length > 40);
 }
 
-export function creerChargeur(fetchImpl: typeof fetch = fetch): Chargeur {
+export function creerChargeur(opts: { fetchImpl?: typeof fetch; essais?: number } = {}): Chargeur {
+  const fetchImpl = opts.fetchImpl ?? fetch;
+  const tries = opts.essais ?? 3;
   const memo = new Map<string, Promise<unknown>>();
   function once<T>(key: string, run: () => Promise<T>): Promise<T> {
     let hit = memo.get(key) as Promise<T> | undefined;
@@ -100,19 +102,27 @@ export function creerChargeur(fetchImpl: typeof fetch = fetch): Chargeur {
   }
   return {
     freeExerciseDb: () =>
-      once('fedb', async () => JSON.parse((await fetchCached(FREE_EXERCISE_DB_JSON, { fetchImpl })).toString('utf8')) as FedbExercise[]),
+      once('fedb', async () => JSON.parse((await fetchCached(FREE_EXERCISE_DB_JSON, { fetchImpl, tries })).toString('utf8')) as FedbExercise[]),
     exercisesDataset: () =>
-      once('exds', async () => JSON.parse((await fetchCached(EXERCISES_DATASET_JSON, { fetchImpl })).toString('utf8')) as ExdsExercise[]),
+      once('exds', async () => JSON.parse((await fetchCached(EXERCISES_DATASET_JSON, { fetchImpl, tries })).toString('utf8')) as ExdsExercise[]),
     document: (id) =>
       once(`doc:${id}`, async () => {
-        const info = DOCUMENTS[id];
-        const data = await fetchCached(info.telechargement, { fetchImpl });
-        if (info.format === 'pdf') return textePdf(data);
-        return decouper(texteDepuisBalises(data.toString('utf8')));
+        let derniere: unknown;
+        for (const url of DOCUMENTS[id].telechargement) {
+          try {
+            const data = await fetchCached(url, { fetchImpl, tries });
+            // Un PDF commence par « %PDF » ; le reste est du HTML ou du XML.
+            if (data.subarray(0, 4).toString('latin1') === '%PDF') return await textePdf(data);
+            return decouper(texteDepuisBalises(data.toString('utf8')));
+          } catch (err) {
+            derniere = err;
+          }
+        }
+        throw derniere instanceof Error ? derniere : new MateriauIndisponible(`Document injoignable : ${id}`);
       }),
     wikipedia: (titre) =>
       once(`wiki:${titre}`, async () => {
-        const data = JSON.parse((await fetchCached(wikipediaApi(titre), { fetchImpl, accept: 'application/json' })).toString('utf8')) as {
+        const data = JSON.parse((await fetchCached(wikipediaApi(titre), { fetchImpl, tries, accept: 'application/json' })).toString('utf8')) as {
           query?: { pages?: Array<{ title?: string; extract?: string; missing?: boolean }> };
         };
         const page = data.query?.pages?.[0];

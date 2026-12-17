@@ -88,32 +88,25 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
 /** Documents lus pendant la construction (jamais stockés dans le dépôt). */
 export interface DocumentInfo {
   source: SourceId;
-  /** Adresse réellement téléchargée (peut différer du lien affiché, par exemple une API). */
-  telechargement: string;
-  format: 'pdf' | 'html' | 'xml';
+  /**
+   * Adresses réellement téléchargées, essayées dans l'ordre (la première qui répond gagne).
+   * Elles peuvent différer du lien affiché, par exemple une API.
+   */
+  telechargement: readonly string[];
 }
 
 export const DOCUMENTS = {
-  'fivb-manuel': {
-    source: 'fivb-manuel',
-    telechargement: SOURCES['fivb-manuel'].url,
-    format: 'pdf',
-  },
-  'fivb-regles': {
-    source: 'fivb-regles',
-    telechargement: SOURCES['fivb-regles'].url,
-    format: 'pdf',
-  },
-  mobilesport: {
-    source: 'mobilesport',
-    telechargement: SOURCES.mobilesport.url,
-    format: 'pdf',
-  },
-  // Europe PMC sert le texte intégral des articles en accès libre, plus fiable qu'une page web.
+  'fivb-manuel': { source: 'fivb-manuel', telechargement: [SOURCES['fivb-manuel'].url] },
+  'fivb-regles': { source: 'fivb-regles', telechargement: [SOURCES['fivb-regles'].url] },
+  mobilesport: { source: 'mobilesport', telechargement: [SOURCES.mobilesport.url] },
+  // Texte intégral de l'article en accès libre : Europe PMC (API), sinon l'éditeur, sinon PubMed Central.
   volleyveilig: {
     source: 'volleyveilig',
-    telechargement: 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5541696/fullTextXML',
-    format: 'xml',
+    telechargement: [
+      'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5541696/fullTextXML',
+      'https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-017-1699-6',
+      SOURCES.volleyveilig.url,
+    ],
   },
 } as const satisfies Record<string, DocumentInfo>;
 

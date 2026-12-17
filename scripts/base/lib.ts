@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** Cache local des téléchargements : jamais versionné (les documents protégés n'entrent pas dans le dépôt). */
+/**
+ * Cache local des téléchargements : jamais versionné (les documents protégés n'entrent pas dans le dépôt).
+ * La variable VT_BASE_CACHE le déplace (les tests utilisent un dossier temporaire).
+ */
 export const CACHE_DIR = join(ROOT, '.cache', 'base');
 
 /** Nom d'outil générique, sans donnée perso, comme le demandent Wikipédia et les autres sites. */
@@ -46,7 +49,8 @@ export interface FetchOptions {
  */
 export async function fetchCached(url: string, opts: FetchOptions = {}): Promise<Buffer> {
   const { ttlMs = 30 * 24 * 3600_000, accept = '*/*', tries = 3, fetchImpl = fetch } = opts;
-  const file = join(CACHE_DIR, sha256(url));
+  const dir = process.env.VT_BASE_CACHE || CACHE_DIR;
+  const file = join(dir, sha256(url));
   try {
     const meta = JSON.parse(await readFile(`${file}.json`, 'utf8')) as { at: number };
     if (Date.now() - meta.at < ttlMs) return await readFile(file);
@@ -67,7 +71,7 @@ export async function fetchCached(url: string, opts: FetchOptions = {}): Promise
         lastError = error;
       } else {
         const body = Buffer.from(await res.arrayBuffer());
-        await mkdir(CACHE_DIR, { recursive: true });
+        await mkdir(dir, { recursive: true });
         await writeFile(file, body);
         await writeFile(`${file}.json`, JSON.stringify({ url, at: Date.now(), bytes: body.length }));
         return body;

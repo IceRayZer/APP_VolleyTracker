@@ -1,3 +1,6 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { AIError } from '../../src/lib/ai/errors';
 import type { AIProvider } from '../../src/lib/ai/types';
@@ -9,7 +12,7 @@ import { controlerFiche, controlerPack } from './controle';
 import { clesDeNom, memeExercice, trouverJumeau } from './dedup';
 import { ErreurBloquante, QuotaEpuise, choisirModele, creerGenerateurGemini, type GenerateurIA } from './ia';
 import { genererLot, idElement, type DepsLot } from './lot';
-import { materiauFedb, type Chargeur, type ExdsExercise, type FedbExercise, type Materiau } from './materiaux';
+import { creerChargeur, materiauFedb, type Chargeur, type ExdsExercise, type FedbExercise, type Materiau } from './materiaux';
 import { rapportABlanc, rapportMarkdown } from './rapport';
 import { VALIDATION, type ElementSelection } from './selection';
 import { DOCUMENTS } from './sources';
@@ -476,5 +479,27 @@ describe('IA du script', () => {
       }),
     });
     await expect(auth.generer('s', [], {})).rejects.toBeInstanceOf(ErreurBloquante);
+  });
+});
+
+describe('téléchargement des documents', () => {
+  it('essaie l’adresse suivante quand la première ne répond pas', async () => {
+    process.env.VT_BASE_CACHE = mkdtempSync(join(tmpdir(), 'vt-base-'));
+    const vus: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      vus.push(url);
+      if (url.includes('europepmc')) return new Response('indisponible', { status: 503 });
+      return new Response('<html><body><p>The warm-up programme has three parts.</p><p>Core stability.</p></body></html>', {
+        headers: { 'content-type': 'text/html' },
+      });
+    }) as typeof fetch;
+    try {
+      const chargeur = creerChargeur({ fetchImpl, essais: 1 });
+      expect(await chargeur.document('volleyveilig')).toEqual(['The warm-up programme has three parts.\n\nCore stability.']);
+    } finally {
+      delete process.env.VT_BASE_CACHE;
+    }
+    expect(vus.filter((u) => u.includes('europepmc'))).toHaveLength(1);
+    expect(vus.at(-1)).toContain('biomedcentral.com');
   });
 });
