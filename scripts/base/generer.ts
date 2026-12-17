@@ -120,7 +120,9 @@ async function main(): Promise<number> {
       const titre = sansCle ? '> Clé GEMINI_API_KEY absente : aucune fiche générée, sources vérifiées seulement.\n\n' : '';
       await appendFile(process.env.GITHUB_STEP_SUMMARY, titre + rapportABlanc(resultat));
     }
-    return sansCle ? 1 : 0;
+    // Sans clé : un avertissement visible dans GitHub (pas un échec), rien n'est généré.
+    if (sansCle && process.env.GITHUB_ACTIONS) console.log('::warning::Clé GEMINI_API_KEY absente : sources vérifiées seulement, aucune fiche générée.');
+    return 0;
   }
 
   const retires = await nettoyerMedias();
