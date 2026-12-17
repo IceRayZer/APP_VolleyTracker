@@ -8,6 +8,7 @@ import { DictationError, type DictationEngine, type DictationHandlers, type Dict
 
 interface RecognitionAlternative {
   transcript: string;
+  confidence?: number;
 }
 interface RecognitionResult {
   readonly isFinal: boolean;
@@ -90,6 +91,27 @@ async function startSession(deps: WebSpeechDeps, h: DictationHandlers): Promise<
       h.onState(stopping ? 'stopping' : 'listening');
     };
     r.onresult = (ev) => {
+      if (!continuous) {
+        // Android : une reconnaissance = une phrase. Chrome y marque parfois des résultats provisoires
+        // comme définitifs (confiance 0) ou renvoie la phrase en double : on garde sa meilleure
+        // version, écrite une seule fois quand la phrase se termine (onend).
+        let meilleur = '';
+        let sur = false;
+        for (let i = 0; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          const alt = res?.[0];
+          const text = (alt?.transcript ?? '').trim();
+          if (!res || !text) continue;
+          const fiable = res.isFinal && (alt?.confidence === undefined || alt.confidence > 0);
+          if (fiable || !sur) {
+            meilleur = text;
+            sur = fiable;
+          }
+        }
+        lastInterim = meilleur;
+        h.onInterim(lastInterim);
+        return;
+      }
       let interim = '';
       for (let i = ev.resultIndex; i < ev.results.length; i++) {
         const res = ev.results[i];

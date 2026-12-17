@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { FAKE_KEY, finishOnboarding, mockGemini, mockLive } from './helpers';
+import { addGeminiKey, FAKE_KEY, finishOnboarding, mockGemini, mockLive } from './helpers';
 
 async function caretAt(page: Page, where: 'end' | number) {
   await page.evaluate((pos) => {
@@ -70,6 +70,28 @@ test('dictée en direct : le texte s’écrit pendant qu’on parle, se corrige 
   await page.getByRole('button', { name: 'Enregistrer l’essai' }).click();
   await expect(page.getByText('Résultats du banc d’essai')).toBeVisible();
   await expect(page.getByText(/1 essai · note 4\/5/)).toBeVisible();
+});
+
+test('dictée : le service renvoie tout le texte à chaque pause ou boucle, chaque phrase reste écrite une fois', async ({ page }) => {
+  await mockGemini(page);
+  const live = await mockLive(page);
+  await finishOnboarding(page);
+  await addGeminiKey(page);
+  await page.getByRole('navigation', { name: 'Onglets' }).getByRole('link', { name: 'Journal' }).click();
+  await page.getByRole('link', { name: 'Note vocale rapide' }).click();
+  await expect(page.getByTestId('etat-dictee')).toContainText('Je t’écoute');
+  const s1 = 'Mes services passaient bien.';
+  const s2 = 'Le coach m’a dit de monter les mains au contre.';
+  live.say({ inputTranscription: { text: s1 } });
+  live.say({ interimInputTranscription: { text: `${s1} Le coach m’a` } });
+  live.say({ inputTranscription: { text: `${s1} ${s2}` } });
+  live.say({ turnComplete: true });
+  live.say({ inputTranscription: { text: `${s2} ${s2} Je recule en réception.` } });
+  live.say({ turnComplete: true });
+  const editeur = page.getByTestId('editeur-dictee');
+  await expect(editeur).toHaveText(`${s1} ${s2} Je recule en réception.`);
+  await page.getByRole('button', { name: 'Arrêter le micro' }).click();
+  await expect(editeur).toHaveText(`${s1} ${s2} Je recule en réception.`);
 });
 
 test('dictée : sans clé Gemini, l’app propose les réglages', async ({ page }) => {

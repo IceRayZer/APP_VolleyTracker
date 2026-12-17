@@ -1,4 +1,5 @@
 import { toBase64 } from '../crypto/vault';
+import { sansBoucles } from '../dictation/repetitions';
 import { AIError } from './errors';
 import { GEMINI_BASE, geminiError } from './gemini';
 import { GROQ_BASE, groqError } from './groq';
@@ -158,7 +159,7 @@ export function createTranscriber(deps: TranscribeDeps) {
           },
         },
       });
-      return { text, provider: 'gemini', model: TRANSCRIBE_MODELS.gemini, engine: 'gemini-transcribe' };
+      return { text: sansBoucles(text), provider: 'gemini', model: TRANSCRIBE_MODELS.gemini, engine: 'gemini-transcribe' };
     } catch (err) {
       if (!(err instanceof AIError) || !['model-not-found', 'bad-request'].includes(err.kind)) throw err;
       deps.log('warn', `Transcription : ${TRANSCRIBE_MODELS.gemini} indisponible, je passe par un modèle classique`, err.message);
@@ -179,7 +180,7 @@ export function createTranscriber(deps: TranscribeDeps) {
       contents: [{ role: 'user', parts: [audioPart, { text: 'Transcris cet enregistrement.' }] }],
       generationConfig: { temperature: 0 },
     });
-    return { text, provider: 'gemini', model, engine: 'gemini' };
+    return { text: sansBoucles(text), provider: 'gemini', model, engine: 'gemini' };
   }
 
   async function groq(req: TranscribeRequest, key: string): Promise<TranscribeResult> {
@@ -206,7 +207,7 @@ export function createTranscriber(deps: TranscribeDeps) {
     if (!res.ok) throw await groqError(res);
     const data = (await res.json()) as { text?: string };
     return {
-      text: (data.text ?? '').replace(/\s+/g, ' ').trim(),
+      text: sansBoucles((data.text ?? '').replace(/\s+/g, ' ').trim()),
       provider: 'groq',
       model: TRANSCRIBE_MODELS.groq,
       engine: 'groq-whisper',

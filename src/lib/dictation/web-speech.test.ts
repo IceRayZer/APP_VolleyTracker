@@ -25,13 +25,13 @@ class FakeRecognition implements RecognitionLike {
     this.onend?.();
   }
   abort() {}
-  emit(results: Array<[string, boolean]>, resultIndex = 0) {
-    const list = results.map(([t, f]) => Object.assign([{ transcript: t }], { isFinal: f }));
+  emit(results: Array<[string, boolean, number?]>, resultIndex = 0) {
+    const list = results.map(([t, f, c]) => Object.assign([{ transcript: t, ...(c === undefined ? {} : { confidence: c }) }], { isFinal: f }));
     this.onresult?.({ resultIndex, results: Object.assign(list, { length: list.length }) as never });
   }
 }
 
-function run() {
+function run(continuous = true) {
   FakeRecognition.count = 0;
   const events: string[] = [];
   const h: DictationHandlers = {
@@ -40,7 +40,7 @@ function run() {
     onState: (s) => events.push(`state:${s}`),
     onError: (e) => events.push(`error:${e.kind}`),
   };
-  return { events, h, engine: createWebSpeechEngine({ ctor: () => FakeRecognition }) };
+  return { events, h, engine: createWebSpeechEngine({ ctor: () => FakeRecognition, continuous: () => continuous }) };
 }
 
 describe('dictée du navigateur', () => {
@@ -81,6 +81,21 @@ describe('dictée du navigateur', () => {
     await session.stop();
     expect(t.events).toContain('final:fin de phrase');
     expect(t.events.at(-1)).toBe('state:idle');
+  });
+
+  it('Android : faux définitifs et phrase en double, écrite une seule fois à la fin de la phrase', async () => {
+    const t = run(false);
+    await t.engine.start(t.h);
+    const r = FakeRecognition.last!;
+    expect(r.continuous).toBe(false);
+    r.emit([['mes', true, 0]]);
+    r.emit([['mes services', true, 0]]);
+    r.emit([['mes services passaient bien', true, 0.92], ['mes services passaient bien', true, 0.92]]);
+    r.onend?.();
+    const finals = t.events.filter((e) => e.startsWith('final:'));
+    expect(finals).toEqual(['final:mes services passaient bien']);
+    expect(t.events).toContain('interim:mes services');
+    expect(FakeRecognition.count).toBe(2); // la phrase suivante relance une reconnaissance
   });
 
   it('signale un micro refusé', async () => {
