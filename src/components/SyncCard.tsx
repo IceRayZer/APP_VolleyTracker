@@ -7,7 +7,7 @@ import { ExternalIcon, RefreshIcon } from './icons';
 import { Button, Chip, Field, inputClass } from './ui';
 
 /**
- * Synchronisation entre tes appareils par un Gist privé (Réglages → Mes données). Option avancée,
+ * Synchronisation entre tes appareils par un Gist secret (Réglages → Mes données). Option avancée,
  * pour qui a un compte GitHub ; le fichier de sauvegarde reste la méthode simple pour tous.
  */
 
@@ -120,7 +120,7 @@ export function SyncCard() {
         </Chip>
       </div>
       <p className="m-0 text-[15px] leading-relaxed text-soft">
-        Avec un compte GitHub : une copie chiffrée de ton suivi dans un Gist privé, que ton téléphone et ton ordinateur fusionnent à chaque ouverture. Les audios et
+        Avec un compte GitHub : une copie chiffrée de ton suivi dans un Gist secret (non listé), que ton téléphone et ton ordinateur fusionnent à chaque ouverture. Les audios et
         photos n’y vont pas (trop lourds) : ils passent par le fichier de sauvegarde.
       </p>
       {!secrets.loaded ? null : config === 'absente' || activation ? (

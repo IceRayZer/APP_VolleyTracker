@@ -10,7 +10,9 @@ import { deleteKey, getKey, saveKey, secretsStore } from '../store/secrets';
 import { clientGist, fichiersAEnvoyer, GistError, lireContenu, type ClientGist } from './gist';
 
 /**
- * Synchronisation entre tes appareils (option avancée) par un Gist privé de ton compte GitHub.
+ * Synchronisation entre tes appareils (option avancée) par un Gist secret de ton compte GitHub.
+ * « Secret » veut dire non listé, pas privé : qui aurait son adresse pourrait l'ouvrir, d'où le
+ * chiffrement de tout ce qui y est rangé.
  *
  * - Ce qui part : la même sauvegarde chiffrée que le fichier (PBKDF2 + AES-GCM avec ta phrase),
  *   sans les audios ni les photos (trop lourds : ils voyagent par le fichier de sauvegarde), sans

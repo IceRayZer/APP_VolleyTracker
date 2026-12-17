@@ -15,7 +15,7 @@ Le format est décrit dans [contrat-de-donnees.md](contrat-de-donnees.md).
 
 ## 2. La synchronisation par Gist (option avancée, compte GitHub)
 
-**Réglages → Mes données → Synchroniser mes appareils.** Pour qui a un téléphone et un ordinateur et ne veut plus penser aux fichiers. Elle reste 100 % gratuite et sans serveur : un Gist privé de ton propre compte GitHub sert de boîte aux lettres.
+**Réglages → Mes données → Synchroniser mes appareils.** Pour qui a un téléphone et un ordinateur et ne veut plus penser aux fichiers. Elle reste 100 % gratuite et sans serveur : un Gist secret de ton propre compte GitHub sert de boîte aux lettres. « Secret » veut dire non listé, pas privé : il n'apparaît dans aucune recherche, mais quelqu'un qui aurait son adresse pourrait l'ouvrir. Il n'y verrait qu'un texte chiffré, illisible sans ta phrase.
 
 ### La mettre en route (une fois par appareil)
 
