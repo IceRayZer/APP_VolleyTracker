@@ -62,6 +62,15 @@
   --vt-tag-question-bg: rgb(160 130 255 / 0.18);
   --vt-tag-claim: #c4cddc;
   --vt-tag-claim-bg: #1e2d4a;
+  /* Graphiques : deux séries (validées sur la surface sombre) et une échelle divergente bleu ↔ rouge. */
+  --vt-serie-1: #338ced;
+  --vt-serie-2: #e76624;
+  --vt-div-pos-fort: #6aabf1;
+  --vt-div-pos: #1b64be;
+  --vt-div-neutre: #2a3b5c;
+  --vt-div-neg: #7a2f33;
+  --vt-div-neg-fort: #eb6263;
+  --vt-div-encre-fort: #0e1726;
 }
 
 [data-theme='light'] {
@@ -101,6 +110,14 @@
   --vt-tag-question-bg: rgb(110 80 200 / 0.12);
   --vt-tag-claim: #2e3b54;
   --vt-tag-claim-bg: #e9eef6;
+  --vt-serie-1: #257de0;
+  --vt-serie-2: #f47230;
+  --vt-div-pos-fort: #2370cd;
+  --vt-div-pos: #b6d5f8;
+  --vt-div-neutre: #e9eef6;
+  --vt-div-neg: #f7b5b5;
+  --vt-div-neg-fort: #ec4647;
+  --vt-div-encre-fort: #ffffff;
 }
 
 @theme inline {

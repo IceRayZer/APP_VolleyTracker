@@ -207,6 +207,12 @@ function Conversation() {
   useEffect(() => {
     void chargerCoach();
     void chargerProfil();
+    // #/coach?q=… (depuis la Synthèse) : la question est prête dans le champ, à relire avant d'envoyer.
+    const q = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('q');
+    if (q) {
+      champ.current?.remplir(q);
+      window.history.replaceState(null, '', href('coach'));
+    }
     return () => annuler.current?.abort();
   }, []);
 

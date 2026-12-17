@@ -24,12 +24,22 @@ export function ChampDicte({
   onEnvoyer,
   occupe,
   placeholder,
+  label = 'Ta question au Coach',
+  testId = 'question-coach',
+  bouton = 'Demander',
+  pleineLargeur = true,
 }: {
   ref?: Ref<ChampDicteHandle>;
   onEnvoyer: (texte: string) => void;
   /** Une réponse est en cours : on attend avant d'envoyer la suite. */
   occupe: boolean;
   placeholder: string;
+  label?: string;
+  testId?: string;
+  /** Texte du bouton d'envoi. */
+  bouton?: string;
+  /** Faux : sans marges, pour un champ dans une carte. */
+  pleineLargeur?: boolean;
 }) {
   const editeur = useRef<LiveEditorHandle>(null);
   const session = useRef<DictationSession | null>(null);
@@ -87,7 +97,7 @@ export function ChampDicte({
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-2 px-5 py-3">
+    <div className={cx('flex w-full flex-col gap-2', pleineLargeur && 'mx-auto max-w-2xl px-5 py-3')}>
       {erreur ? (
         <p role="alert" className="m-0 text-sm text-danger">
           {erreur}
@@ -98,8 +108,8 @@ export function ChampDicte({
           <LiveEditor
             ref={editeur}
             placeholder={placeholder}
-            label="Ta question au Coach"
-            testId="question-coach"
+            label={label}
+            testId={testId}
             ligne
             onTextChange={setTexte}
             onEnter={() => void envoyer()}
@@ -108,7 +118,7 @@ export function ChampDicte({
         {moteur ? (
           <button
             type="button"
-            aria-label={actif ? 'Arrêter la dictée' : 'Dicter ta question'}
+            aria-label={actif ? 'Arrêter la dictée' : `Dicter : ${label.toLowerCase()}`}
             aria-pressed={actif}
             onClick={() => void (actif ? arreter() : demarrer())}
             className={cx('flex h-12 w-12 shrink-0 items-center justify-center rounded-xl', actif ? 'bg-danger text-white' : 'border border-line bg-surface text-text')}
@@ -122,7 +132,7 @@ export function ChampDicte({
           disabled={occupe || (!texte.trim() && !actif)}
           className="flex h-12 shrink-0 items-center justify-center rounded-xl bg-accent px-4 font-semibold text-on-accent disabled:opacity-40"
         >
-          Demander
+          {bouton}
         </button>
       </div>
     </div>
