@@ -15,7 +15,8 @@ import { genererLot, idElement, type DepsLot } from './lot';
 import { creerChargeur, materiauFedb, type Chargeur, type ExdsExercise, type FedbExercise, type Materiau } from './materiaux';
 import { rapportABlanc, rapportMarkdown } from './rapport';
 import { VALIDATION, type ElementSelection } from './selection';
-import { DOCUMENTS } from './sources';
+import { DOCUMENTS_INVENTAIRE } from './inventaire';
+import { DOCUMENTS, SOURCES } from './sources';
 import { decouper, extraits, plier, plusLongueCopie, score, texteDepuisBalises } from './texte';
 
 // ---------------------------------------------------------------------------------------------
@@ -479,6 +480,31 @@ describe('IA du script', () => {
       }),
     });
     await expect(auth.generer('s', [], {})).rejects.toBeInstanceOf(ErreurBloquante);
+  });
+});
+
+describe('documents inventoriés', () => {
+  it('sont tous connus, téléchargeables, avec leurs droits', () => {
+    expect(new Set(DOCUMENTS_INVENTAIRE).size).toBe(DOCUMENTS_INVENTAIRE.length);
+    for (const id of DOCUMENTS_INVENTAIRE) {
+      const doc = DOCUMENTS[id];
+      expect(doc.telechargement.length, id).toBeGreaterThan(0);
+      for (const url of doc.telechargement) expect(url, id).toMatch(/^https:\/\//);
+      const source = SOURCES[doc.source];
+      expect(source.licence, id).toBeTruthy();
+      // Une source libre dit qui citer ; une source protégée n'est que résumée.
+      if (source.libre) expect(source.attribution, id).toBeTruthy();
+      else expect(source.licence, id).toMatch(/^Synthèse originale/);
+    }
+  });
+
+  it('les documents de la FFVolley ne sont que résumés, l’étude en accès libre est reprise avec attribution', () => {
+    for (const id of ['ffvolley-educ-volley', 'ffvolley-smashy', 'ffvolley-cycle-smashy'] as const) {
+      expect(SOURCES[id].libre, id).toBe(false);
+      expect(DOCUMENTS_INVENTAIRE).toContain(id);
+    }
+    expect(SOURCES['tendinopathie-rotulienne']).toMatchObject({ libre: true, licence: 'CC BY 4.0' });
+    expect(DOCUMENTS['tendinopathie-rotulienne'].telechargement[0]).toContain('europepmc');
   });
 });
 
