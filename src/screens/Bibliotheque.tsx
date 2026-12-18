@@ -14,6 +14,8 @@ import { DOMAINES, type Fiche } from '../lib/data/schemas';
 import { observable, useObservable } from '../lib/store/observable';
 import { FicheDetail } from './bibliotheque/FicheDetail';
 import { GestesEcran, LiensOutils, TerrainEcran } from './bibliotheque/Outils';
+import { GaleriePlacements, PlacementEcran } from './bibliotheque/Placements';
+import { estFormat, placement } from '../lib/visuels/placements';
 import { correspond, FicheCard } from './bibliotheque/parts';
 import { ToggleChip } from './journal/parts';
 
@@ -420,6 +422,10 @@ export default function Bibliotheque() {
 
   if (sub[0] === 'terrain') return <TerrainEcran />;
   if (sub[0] === 'gestes') return <GestesEcran />;
+  if (sub[0] === 'placements') {
+    if (sub[1] && placement(sub[1])) return <PlacementEcran key={sub[1]} id={sub[1]} />;
+    return <GaleriePlacements format={estFormat(sub[1]) ? sub[1] : '6'} />;
+  }
   if (etat.status === 'chargement') return <Screen title="Bibliothèque" route="bibliotheque" back showAI={false}>{null}</Screen>;
   if (etat.status === 'absent') return <PasEncore />;
   if (etat.status === 'erreur') {

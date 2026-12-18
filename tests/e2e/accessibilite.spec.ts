@@ -24,6 +24,9 @@ const ECRANS: Array<[string, string]> = [
   ['Bibliothèque', './#/bibliotheque'],
   ['Fiche', `./#/bibliotheque/fiche/${FICHE.id}`],
   ['Terrain', './#/bibliotheque/terrain'],
+  ['Placements', './#/bibliotheque/placements'],
+  ['Placement (défense)', './#/bibliotheque/placements/d6-attaque-4'],
+  ['Placement (réception)', './#/bibliotheque/placements/r6-base'],
   ['Réglages', './#/reglages'],
   ['Synthèse mois (exemple)', './#/synthese/exemple/mois'],
 ];
