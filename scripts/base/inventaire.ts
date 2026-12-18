@@ -9,7 +9,8 @@ import type { DocumentId } from './sources';
 import { plier } from './texte';
 
 /**
- * Inventaire des sujets des documents (manuels FIVB, cahier mobilesport, règles, étude VolleyVeilig) :
+ * Inventaire des sujets des documents (manuels FIVB, cahier mobilesport, documents FFVolley, règles,
+ * études en accès libre) :
  * l'IA lit chaque document par groupes de pages et liste les sujets qui méritent une fiche (gestes,
  * exercices avec ballon, placement, règles, prévention, mental). Chaque sujet devient un élément
  * des lots par domaine, rédigé ensuite à partir des passages qui en parlent.
@@ -23,7 +24,18 @@ import { plier } from './texte';
 export const INVENTAIRE_VERSION = 1;
 
 /** Documents inventoriés, dans l'ordre (les premiers donnent leurs sujets en priorité). */
-export const DOCUMENTS_INVENTAIRE: DocumentId[] = ['fivb-manuel', 'fivb-manuel-2', 'mobilesport', 'fivb-regles', 'volleyveilig'];
+export const DOCUMENTS_INVENTAIRE: DocumentId[] = [
+  'fivb-manuel',
+  'fivb-manuel-2',
+  'mobilesport',
+  'ffvolley-educ-volley',
+  'ffvolley-cycle-smashy',
+  'ffvolley-smashy',
+  'letstalkvolleyball',
+  'fivb-regles',
+  'volleyveilig',
+  'tendinopathie-rotulienne',
+];
 
 /** Taille d'un groupe de pages envoyé en un appel. */
 const TAILLE_GROUPE = 12_000;

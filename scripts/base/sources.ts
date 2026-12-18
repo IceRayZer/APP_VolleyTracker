@@ -14,7 +14,12 @@ export type SourceId =
   | 'fivb-manuel-2'
   | 'fivb-regles'
   | 'mobilesport'
+  | 'ffvolley-educ-volley'
+  | 'ffvolley-smashy'
+  | 'ffvolley-cycle-smashy'
+  | 'letstalkvolleyball'
   | 'volleyveilig'
+  | 'tendinopathie-rotulienne'
   | 'volleytracker';
 
 export interface SourceInfo {
@@ -76,12 +81,47 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     licence: 'Synthèse originale (document © OFSPO)',
     libre: false,
   },
+  // Fédération française de volley (FFVolley, anciennement FFVB) : documents en français, pensés pour
+  // l'école, dont on ne garde que les gestes et les situations de jeu (l'inventaire ignore la pédagogie).
+  'ffvolley-educ-volley': {
+    titre: 'FFVolley, Educ Volley : aide méthodologique du volley scolaire (2017)',
+    url: 'https://www.ffvb.org/data/Files/2018_DIVERS/2017_EDUCVOLLEY_BD.pdf',
+    licence: 'Synthèse originale (document © FFVolley)',
+    libre: false,
+  },
+  'ffvolley-smashy': {
+    titre: 'FFVolley, Opération Smashy : découverte et apprentissage du volley-ball',
+    url: 'https://www.ffvb.org/data/Files/SMASHY/SMASHY-MD.pdf',
+    licence: 'Synthèse originale (document © FFVolley)',
+    libre: false,
+  },
+  'ffvolley-cycle-smashy': {
+    titre: 'FFVolley, cycle Smashy en 8 séances et ses exercices',
+    url: 'https://www.ffvb.org/data/Files/cyclepedag_exe.pdf',
+    licence: 'Synthèse originale (document © FFVolley)',
+    libre: false,
+  },
+  // Base d'exercices envoyés par des entraîneurs, publiée gratuitement dans un Google Sheets, sans
+  // licence : on n'en garde que l'idée de chaque exercice, réécrite, avec un lien.
+  letstalkvolleyball: {
+    titre: 'Let’s Talk Volleyball, base d’exercices des entraîneurs',
+    url: 'https://www.letstalkvolleyball.com/drill-database',
+    licence: 'Synthèse originale (exercices © leurs auteurs)',
+    libre: false,
+  },
   volleyveilig: {
     titre:
       'Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/',
     licence: 'CC BY 4.0',
     attribution: 'Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0',
+    libre: true,
+  },
+  'tendinopathie-rotulienne': {
+    titre: 'The Best Current Research on Patellar Tendinopathy: A Review of Published Meta-Analyses (Sports, 2024)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10893258/',
+    licence: 'CC BY 4.0',
+    attribution: 'Auteurs de l’article, Sports (MDPI) 2024, CC BY 4.0',
     libre: true,
   },
   volleytracker: {
@@ -91,6 +131,9 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     libre: false,
   },
 };
+
+/** Le Google Sheets public de la base d'exercices de Let's Talk Volleyball. */
+const LETS_TALK_VOLLEYBALL_SHEET = 'https://docs.google.com/spreadsheets/d/1DyWeZFXlEgA2Gv7zZyO5WNeFGMpU3yhkQXi2g87KL0w';
 
 /** Documents lus pendant la construction (jamais stockés dans le dépôt). */
 export interface DocumentInfo {
@@ -107,6 +150,19 @@ export const DOCUMENTS = {
   'fivb-manuel-2': { source: 'fivb-manuel-2', telechargement: [SOURCES['fivb-manuel-2'].url] },
   'fivb-regles': { source: 'fivb-regles', telechargement: [SOURCES['fivb-regles'].url] },
   mobilesport: { source: 'mobilesport', telechargement: [SOURCES.mobilesport.url] },
+  // Le site répond avec et sans « www » : on essaie les deux.
+  'ffvolley-educ-volley': {
+    source: 'ffvolley-educ-volley',
+    telechargement: [SOURCES['ffvolley-educ-volley'].url, 'https://ffvb.org/data/Files/2018_DIVERS/2017_EDUCVOLLEY_BD.pdf'],
+  },
+  'ffvolley-smashy': {
+    source: 'ffvolley-smashy',
+    telechargement: [SOURCES['ffvolley-smashy'].url, 'https://ffvb.org/data/Files/SMASHY/SMASHY-MD.pdf'],
+  },
+  'ffvolley-cycle-smashy': {
+    source: 'ffvolley-cycle-smashy',
+    telechargement: [SOURCES['ffvolley-cycle-smashy'].url, 'https://ffvb.org/data/Files/cyclepedag_exe.pdf'],
+  },
   // Texte intégral de l'article en accès libre : Europe PMC (API), sinon l'éditeur, sinon PubMed Central.
   volleyveilig: {
     source: 'volleyveilig',
@@ -114,6 +170,23 @@ export const DOCUMENTS = {
       'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5541696/fullTextXML',
       'https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-017-1699-6',
       SOURCES.volleyveilig.url,
+    ],
+  },
+  // Le tableau entier (tous ses onglets) en page web, sinon son premier onglet en CSV.
+  letstalkvolleyball: {
+    source: 'letstalkvolleyball',
+    telechargement: [
+      `${LETS_TALK_VOLLEYBALL_SHEET}/htmlview`,
+      `${LETS_TALK_VOLLEYBALL_SHEET}/export?format=csv`,
+    ],
+  },
+  // Revue des méta-analyses sur la tendinopathie rotulienne (« genou du sauteur »), en accès libre.
+  'tendinopathie-rotulienne': {
+    source: 'tendinopathie-rotulienne',
+    telechargement: [
+      'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10893258/fullTextXML',
+      'https://www.mdpi.com/2075-4663/12/2/46',
+      SOURCES['tendinopathie-rotulienne'].url,
     ],
   },
 } as const satisfies Record<string, DocumentInfo>;

@@ -33,8 +33,9 @@ Une fois l'échantillon validé, la même chaîne fabrique **un pack par domaine
 
 ### Inventaire des documents
 
-`scripts/base/inventaire.ts` lit chaque document (manuels des entraîneurs FIVB niveaux I et II, cahier mobilesport.ch, règles FIVB, étude VolleyVeilig) par groupes d'environ 12 000 caractères et demande à l'IA la liste des sujets qui méritent une fiche : gestes, exercices avec ballon, systèmes de jeu, règles utiles, prévention, mental. Il ignore l'organisation de club, l'arbitrage officiel, l'enseignement aux enfants.
+`scripts/base/inventaire.ts` lit chaque document (manuels des entraîneurs FIVB niveaux I et II, cahier mobilesport.ch, documents Educ Volley et Smashy de la FFVolley, base d'exercices de Let's Talk Volleyball, règles FIVB, étude VolleyVeilig, revue sur la tendinopathie rotulienne) par groupes d'environ 12 000 caractères et demande à l'IA la liste des sujets qui méritent une fiche : gestes, exercices avec ballon, systèmes de jeu, règles utiles, prévention, mental. Il ignore l'organisation de club, l'arbitrage officiel, l'enseignement aux enfants.
 
+- Un document téléchargé presque vide (moins de 400 caractères de texte : page d'attente, connexion demandée) compte comme injoignable : l'adresse suivante est essayée.
 - Chaque sujet garde 2 à 6 mots-clés **vérifiés** dans les pages (sinon il est écarté), qui servent ensuite à retrouver ses passages.
 - Un sujet présent dans plusieurs documents ne donne qu'une fiche, qui puise dans chacun ; un sujet déjà couvert par le jeu de validation n'est pas refait.
 - L'inventaire est rangé dans `scripts/base/inventaire/<document>.json` : seulement des titres et des consignes rédigés par l'IA, plus les mots-clés, jamais de texte des documents. Un groupe de pages déjà lu n'est jamais relu.
@@ -61,9 +62,22 @@ Quand l'échantillon te va, il suffit d'y mettre tous les domaines :
 | [exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset) | Texte MIT ; animations © Gym visual sous conditions | **Texte seulement**. Les animations ne sont pas reprises : leurs conditions demandent une licence à part (correction par rapport au plan, qui prévoyait de les afficher avec attribution) |
 | Wikipédia en français | CC BY-SA 4.0 | Reformulé, attribution sur la fiche |
 | [Étude VolleyVeilig](https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/) (BMC Musculoskeletal Disorders, 2017) | CC BY 4.0 | Reformulée, attribution sur la fiche |
-| Manuel des entraîneurs FIVB, règles officielles FIVB, cahier mobilesport.ch | Droits de leurs auteurs | **Synthèse originale seulement**, avec lien. Les documents sont lus pendant la construction et ne sont jamais enregistrés dans le dépôt |
+| [Revue sur la tendinopathie rotulienne](https://pmc.ncbi.nlm.nih.gov/articles/PMC10893258/) (Sports, 2024) | CC BY 4.0 | Reformulée, attribution sur la fiche |
+| [Base d'exercices de Let's Talk Volleyball](https://www.letstalkvolleyball.com/drill-database) (Google Sheets public, exercices envoyés par des entraîneurs) | Aucune licence : droits de leurs auteurs | **Synthèse originale seulement** : l'idée de l'exercice, réécrite, avec un lien. Lu en page web (tous les onglets), sinon le premier onglet en CSV |
+| Manuel des entraîneurs FIVB, règles officielles FIVB, cahier mobilesport.ch, documents Educ Volley, Smashy et cycle Smashy de la FFVolley | Droits de leurs auteurs | **Synthèse originale seulement**, avec lien. Les documents sont lus pendant la construction et ne sont jamais enregistrés dans le dépôt |
 
 Le contrôle automatique refuse une fiche qui reprend 12 mots à la suite d'un document protégé, et signale dès 8 mots.
+
+### Sources étudiées et écartées (décembre 2026)
+
+Un inventaire de 45 sources proposé par l'utilisateur (recherche faite avec Gemini) a été trié. Retenues : la base d'exercices de Let's Talk Volleyball, les trois documents de la FFVolley (en français, gestes et situations de jeu pour débuter) et la revue sur la tendinopathie rotulienne (CC BY 4.0). Écartées :
+
+- Volleyball1on1 : exercices réservés aux abonnés, tous droits réservés, diffusion large interdite par ses conditions.
+- Manuel IMPACT de USA Volleyball et manuel FIVB niveau 1 de 2013 : tous droits réservés, et déjà couverts par les manuels FIVB actuels.
+- Études sur la pliométrie (MDPI 2026, PMC7952872, IIARI) : 8 joueuses adolescentes, travail en piscine, ou revue peu reconnue ; trop peu utiles pour un joueur loisir.
+- Règles du volley assis, règlements polonais, annuaires de liens : hors sujet.
+- Dépôts de code (statistiques, scoutisme, tableaux de score, rotations), jeux de données d'images, de vidéos ou de sifflets : ce ne sont pas des connaissances pour des fiches. VBRotations (Apache 2.0) reste une idée pour un futur tutoriel des rotations.
+- Schémas de terrain de Wikimedia Commons : l'app dessine déjà ses propres terrains.
 
 ## Comment une fiche est fabriquée
 

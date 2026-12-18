@@ -15,8 +15,9 @@ import { genererLot, idElement, type DepsLot } from './lot';
 import { creerChargeur, materiauFedb, type Chargeur, type ExdsExercise, type FedbExercise, type Materiau } from './materiaux';
 import { rapportABlanc, rapportMarkdown } from './rapport';
 import { VALIDATION, type ElementSelection } from './selection';
-import { DOCUMENTS } from './sources';
-import { decouper, extraits, plier, plusLongueCopie, score, texteDepuisBalises } from './texte';
+import { DOCUMENTS_INVENTAIRE } from './inventaire';
+import { DOCUMENTS, SOURCES } from './sources';
+import { decouper, extraits, plier, plusLongueCopie, score, texteDepuisBalises, texteDepuisCsv } from './texte';
 
 // ---------------------------------------------------------------------------------------------
 // Données de test
@@ -482,6 +483,33 @@ describe('IA du script', () => {
   });
 });
 
+describe('documents inventoriés', () => {
+  it('sont tous connus, téléchargeables, avec leurs droits', () => {
+    expect(new Set(DOCUMENTS_INVENTAIRE).size).toBe(DOCUMENTS_INVENTAIRE.length);
+    for (const id of DOCUMENTS_INVENTAIRE) {
+      const doc = DOCUMENTS[id];
+      expect(doc.telechargement.length, id).toBeGreaterThan(0);
+      for (const url of doc.telechargement) expect(url, id).toMatch(/^https:\/\//);
+      const source = SOURCES[doc.source];
+      expect(source.licence, id).toBeTruthy();
+      // Une source libre dit qui citer ; une source protégée n'est que résumée.
+      if (source.libre) expect(source.attribution, id).toBeTruthy();
+      else expect(source.licence, id).toMatch(/^Synthèse originale/);
+    }
+  });
+
+  it('les documents de la FFVolley et les exercices de Let’s Talk Volleyball ne sont que résumés, l’étude libre est reprise avec attribution', () => {
+    for (const id of ['ffvolley-educ-volley', 'ffvolley-smashy', 'ffvolley-cycle-smashy', 'letstalkvolleyball'] as const) {
+      expect(SOURCES[id].libre, id).toBe(false);
+      expect(DOCUMENTS_INVENTAIRE).toContain(id);
+    }
+    expect(SOURCES['tendinopathie-rotulienne']).toMatchObject({ libre: true, licence: 'CC BY 4.0' });
+    expect(DOCUMENTS['tendinopathie-rotulienne'].telechargement[0]).toContain('europepmc');
+  });
+});
+
+const LONG = 'Core stability exercises are done on the floor, then balance on one leg, then shoulder work with a band. '.repeat(5).trim();
+
 describe('téléchargement des documents', () => {
   it('essaie l’adresse suivante quand la première ne répond pas', async () => {
     process.env.VT_BASE_CACHE = mkdtempSync(join(tmpdir(), 'vt-base-'));
@@ -489,17 +517,46 @@ describe('téléchargement des documents', () => {
     const fetchImpl = (async (url: string) => {
       vus.push(url);
       if (url.includes('europepmc')) return new Response('indisponible', { status: 503 });
-      return new Response('<html><body><p>The warm-up programme has three parts.</p><p>Core stability.</p></body></html>', {
+      return new Response(`<html><body><p>The warm-up programme has three parts.</p><p>${LONG}</p></body></html>`, {
         headers: { 'content-type': 'text/html' },
       });
     }) as typeof fetch;
     try {
       const chargeur = creerChargeur({ fetchImpl, essais: 1 });
-      expect(await chargeur.document('volleyveilig')).toEqual(['The warm-up programme has three parts.\n\nCore stability.']);
+      expect(await chargeur.document('volleyveilig')).toEqual([`The warm-up programme has three parts.\n\n${LONG}`]);
     } finally {
       delete process.env.VT_BASE_CACHE;
     }
     expect(vus.filter((u) => u.includes('europepmc'))).toHaveLength(1);
     expect(vus.at(-1)).toContain('biomedcentral.com');
+  });
+
+  it('tableau d’exercices : page presque vide, alors le CSV, une ligne par paragraphe', async () => {
+    process.env.VT_BASE_CACHE = mkdtempSync(join(tmpdir(), 'vt-base-'));
+    const vus: string[] = [];
+    const csv = ['Drill,Description', `Pepper,"${LONG}"`, `"Butterfly, serve receive","Serve, pass,\nthen ${LONG}"`].join('\r\n');
+    const fetchImpl = (async (url: string) => {
+      vus.push(url);
+      if (url.endsWith('/htmlview')) return new Response('<html><body><p>Volleyball Drill Database</p></body></html>');
+      return new Response(csv, { headers: { 'content-type': 'text/csv' } });
+    }) as typeof fetch;
+    try {
+      const chargeur = creerChargeur({ fetchImpl, essais: 1 });
+      const morceaux = await chargeur.document('letstalkvolleyball');
+      expect(vus.map((u) => u.split('/').at(-1))).toEqual(['htmlview', 'export?format=csv']);
+      expect(morceaux.join('\n\n').split('\n\n')).toEqual([
+        'Drill | Description',
+        `Pepper | ${LONG}`,
+        `Butterfly, serve receive | Serve, pass, then ${LONG}`,
+      ]);
+    } finally {
+      delete process.env.VT_BASE_CACHE;
+    }
+  });
+});
+
+describe('lecture d’un CSV', () => {
+  it('gère guillemets, virgules et retours à la ligne dans une case, lignes vides et BOM', () => {
+    expect(texteDepuisCsv('\uFEFFa,b\n\n"x, y","il dit ""go""\nfin"\r\n,,\nz,')).toBe('a | b\n\nx, y | il dit "go" fin\n\nz');
   });
 });
