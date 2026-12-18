@@ -1,4 +1,4 @@
-import { decouper, extraits, texteDepuisBalises } from './texte';
+import { decouper, extraits, texteDepuisBalises, texteDepuisCsv } from './texte';
 import { fetchCached, sha256 } from './lib';
 import type { MateriauRef } from './selection';
 import {
@@ -79,6 +79,9 @@ export class MateriauIndisponible extends Error {
   }
 }
 
+/** En dessous, un document téléchargé n'a pas vraiment de contenu. */
+const TEXTE_MINIMUM = 400;
+
 async function textePdf(data: Buffer): Promise<string[]> {
   const { extractText, getDocumentProxy } = await import('unpdf');
   const pdf = await getDocumentProxy(new Uint8Array(data));
@@ -111,9 +114,15 @@ export function creerChargeur(opts: { fetchImpl?: typeof fetch; essais?: number 
         for (const url of DOCUMENTS[id].telechargement) {
           try {
             const data = await fetchCached(url, { fetchImpl, tries });
-            // Un PDF commence par « %PDF » ; le reste est du HTML ou du XML.
-            if (data.subarray(0, 4).toString('latin1') === '%PDF') return await textePdf(data);
-            return decouper(texteDepuisBalises(data.toString('utf8')));
+            // Un PDF commence par « %PDF » ; un tableau exporté en CSV le dit dans son adresse ;
+            // le reste est du HTML ou du XML.
+            const morceaux =
+              data.subarray(0, 4).toString('latin1') === '%PDF'
+                ? await textePdf(data)
+                : decouper(/[?&]format=csv\b|out:csv/.test(url) ? texteDepuisCsv(data.toString('utf8')) : texteDepuisBalises(data.toString('utf8')));
+            // Une page presque vide (page d'attente, connexion demandée) : on essaie l'adresse suivante.
+            if (morceaux.join('').length < TEXTE_MINIMUM) throw new MateriauIndisponible(`Presque rien à lire : ${url}`);
+            return morceaux;
           } catch (err) {
             derniere = err;
           }

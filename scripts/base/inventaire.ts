@@ -31,6 +31,7 @@ export const DOCUMENTS_INVENTAIRE: DocumentId[] = [
   'ffvolley-educ-volley',
   'ffvolley-cycle-smashy',
   'ffvolley-smashy',
+  'letstalkvolleyball',
   'fivb-regles',
   'volleyveilig',
   'tendinopathie-rotulienne',

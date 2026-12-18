@@ -17,7 +17,7 @@ import { rapportABlanc, rapportMarkdown } from './rapport';
 import { VALIDATION, type ElementSelection } from './selection';
 import { DOCUMENTS_INVENTAIRE } from './inventaire';
 import { DOCUMENTS, SOURCES } from './sources';
-import { decouper, extraits, plier, plusLongueCopie, score, texteDepuisBalises } from './texte';
+import { decouper, extraits, plier, plusLongueCopie, score, texteDepuisBalises, texteDepuisCsv } from './texte';
 
 // ---------------------------------------------------------------------------------------------
 // Données de test
@@ -498,8 +498,8 @@ describe('documents inventoriés', () => {
     }
   });
 
-  it('les documents de la FFVolley ne sont que résumés, l’étude en accès libre est reprise avec attribution', () => {
-    for (const id of ['ffvolley-educ-volley', 'ffvolley-smashy', 'ffvolley-cycle-smashy'] as const) {
+  it('les documents de la FFVolley et les exercices de Let’s Talk Volleyball ne sont que résumés, l’étude libre est reprise avec attribution', () => {
+    for (const id of ['ffvolley-educ-volley', 'ffvolley-smashy', 'ffvolley-cycle-smashy', 'letstalkvolleyball'] as const) {
       expect(SOURCES[id].libre, id).toBe(false);
       expect(DOCUMENTS_INVENTAIRE).toContain(id);
     }
@@ -508,6 +508,8 @@ describe('documents inventoriés', () => {
   });
 });
 
+const LONG = 'Core stability exercises are done on the floor, then balance on one leg, then shoulder work with a band. '.repeat(5).trim();
+
 describe('téléchargement des documents', () => {
   it('essaie l’adresse suivante quand la première ne répond pas', async () => {
     process.env.VT_BASE_CACHE = mkdtempSync(join(tmpdir(), 'vt-base-'));
@@ -515,17 +517,46 @@ describe('téléchargement des documents', () => {
     const fetchImpl = (async (url: string) => {
       vus.push(url);
       if (url.includes('europepmc')) return new Response('indisponible', { status: 503 });
-      return new Response('<html><body><p>The warm-up programme has three parts.</p><p>Core stability.</p></body></html>', {
+      return new Response(`<html><body><p>The warm-up programme has three parts.</p><p>${LONG}</p></body></html>`, {
         headers: { 'content-type': 'text/html' },
       });
     }) as typeof fetch;
     try {
       const chargeur = creerChargeur({ fetchImpl, essais: 1 });
-      expect(await chargeur.document('volleyveilig')).toEqual(['The warm-up programme has three parts.\n\nCore stability.']);
+      expect(await chargeur.document('volleyveilig')).toEqual([`The warm-up programme has three parts.\n\n${LONG}`]);
     } finally {
       delete process.env.VT_BASE_CACHE;
     }
     expect(vus.filter((u) => u.includes('europepmc'))).toHaveLength(1);
     expect(vus.at(-1)).toContain('biomedcentral.com');
+  });
+
+  it('tableau d’exercices : page presque vide, alors le CSV, une ligne par paragraphe', async () => {
+    process.env.VT_BASE_CACHE = mkdtempSync(join(tmpdir(), 'vt-base-'));
+    const vus: string[] = [];
+    const csv = ['Drill,Description', `Pepper,"${LONG}"`, `"Butterfly, serve receive","Serve, pass,\nthen ${LONG}"`].join('\r\n');
+    const fetchImpl = (async (url: string) => {
+      vus.push(url);
+      if (url.endsWith('/htmlview')) return new Response('<html><body><p>Volleyball Drill Database</p></body></html>');
+      return new Response(csv, { headers: { 'content-type': 'text/csv' } });
+    }) as typeof fetch;
+    try {
+      const chargeur = creerChargeur({ fetchImpl, essais: 1 });
+      const morceaux = await chargeur.document('letstalkvolleyball');
+      expect(vus.map((u) => u.split('/').at(-1))).toEqual(['htmlview', 'export?format=csv']);
+      expect(morceaux.join('\n\n').split('\n\n')).toEqual([
+        'Drill | Description',
+        `Pepper | ${LONG}`,
+        `Butterfly, serve receive | Serve, pass, then ${LONG}`,
+      ]);
+    } finally {
+      delete process.env.VT_BASE_CACHE;
+    }
+  });
+});
+
+describe('lecture d’un CSV', () => {
+  it('gère guillemets, virgules et retours à la ligne dans une case, lignes vides et BOM', () => {
+    expect(texteDepuisCsv('\uFEFFa,b\n\n"x, y","il dit ""go""\nfin"\r\n,,\nz,')).toBe('a | b\n\nx, y | il dit "go" fin\n\nz');
   });
 });

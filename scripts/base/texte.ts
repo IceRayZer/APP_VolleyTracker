@@ -60,6 +60,44 @@ export function texteDepuisBalises(markup: string): string {
 }
 
 /**
+ * Lit un tableau CSV (guillemets et retours à la ligne dans une case compris) et rend une ligne par
+ * paragraphe, ses cases séparées par « | ». Les lignes vides sont ignorées.
+ */
+export function texteDepuisCsv(csv: string): string {
+  const lignes: string[][] = [];
+  let ligne: string[] = [];
+  let caseCourante = '';
+  let entreGuillemets = false;
+  const texte = csv.replace(/^\uFEFF/, '');
+  for (let i = 0; i < texte.length; i += 1) {
+    const c = texte[i]!;
+    if (entreGuillemets) {
+      if (c === '"' && texte[i + 1] === '"') {
+        caseCourante += '"';
+        i += 1;
+      } else if (c === '"') entreGuillemets = false;
+      else caseCourante += c;
+    } else if (c === '"') entreGuillemets = true;
+    else if (c === ',') {
+      ligne.push(caseCourante);
+      caseCourante = '';
+    } else if (c === '\n' || c === '\r') {
+      if (c === '\r' && texte[i + 1] === '\n') i += 1;
+      ligne.push(caseCourante);
+      lignes.push(ligne);
+      ligne = [];
+      caseCourante = '';
+    } else caseCourante += c;
+  }
+  ligne.push(caseCourante);
+  lignes.push(ligne);
+  return lignes
+    .map((l) => l.map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' | '))
+    .filter(Boolean)
+    .join('\n\n');
+}
+
+/**
  * Découpe un texte en morceaux d'environ `taille` caractères, sans couper un paragraphe
  * (sauf s'il est à lui seul trop long).
  */

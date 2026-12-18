@@ -17,6 +17,7 @@ export type SourceId =
   | 'ffvolley-educ-volley'
   | 'ffvolley-smashy'
   | 'ffvolley-cycle-smashy'
+  | 'letstalkvolleyball'
   | 'volleyveilig'
   | 'tendinopathie-rotulienne'
   | 'volleytracker';
@@ -100,6 +101,14 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     licence: 'Synthèse originale (document © FFVolley)',
     libre: false,
   },
+  // Base d'exercices envoyés par des entraîneurs, publiée gratuitement dans un Google Sheets, sans
+  // licence : on n'en garde que l'idée de chaque exercice, réécrite, avec un lien.
+  letstalkvolleyball: {
+    titre: 'Let’s Talk Volleyball, base d’exercices des entraîneurs',
+    url: 'https://www.letstalkvolleyball.com/drill-database',
+    licence: 'Synthèse originale (exercices © leurs auteurs)',
+    libre: false,
+  },
   volleyveilig: {
     titre:
       'Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)',
@@ -122,6 +131,9 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     libre: false,
   },
 };
+
+/** Le Google Sheets public de la base d'exercices de Let's Talk Volleyball. */
+const LETS_TALK_VOLLEYBALL_SHEET = 'https://docs.google.com/spreadsheets/d/1DyWeZFXlEgA2Gv7zZyO5WNeFGMpU3yhkQXi2g87KL0w';
 
 /** Documents lus pendant la construction (jamais stockés dans le dépôt). */
 export interface DocumentInfo {
@@ -158,6 +170,14 @@ export const DOCUMENTS = {
       'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5541696/fullTextXML',
       'https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-017-1699-6',
       SOURCES.volleyveilig.url,
+    ],
+  },
+  // Le tableau entier (tous ses onglets) en page web, sinon son premier onglet en CSV.
+  letstalkvolleyball: {
+    source: 'letstalkvolleyball',
+    telechargement: [
+      `${LETS_TALK_VOLLEYBALL_SHEET}/htmlview`,
+      `${LETS_TALK_VOLLEYBALL_SHEET}/export?format=csv`,
     ],
   },
   // Revue des méta-analyses sur la tendinopathie rotulienne (« genou du sauteur »), en accès libre.
