@@ -12,11 +12,18 @@ async function servirLot(context: BrowserContext) {
   });
 }
 
-test('sans jeu de validation, la Bibliothèque annonce les premières fiches', async ({ page }) => {
-  await finishOnboarding(page);
-  await page.getByRole('link', { name: 'Bibliothèque' }).click();
-  await expect(page.getByRole('heading', { name: 'Bibliothèque', level: 1 })).toBeVisible();
-  await expect(page.getByText('Les premières fiches arrivent bientôt')).toBeVisible();
+test.describe('sans fiches générées', () => {
+  // Les vraies fiches (public/base/) arrivent chaque nuit sur main : ce test fait comme si aucune n'existait.
+  // Sans service worker, rien ne vient de son cache.
+  test.use({ serviceWorkers: 'block' });
+
+  test('sans jeu de validation, la Bibliothèque annonce les premières fiches', async ({ page, context }) => {
+    await context.route('**/base/*.json', (route) => route.fulfill({ status: 404, body: '' }));
+    await finishOnboarding(page);
+    await page.getByRole('link', { name: 'Bibliothèque' }).click();
+    await expect(page.getByRole('heading', { name: 'Bibliothèque', level: 1 })).toBeVisible();
+    await expect(page.getByText('Les premières fiches arrivent bientôt')).toBeVisible();
+  });
 });
 
 test('relire le jeu de validation et copier son avis', async ({ page, context, browserName }) => {

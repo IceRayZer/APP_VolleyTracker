@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { href } from '../../app/router';
-import { ChevronIcon, CourtIcon, FigureIcon } from '../../components/icons';
+import { ChevronIcon, CourtIcon, FigureIcon, FriendsIcon } from '../../components/icons';
 import { Screen } from '../../components/Shell';
 import { Card } from '../../components/ui';
 import { PostureAnimee } from '../../components/visuels/Posture';
@@ -48,16 +48,27 @@ export function GestesEcran() {
   );
 }
 
-/** Les deux entrées vers les schémas, en haut de la Bibliothèque. */
+/** Les entrées vers les schémas, en haut de la Bibliothèque. */
 export function LiensOutils() {
   const liens = [
     { href: href('bibliotheque', 'terrain'), titre: 'Terrain et rotations', texte: 'Qui va où, avant et après le service', Icone: CourtIcon },
     { href: href('bibliotheque', 'gestes'), titre: 'Gestes en images', texte: 'Manchette, passe, service, attaque…', Icone: FigureIcon },
+    {
+      href: href('bibliotheque', 'placements'),
+      titre: 'Placements',
+      texte: 'Réception, défense, couverture : de 6 contre 6 à 2 contre 2',
+      Icone: FriendsIcon,
+      large: true,
+    },
   ];
   return (
     <div className="grid grid-cols-2 gap-2">
-      {liens.map(({ href: lien, titre, texte, Icone }) => (
-        <a key={titre} href={lien} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-surface p-3 text-text no-underline hover:bg-surface-2/60">
+      {liens.map(({ href: lien, titre, texte, Icone, large }) => (
+        <a
+          key={titre}
+          href={lien}
+          className={`flex flex-col gap-1.5 rounded-2xl border border-line bg-surface p-3 text-text no-underline hover:bg-surface-2/60${large ? ' col-span-2' : ''}`}
+        >
           <span className="flex items-center justify-between text-accent-text">
             <Icone size={22} />
             <ChevronIcon size={18} className="text-faint" />
