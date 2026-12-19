@@ -1,0 +1,1877 @@
+{
+  "format": 1,
+  "lot": "validation",
+  "consignes": 1,
+  "modele": "gemini-3.5-flash",
+  "genereLe": "2026-12-18T10:01:52.665Z",
+  "fiches": [
+    {
+      "id": "f_aydn9bnpnqtxsdh4",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "technique",
+      "titre": "Réussir sa manchette : posture et plateau",
+      "resume": "La manchette permet de contrôler les balles basses ou rapides en réception et en défense. Découvre comment placer tes avant-bras et orienter tes épaules vers le passeur.",
+      "objectif": "Transmettre une balle propre et précise au passeur en réception de service ou en défense.",
+      "gestes": [
+        "reception",
+        "defense",
+        "passe"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "deltoïdes",
+        "abdominaux"
+      ],
+      "etapes": [
+        "Adopte une position d'attente basse, genoux fléchis, pieds plus larges que les épaules.",
+        "Regarde le ballon et déplace-toi rapidement pour te placer derrière sa trajectoire.",
+        "Assemble tes mains en fermant un poing dans l'autre main et colle tes deux avant-bras.",
+        "Tends bien tes coudes pour former un plateau plat et rigide sous le niveau de la taille.",
+        "Oriente tes épaules et ton plateau directement vers ta cible avant le contact.",
+        "Pousse doucement sur tes jambes au moment de l'impact sans balancer de grands coups de bras."
+      ],
+      "pointsCles": [
+        "Garde les coudes complètement verrouillés lors du contact.",
+        "Oriente tes épaules vers le passeur avant d'intercepter la balle.",
+        "Utilise la poussée des jambes plutôt que la force des bras."
+      ],
+      "repereVisuel": "Au moment de toucher le ballon, tu dois voir tes deux avant-bras collés formant une surface bien plate dirigée vers le passeur.",
+      "aEviter": [
+        {
+          "faute": "Plier les coudes au moment de frapper le ballon.",
+          "correction": "Verrouille tes coudes tendus et pousse avec les cuisses pour accompagner la balle."
+        },
+        {
+          "faute": "Balancer de grands coups de bras du bas vers le haut.",
+          "correction": "Garde le plateau fixe sous la taille et laisse monter la balle grâce à l'extension des jambes."
+        },
+        {
+          "faute": "Garder les jambes tendues en position d'attente.",
+          "correction": "Fléchis les genoux pour pouvoir te déplacer vite et ajuster ta hauteur sous la balle."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Fais des manchettes seul contre un mur après un rebond au sol pour bien caler ton plateau."
+        ],
+        "plusDur": [
+          "Enchaîne des manchettes en déplacement latéral rapide avec un partenaire qui varie les trajectoires."
+        ]
+      },
+      "precautions": [
+        "Échauffe bien tes poignets, tes épaules et tes cuisses avant de travailler les réceptions."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "wikipedia-fr",
+          "originalId": "Volley-ball",
+          "titre": "Wikipédia, article « Volley-ball »",
+          "url": "https://fr.wikipedia.org/wiki/Volley-ball",
+          "licence": "CC BY-SA 4.0",
+          "attribution": "Contributeurs de Wikipédia, article « Volley-ball », CC BY-SA 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "29531d201e88325550a5b023ed6f867d419bc02fbe048d2ea87b7c46107be49a",
+      "retiree": false
+    },
+    {
+      "id": "f_66q6chjq0cj529f1",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "technique",
+      "titre": "Réussir la passe haute à deux mains",
+      "resume": "La passe haute ou touche est le geste clé pour distribuer le jeu. Découvre comment bien te placer, former une coupe avec tes mains et pousser avec tout ton corps.",
+      "objectif": "Offrir une balle précise et agréable à attaquer pour aider ton équipe à marquer le point.",
+      "gestes": [
+        "passe"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "muscles": [
+        "quadriceps",
+        "deltoïdes",
+        "triceps",
+        "abdominaux"
+      ],
+      "etapes": [
+        "Deplace-toi vite pour te placer exactement sous la trajectoire du ballon.",
+        "Oriente tes hanches et tes épaules directement vers ton partenaire.",
+        "Place tes mains au-dessus du front en formant un triangle avec tes pouces et tes index.",
+        "Contacte le ballon rapidement avec la pulpe de tous tes doigts sans utiliser la paume.",
+        "Pousse simultanément avec les jambes et étends les bras pour propulser la balle."
+      ],
+      "pointsCles": [
+        "Contacte le ballon au-dessus du front.",
+        "Pousse avec les jambes pour donner de la hauteur.",
+        "Oriente tes épaules vers la cible avant de toucher le ballon."
+      ],
+      "repereVisuel": "Voir le ballon arriver juste au-dessus du front à travers le triangle formé par tes index et tes pouces.",
+      "aEviter": [
+        {
+          "faute": "Pousser le ballon uniquement avec la force des bras.",
+          "correction": "Fléchis les genoux avant le contact et déplie les jambes en même temps que les bras."
+        },
+        {
+          "faute": "Toucher le ballon avec la paume des mains.",
+          "correction": "Écarte bien les doigts et utilise seulement la pulpe pour amortir puis relancer."
+        },
+        {
+          "faute": "Prendre le ballon au niveau du visage ou de la poitrine.",
+          "correction": "Arme tes mains plus haut pour toujours intercepter la balle au-dessus du front."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Attrape le ballon au-dessus du front en position de touche avant de le repousser.",
+          "Fais des petites touches verticales répétées au-dessus de toi sans bouger les pieds."
+        ],
+        "plusDur": [
+          "Enchaîne les passes hautes en continu contre un mur en adaptant la distance.",
+          "Effectue la passe haute en suspension en sautant au moment du contact."
+        ]
+      },
+      "precautions": [
+        "Échauffe bien tes poignets et tes doigts pour éviter toute entorse lors des contacts."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "wikipedia-fr",
+          "originalId": "Volley-ball",
+          "titre": "Wikipédia, article « Volley-ball »",
+          "url": "https://fr.wikipedia.org/wiki/Volley-ball",
+          "licence": "CC BY-SA 4.0",
+          "attribution": "Contributeurs de Wikipédia, article « Volley-ball », CC BY-SA 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "7e56853bf78cbe1754ebd9f5f4b17fb04b6485f1e14195e37d1d68267a3dfc0a",
+      "retiree": false
+    },
+    {
+      "id": "f_jv7ejg4p4vyx8cqh",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "technique",
+      "titre": "Réussir son service par en dessous",
+      "resume": "Le service par en dessous est le geste le plus fiable pour engager le point sans donner de point facile. Apprends la bonne posture, le lâcher de balle et la frappe à la main fermée.",
+      "objectif": "Engager le ballon de façon régulière par-dessus le filet pour obliger l'équipe adverse à jouer l'échange.",
+      "gestes": [
+        "service"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "exterieur"
+      ],
+      "materiel": [
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "muscles": [
+        "deltoïdes",
+        "pectoraux",
+        "abdominaux",
+        "quadriceps"
+      ],
+      "etapes": [
+        "Place ton pied opposé à ta main de frappe vers l'avant, le corps orienté vers la zone visée.",
+        "Tiens le ballon devant toi avec ta main libre à hauteur de taille, le coude légèrement fléchi.",
+        "Forme un poing fermé avec ta main de frappe et arme ton bras tendu vers l'arrière.",
+        "Lâche le ballon doucement devant toi juste avant l'impact sans le lancer haut.",
+        "Balance ton bras de frappe d'arrière en avant et percute le ballon par en dessous avec le bas de ta paume ou ton poing.",
+        "Accompagne le mouvement vers l'avant et entre sur le terrain sans toucher la ligne de fond avant la frappe."
+      ],
+      "pointsCles": [
+        "Garde le bras de frappe bien tendu du début à la fin du mouvement.",
+        "Oriente tes épaules et ton pied avant directement vers la cible voulue.",
+        "Lâche le ballon au bon moment sans le jeter en l'air."
+      ],
+      "repereVisuel": "Vérifie que ta main frappe le ballon sous ton nombril et suit sa trajectoire vers le haut du filet.",
+      "aEviter": [
+        {
+          "faute": "Lancer le ballon trop haut avant de frapper.",
+          "correction": "Lâche simplement le ballon juste avant le passage de ta main de frappe."
+        },
+        {
+          "faute": "Mordre la ligne de fond au moment de l'impact.",
+          "correction": "Place-toi à au moins un pas derrière la ligne pour effectuer ton service en toute sécurité."
+        },
+        {
+          "faute": "Plier le coude du bras de frappe pendant l'impact.",
+          "correction": "Garde le bras bien raide pour transmettre la force de manière constante."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Entraîne-toi d'abord face à un mur proche pour caler la coordination entre le lâcher et la frappe."
+        ],
+        "plusDur": [
+          "Vise des zones précises du terrain adverse, comme les coins arrière ou les espaces vides entre deux joueurs."
+        ]
+      },
+      "precautions": [
+        "Échauffe correctement ton épaule et ton poignet avant d'enchaîner les frappes."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "fivb-regles",
+          "originalId": "fivb-regles",
+          "titre": "FIVB, Règles officielles du volleyball 2025-2028",
+          "url": "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "f3578d4f4640da8de4f5c27440e0d56a7e045a49c67fa748c7751a2af97ab15f",
+      "retiree": false
+    },
+    {
+      "id": "f_tdz7zxrtxv0hhdc4",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "technique",
+      "titre": "Service flottant par-dessus l'épaule",
+      "resume": "Le service flottant crée une trajectoire imprévisible pour gêner la réception adverse. Apprends à contrôler ton lancer et à bloquer ton bras à l'impact pour supprimer la rotation du ballon.",
+      "objectif": "Gêner la réception adverse dès l'engagement grâce à une trajectoire de balle flottante et difficile à lire.",
+      "gestes": [
+        "service"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "muscles": [
+        "deltoïdes",
+        "pectoraux",
+        "triceps",
+        "abdominaux"
+      ],
+      "etapes": [
+        "Place-toi derrière la ligne de fond avec le pied opposé à ton bras frappeur vers l'avant.",
+        "Arme ton bras de frappe avec le coude haut et la main ouverte près de l'oreille.",
+        "Lance le ballon devant ton épaule de frappe à faible hauteur et sans lui donner de rotation.",
+        "Frappe sèchement le centre du ballon avec le bas de la paume bien rigide.",
+        "Stoppe net le mouvement de ton bras juste après l'impact sans rabattre la main."
+      ],
+      "pointsCles": [
+        "Lancer stable et sans rotation.",
+        "Main et poignet très fermes à la frappe.",
+        "Arrêt net du bras juste après le contact."
+      ],
+      "repereVisuel": "Observe la valve du ballon qui reste fixe pendant le vol sans tourner sur elle-même.",
+      "aEviter": [
+        {
+          "faute": "Casser le poignet vers le bas au moment de frapper.",
+          "correction": "Garde la main droite et bloque ton geste immédiatement après l'impact."
+        },
+        {
+          "faute": "Lancer le ballon trop haut ou derrière sa tête.",
+          "correction": "Fais un lancer court et légèrement devant ton épaule de frappe."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Rapproche-toi du filet pour valider la qualité du lancer et du blocage de frappe."
+        ],
+        "plusDur": [
+          "Recule derrière la ligne et vise des zones spécifiques comme les espaces entre deux réceptionneurs."
+        ]
+      },
+      "precautions": [
+        "Échauffe soigneusement ton épaule et tes poignets avant de frapper fort."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "wikipedia-fr",
+          "originalId": "Volley-ball",
+          "titre": "Wikipédia, article « Volley-ball »",
+          "url": "https://fr.wikipedia.org/wiki/Volley-ball",
+          "licence": "CC BY-SA 4.0",
+          "attribution": "Contributeurs de Wikipédia, article « Volley-ball », CC BY-SA 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "f161e3ad0aadc56aa00fa928754894888da58047c318e0347f636a50bc769e31",
+      "retiree": false
+    },
+    {
+      "id": "f_whbb1r0zra9ch247",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "technique",
+      "titre": "Réussir son élan d'attaque et sa frappe",
+      "resume": "Apprends à synchroniser tes pas d'élan et ton armé de bras pour smasher avec puissance et dépasser le filet.",
+      "objectif": "Gagner de la hauteur de saut et frapper fort pour passer au-dessus du contre adverse.",
+      "gestes": [
+        "attaque",
+        "deplacements"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle"
+      ],
+      "materiel": [
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "ischio-jambiers",
+        "abdominaux",
+        "deltoïdes"
+      ],
+      "etapes": [
+        "Place-toi à environ 3 mètres du filet pour préparer ta course d'élan.",
+        "Démarre par des premiers pas lents afin d'ajuster ta trajectoire selon la passe.",
+        "Accélère brusquement sur les deux derniers pas et lance tes bras vers l'arrière.",
+        "Bloque ton élan lors de l'appel à deux pieds et projette tes bras vers le haut.",
+        "Arme ton bras d'attaque en montant le coude haut et en ouvrant l'épaule dans les airs.",
+        "Frappe le ballon bras tendu devant toi au sommet de ta suspension.",
+        "Retombe de façon souple sur tes deux pieds pour amortir le contact avec le sol."
+      ],
+      "pointsCles": [
+        "Accélère le rythme sur les deux derniers pas de l'élan.",
+        "Arme le coude bien haut au niveau de l'oreille avant l'impact.",
+        "Frape le ballon bras tendu légèrement devant ton épaule."
+      ],
+      "repereVisuel": "Sens tes bras t'élever vers le haut tout en voyant le ballon juste devant ton épaule d'attaque.",
+      "aEviter": [
+        {
+          "faute": "Sauter sous la balle ou trop près du filet.",
+          "correction": "Garde toujours le ballon légèrement devant toi lors de ton appel d'élan."
+        },
+        {
+          "faute": "Armer le bras avec le coude bas près du corps.",
+          "correction": "Monte le coude à hauteur d'oreille dès le début de la suspension."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Répète la course d'élan et le saut à vide sans ballon pour intégrer le rythme.",
+          "Frappe un ballon tenu en hauteur par un coéquipier pour caler ton armé de bras."
+        ],
+        "plusDur": [
+          "Enchaîne l'élan complet sur une vraie passe haute en cherchant à varier les zones d'attaque."
+        ]
+      },
+      "precautions": [
+        "Pense à bien chauffer tes épaules et tes genoux avant de smasher à pleine puissance."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "wikipedia-fr",
+          "originalId": "Volley-ball",
+          "titre": "Wikipédia, article « Volley-ball »",
+          "url": "https://fr.wikipedia.org/wiki/Volley-ball",
+          "licence": "CC BY-SA 4.0",
+          "attribution": "Contributeurs de Wikipédia, article « Volley-ball », CC BY-SA 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "2c78025f964c3ffeba095c96f92932c5eebc9d0c9244b6c55327ef038268f8da",
+      "retiree": false
+    },
+    {
+      "id": "f_s5rh5hed6hp1s69k",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "technique",
+      "titre": "Réussir son contre au volley-ball",
+      "resume": "Le contre permet d'intercepter l'attaque adverse dès le filet. Apprends à observer le passeur, te déplacer efficacement, sauter droit et passer tes mains au-dessus du filet.",
+      "objectif": "Bloquer l'attaque adverse au filet ou ralentir le ballon pour faciliter la défense de ton équipe.",
+      "gestes": [
+        "contre",
+        "placement",
+        "deplacements",
+        "physique"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "filet",
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "mollets",
+        "deltoïdes",
+        "abdominaux"
+      ],
+      "etapes": [
+        "Place-toi près du filet, les pieds écartés de la largeur des épaules et les mains levées au niveau de la poitrine.",
+        "Observe les mains du passeur adverse pour lire la trajectoire du ballon le plus tôt possible.",
+        "Déplace-toi vers la zone d'attaque en pas chassés pour une courte distance ou en pas croisés pour aller plus loin.",
+        "Fléchis les jambes et saute bien verticalement sans toucher le filet.",
+        "Pénètre avec tes mains au-dessus du filet dans le camp adverse en écartant les doigts, juste au moment de l'attaque.",
+        "Amortis ta retombée sur tes deux pieds en fléchissant les genoux et réenchaîne rapidement."
+      ],
+      "pointsCles": [
+        "Garde les yeux ouverts tout au long de ton saut.",
+        "Saute verticalement pour éviter de toucher le filet.",
+        "Écarte bien les doigts pour couvrir le plus de surface possible."
+      ],
+      "repereVisuel": "Tes mains dépassent la bande supérieure du filet et s'orientent vers le sol adverse.",
+      "aEviter": [
+        {
+          "faute": "Toucher le filet avec les bras ou le corps pendant l'action.",
+          "correction": "Garde une légère distance au départ et monte les bras verticalement sans te jeter vers l'avant."
+        },
+        {
+          "faute": "Passer les mains de l'autre côté du filet avant la frappe d'attaque adverse.",
+          "correction": "Attends que l'attaquant ait touché le ballon avant d'engager tes mains dans son espace de jeu."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Travaille le saut et la poussée des mains au-dessus du filet sans attaquant en face."
+        ],
+        "plusDur": [
+          "Enchaîne un premier contre au centre puis un déplacement rapide pour fermer l'attaque à l'aile."
+        ]
+      },
+      "precautions": [
+        "Échauffe soigneusement tes poignets, tes épaules et tes chevilles.",
+        "Fais attention à ta zone de retombée pour ne pas marcher sur le pied d'un coéquipier ou d'un adversaire."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "fivb-regles",
+          "originalId": "fivb-regles",
+          "titre": "FIVB, Règles officielles du volleyball 2025-2028",
+          "url": "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "0f01b4313c8e951d5f66f49b2bd9a6a1bcf613b8363508d7703516be24ec42e9",
+      "retiree": false
+    },
+    {
+      "id": "f_n7p2pecevsqvwgeb",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "technique",
+      "titre": "Réussir sa défense basse sur attaque",
+      "resume": "Adopte une posture basse et lis le geste de l'attaquant adverse pour mieux anticiper. Une plateforme d'avant-bras stable permet d'amortir la balle et de la remonter haut vers le passeur.",
+      "objectif": "Stabiliser une attaque puissante adverse pour renvoyer une balle haute et exploitable vers ton passeur.",
+      "gestes": [
+        "defense",
+        "deplacements"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "abdominaux",
+        "deltoïdes"
+      ],
+      "etapes": [
+        "Place-toi en position basse, genoux fléchis et talons décollés du sol.",
+        "Observe le placement du contre et l'épaule de l'attaquant pour anticiper la trajectoire du ballon.",
+        "Tends tes bras vers l'avant pour former un plan de contact rigide et uni avec tes avant-bras.",
+        "Oriente tes épaules et le plateau de ta manchette vers le centre du terrain.",
+        "Amortis la puissance du smash en utilisant la flexion de tes jambes sans balancer les bras."
+      ],
+      "pointsCles": [
+        "Garde le bassin bas et le poids du corps sur l'avant des pieds.",
+        "Verrouille les coudes pour créer une surface de frappe régulière.",
+        "Utilise le bas du corps pour amortir la puissance de l'attaque."
+      ],
+      "repereVisuel": "Tu dois voir le ballon monter haut au-dessus de la ligne des 3 mètres après l'impact.",
+      "aEviter": [
+        {
+          "faute": "Balancer les bras de bas en haut lors de l'impact.",
+          "correction": "Garde les bras fixes et accompagne le ballon avec la poussée ou l'amorti des jambes."
+        },
+        {
+          "faute": "Rester debout avec les jambes tendues face à l'attaque.",
+          "correction": "Fléchis les genoux avant le smash pour abaisser ton centre de gravité et réagir vite."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Entraîne-toi d'abord sur des frappes envoyées à vitesse modérée depuis une plate-forme ou à la main."
+        ],
+        "plusDur": [
+          "Défends sur des attaques frappées à pleine puissance avec un contre masqué."
+        ]
+      },
+      "precautions": [
+        "Échauffe bien tes poignets, tes épaules et tes cuisses avant la séance de défense."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "445c74ebc04d0fe25081ad5fcf38c983071e6087e309181eb1733fe793e1ae3d",
+      "retiree": false
+    },
+    {
+      "id": "f_j0k9g58gc2zhc1bf",
+      "alias": [],
+      "type": "exercice",
+      "domaine": "technique",
+      "titre": "Alternance manchette et passe haute au mur",
+      "resume": "Travaille ton contrôle de balle individuel face à un mur. Enchaîne une manchette et une passe haute pour améliorer la précision de tes contacts et tes réflexes.",
+      "objectif": "Gagner en régularité et en précision de contact pour mieux maîtriser tes réceptions et tes passes en match.",
+      "gestes": [
+        "reception",
+        "passe",
+        "deplacements"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur"
+      ],
+      "materiel": [
+        "ballon",
+        "mur"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "dureeMin": 10,
+      "dosage": {
+        "series": 4,
+        "repetitions": "15 à 20 contacts",
+        "duree": "0",
+        "repos": "45 s"
+      },
+      "muscles": [
+        "quadriceps",
+        "deltoïdes",
+        "avants-bras",
+        "abdominaux"
+      ],
+      "etapes": [
+        "Place-toi face à un mur lisse, à environ 2 mètres de distance, genoux fléchis.",
+        "Lance le ballon contre le mur avec une première passe haute contrôlée.",
+        "Reçois le retour du mur en réalisant une manchette orientée vers le haut et vers le mur.",
+        "Enchaîne immédiatement avec une passe haute sur le rebond suivant.",
+        "Poursuis l'alternance manchette puis passe haute sans laisser tomber le ballon."
+      ],
+      "pointsCles": [
+        "Restez constamment fléchi sur tes jambes pour bouger rapidement.",
+        "Oriente tes épaules et tes avant-bras vers la zone d'impact visée sur le mur.",
+        "Accompagne chaque touche avec la poussée de tes cuisses."
+      ],
+      "repereVisuel": "Fixe le point précis du mur que tu veux toucher avant chaque impact.",
+      "aEviter": [
+        {
+          "faute": "Rester les jambes tendues et jouer uniquement avec les bras.",
+          "correction": "Fléchis tes genoux et ajuste ta position avec des petits pas rapides."
+        },
+        {
+          "faute": "Frapper le ballon trop fort contre le mur.",
+          "correction": "Dose la poussée des bras et des jambes pour garder une trajectoire haute et contrôlable."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Laisse le ballon faire un rebond au sol entre le mur et ton contact."
+        ],
+        "plusDur": [
+          "Rapproche-toi à 1 mètre du mur pour réduire le temps de réaction."
+        ]
+      },
+      "precautions": [
+        "Vérifie que le sol n'est pas glissant et que le mur ne présente pas de relief dangereux."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "mobilesport",
+          "originalId": "mobilesport",
+          "titre": "mobilesport.ch, Volleyball (cahier pratique, OFSPO)",
+          "url": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2013/10/praxis_2010_61_volley_f.pdf",
+          "licence": "Synthèse originale (document © OFSPO)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "969c3e8e09bc2bded849bdfa85f700287a7146af80dcc902ae233f13d071c5c7",
+      "retiree": false
+    },
+    {
+      "id": "f_x14fa4pj7nx5skr2",
+      "alias": [],
+      "type": "exercice",
+      "domaine": "technique",
+      "titre": "Échange à deux par-dessus le filet",
+      "resume": "Enchaîne un contrôle et une passe haute par-dessus le filet avec un coéquipier. Cet exercice améliore ta précision et ta lecture de trajectoire.",
+      "objectif": "Améliorer ton contrôle de balle et ta précision de passe pour mieux construire le jeu après une réception.",
+      "gestes": [
+        "reception",
+        "passe",
+        "deplacements"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle"
+      ],
+      "materiel": [
+        "ballon",
+        "filet"
+      ],
+      "joueurs": {
+        "min": 2,
+        "max": 2
+      },
+      "avecBallon": true,
+      "dureeMin": 10,
+      "dosage": {
+        "series": 3,
+        "repetitions": "10 échanges réussis",
+        "duree": "10 min",
+        "repos": "1 min"
+      },
+      "muscles": [
+        "quadriceps",
+        "epaules",
+        "abdominaux",
+        "mollets"
+      ],
+      "etapes": [
+        "Place-toi face à ton coéquipier, chacun d'un côté du filet à trois mètres.",
+        "Reçois le ballon envoyé par ton partenaire par-dessus le filet.",
+        "Contrôle le ballon haut au-dessus de toi en manchette ou en passe haute.",
+        "Déplace tes pieds rapidement pour te positionner sous la balle.",
+        "Renvoie le ballon par une passe haute précise au-dessus du filet."
+      ],
+      "pointsCles": [
+        "Fléchis bien les jambes à chaque contact.",
+        "Joue le ballon très haut pour gagner du temps.",
+        "Garde le regard fixé sur la balle puis sur le coéquipier."
+      ],
+      "repereVisuel": "Visualise la balle qui monte droit au-dessus de ton front avant de jouer ta passe.",
+      "aEviter": [
+        {
+          "faute": "Renvoyer la balle directement dès le premier contact.",
+          "correction": "Prends le temps de faire un premier contrôle vertical haut."
+        },
+        {
+          "faute": "Rester les jambes tendues sans bouger les pieds.",
+          "correction": "Garde les genoux fléchis et ajuste ton placement sous le ballon."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Attrape le ballon après ton premier contrôle pour stabiliser avant d'enchaîner."
+        ],
+        "plusDur": [
+          "Réalise la deuxième passe haute en suspension au-dessus du filet."
+        ]
+      },
+      "precautions": [
+        "Vérifie qu'aucun ballon ne traîne par terre autour de la zone de jeu."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "mobilesport",
+          "originalId": "mobilesport",
+          "titre": "mobilesport.ch, Volleyball (cahier pratique, OFSPO)",
+          "url": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2013/10/praxis_2010_61_volley_f.pdf",
+          "licence": "Synthèse originale (document © OFSPO)"
+        },
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "888fd74aa68ba6e5fef711102954772142d43cc55094e7d73b8be44859a96628",
+      "retiree": false
+    },
+    {
+      "id": "f_1gfnssa3a46jceqm",
+      "alias": [],
+      "type": "exercice",
+      "domaine": "technique",
+      "titre": "Réception en trio vers zone passeur",
+      "resume": "Un exercice en petit groupe pour régler la manchette de réception sur service adverse. Deux réceptionneurs s'organisent pour renvoyer un ballon propre dans la zone du passeur au filet.",
+      "objectif": "Améliorer la précision de la manchette de réception pour offrir une passe facile et bien construire l'attaque.",
+      "gestes": [
+        "reception",
+        "passe",
+        "placement",
+        "deplacements"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle"
+      ],
+      "materiel": [
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 4,
+        "max": 6
+      },
+      "avecBallon": true,
+      "dureeMin": 15,
+      "dosage": {
+        "series": 3,
+        "repetitions": "8 réceptions par passage",
+        "duree": "15 min",
+        "repos": "1 min entre les séries"
+      },
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "deltoïdes",
+        "abdominaux",
+        "mollets"
+      ],
+      "etapes": [
+        "Place deux réceptionneurs sur le terrain et un passeur au filet proche de la zone 2.",
+        "Le serveur se positionne de l'autre côté du filet derrière la ligne de fond.",
+        "Le serveur effectue un service engagé vers les deux réceptionneurs.",
+        "Le réceptionneur visé se déplace rapidement en pas chassés derrière la trajectoire du ballon.",
+        "Il oriente ses épaules et ses avant-bras vers le passeur avant d'effectuer sa manchette.",
+        "Le passeur attrape le ballon au-dessus de son front pour valider la précision de la trajectoire.",
+        "Change les rôles après huit services réussis."
+      ],
+      "pointsCles": [
+        "Se déplacer en pas chassés pour rester bien en face du ballon.",
+        "Verrouiller le plateau de manchette avant l'impact du ballon.",
+        "Accompagner la balle avec une poussée fluide des jambes."
+      ],
+      "repereVisuel": "Vois tes avant-bras orientés vers la cible au moment précis du contact avec la balle.",
+      "aEviter": [
+        {
+          "faute": "Croiser les jambes lors de déplacements latéraux courts.",
+          "correction": "Utilise exclusivement des pas chassés pour garder le corps stable et équilibré."
+        },
+        {
+          "faute": "Balancer les bras de bas en haut pendant la manchette.",
+          "correction": "Garde les coudes tendus et utilise la poussée des cuisses pour faire monter le ballon."
+        },
+        {
+          "faute": "Rester debout les jambes tendues à la réception.",
+          "correction": "Fléchis les genoux sous la ligne des hanches pour amortir le service."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Remplacer le service frappé par un lancer à deux mains par-dessus le filet."
+        ],
+        "plusDur": [
+          "Demander au passeur d'enchaîner directement avec une passe haute au lieu de bloquer le ballon."
+        ]
+      },
+      "precautions": [
+        "Bien s'échauffer les chevilles et les épaules avant de répéter les déplacements à la réception."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "mobilesport",
+          "originalId": "mobilesport",
+          "titre": "mobilesport.ch, Volleyball (cahier pratique, OFSPO)",
+          "url": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2013/10/praxis_2010_61_volley_f.pdf",
+          "licence": "Synthèse originale (document © OFSPO)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "193ce941dbbdbcc3b647ad98c68a5757e903437ed0d67a805d354543608f99ae",
+      "retiree": false
+    },
+    {
+      "id": "f_y878fckcnwztpdq0",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "placement",
+      "titre": "Les cinq postes du volley ball expliqués",
+      "resume": "Découvre le rôle précis de chaque joueur sur le terrain : passeur, pointu, central, réceptionneur-attaquant et libéro. Comprendre la spécialisation te permettra de mieux te placer et d'enchaîner les actions collectives.",
+      "objectif": "Mieux comprendre la répartition des rôles sur le terrain pour savoir où te placer et quoi faire à chaque phase de jeu.",
+      "gestes": [
+        "placement",
+        "regles"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": [
+        "Le passeur orchestre le jeu. Il réalise la deuxième touche pour distribuer le ballon aux attaquants.",
+        "Le réceptionneur-attaquant assure la réception du service et attaque principalement sur l'aile gauche en zone 4.",
+        "Le central attaque rapidement au milieu du filet en zone 3 et saute au contre sur les attaques adverses.",
+        "Le pointu est l'attaquant principal opposé au passeur. Il attaque depuis l'aile droite et la ligne arrière sans faire la réception.",
+        "Le libéro est le spécialiste de la défense et de la réception. Il porte un maillot distinctif et joue uniquement sur la ligne arrière."
+      ],
+      "pointsCles": [
+        "Le passeur touche presque tous les ballons en deuxième intention.",
+        "Le libéro ne sert pas, ne contre pas et n'attaque pas au-dessus du filet.",
+        "La diagonale passeur-pointu structure l'organisation de l'équipe."
+      ],
+      "repereVisuel": "Repère le maillot de couleur différente pour identifier le libéro et repère le passeur pour anticiper la deuxième touche.",
+      "aEviter": [
+        {
+          "faute": "Penser que le libéro a le droit d'attaquer ou de servir.",
+          "correction": "Le libéro reste uniquement sur la ligne arrière et ne doit jamais contrer ni servir."
+        },
+        {
+          "faute": "Confondre le rôle du central et du pointu en attaque.",
+          "correction": "Le central attaque très près du passeur au centre, tandis que le pointu attaque sur les ailes ou aux trois mètres."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "wikipedia-fr",
+          "originalId": "Volley-ball",
+          "titre": "Wikipédia, article « Volley-ball »",
+          "url": "https://fr.wikipedia.org/wiki/Volley-ball",
+          "licence": "CC BY-SA 4.0",
+          "attribution": "Contributeurs de Wikipédia, article « Volley-ball », CC BY-SA 4.0"
+        },
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "08cec9a068223856bfc6008771685083101202d4475631641b1fad8acd2b7812",
+      "retiree": false
+    },
+    {
+      "id": "f_zdy993ea9e7ddfhf",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "placement",
+      "titre": "Les positions 1 à 6 et la rotation",
+      "resume": "Découvre le placement des zones 1 à 6 sur le terrain et la règle de la rotation. Tu sauras quand tourner et comment éviter les fautes de placement pour jouer sereinement en match.",
+      "objectif": "Comprendre l'emplacement des 6 zones et le moment exact de la rotation pour ne pas donner de points gratuits à l'adversaire lors de la mise en jeu.",
+      "gestes": [
+        "placement",
+        "regles"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": [
+        "Retiens le placement des 6 zones : le filet devant avec la zone 4 à gauche, 3 au centre, 2 à droite. Au fond, la zone 5 à gauche, 6 au centre et 1 à droite.",
+        "Le joueur situé en zone 1 effectue le service. L'ordre des serveurs suit ensuite la numérotation des zones.",
+        "Effectue une rotation d'une position dans le sens des aiguilles d'une montre uniquement quand ton équipe gagne le droit de servir.",
+        "Lors de cette rotation, le joueur de la zone 2 passe en zone 1 pour aller servir, le joueur en 1 va en 6, et ainsi de suite.",
+        "Au moment précis où le serveur frappe le ballon, respecte ton placement par rapport à tes voisins directs de ligne et ton partenaire avant ou arrière.",
+        "Dès que le ballon est frappé par le serveur, tu peux te déplacer librement sur ton terrain pour jouer le point."
+      ],
+      "pointsCles": [
+        "On tourne uniquement quand on récupère le service de l'adversaire.",
+        "La rotation se fait toujours dans le sens des aiguilles d'une montre.",
+        "Chaque joueur arrière doit rester derrière son avant correspondant au moment du service.",
+        "Après l'impact du service, tout le monde peut se déplacer librement."
+      ],
+      "repereVisuel": "Avant la frappe du service, vérifie du regard ta position par rapport à ton partenaire de devant et tes coéquipiers à côté de toi.",
+      "aEviter": [
+        {
+          "faute": "Tourner sur le terrain alors que ton équipe vient de marquer un point sur son propre service.",
+          "correction": "Reste à ta position tant que ton équipe conserve le service."
+        },
+        {
+          "faute": "Dépasser ton voisin de ligne ou ton partenaire avant direct avant l'impact du service.",
+          "correction": "Garde les pieds bien placés par rapport à tes coéquipiers jusqu'au coup de sifflet et à la frappe de la balle."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-regles",
+          "originalId": "fivb-regles",
+          "titre": "FIVB, Règles officielles du volleyball 2025-2028",
+          "url": "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "wikipedia-fr",
+          "originalId": "Volley-ball",
+          "titre": "Wikipédia, article « Volley-ball »",
+          "url": "https://fr.wikipedia.org/wiki/Volley-ball",
+          "licence": "CC BY-SA 4.0",
+          "attribution": "Contributeurs de Wikipédia, article « Volley-ball », CC BY-SA 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "8e8b0798334b65ffd979b2dacfd9496e1b82ccf891ba4fe4bd01d4127b07665e",
+      "retiree": false
+    },
+    {
+      "id": "f_zhw7jd76p51018gt",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "placement",
+      "titre": "Comprendre la faute de position au service",
+      "resume": "Découvre les règles de placement sur le terrain au moment du service. Apprends à respecter les positions relatives de tes coéquipiers pour éviter de donner des points faciles.",
+      "objectif": "Éviter d'offrir un point gratuit à l'adversaire en respectant son placement au moment où le ballon est servi.",
+      "gestes": [
+        "placement",
+        "reception",
+        "regles"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": [
+        "Repère ton poste dans la rotation. Tu dois connaître tes deux voisins de ligne et le joueur situé en face de toi.",
+        "Vérifie l'axe avant-arrière. Ton pied doit rester plus loin de la ligne centrale que celui du joueur devant toi si tu es arrière.",
+        "Vérifie l'axe gauche-droite. Garde le bon ordre latéral par rapport aux pieds de tes voisins directs de droite et de gauche.",
+        "Fixe tes appuis au sol au moment précis de la frappe du serveur. Les pieds déterminent le respect du placement.",
+        "Déplace-toi dès la frappe du ballon. Une fois le service effectué, tout le monde peut bouger librement pour permuter."
+      ],
+      "pointsCles": [
+        "La position est jugée selon les pieds en contact avec le sol.",
+        "Le contrôle s'effectue au moment exact du contact entre la main et le ballon.",
+        "Seules les positions relatives entre voisins directs de ligne et de colonne comptent.",
+        "Dès l'impact du service, la permutation vers ton poste préférentiel est permise."
+      ],
+      "repereVisuel": "Regarde où sont posés les pieds de tes coéquipiers voisins juste avant la frappe du serveur.",
+      "aEviter": [
+        {
+          "faute": "Courir vers son poste spécialisé avant l'impact du serveur.",
+          "correction": "Attends bien la frappe de la balle avant de croiser avec ton coéquipier."
+        },
+        {
+          "faute": "Penser qu'il faut rester bloqué dans un carré imaginaire sur le terrain.",
+          "correction": "Adapte ton placement en te comparant uniquement à tes voisins directs."
+        },
+        {
+          "faute": "Dépasser son partenaire de ligne latéralement avant le service.",
+          "correction": "Garde toujours au moins une partie d'un pied du bon côté par rapport au pied de ton voisin."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-regles",
+          "originalId": "fivb-regles",
+          "titre": "FIVB, Règles officielles du volleyball 2025-2028",
+          "url": "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "2f265b76c4d60e976dc639a8f091a6b8af120813cded8e2714dbbe7b74e48454",
+      "retiree": false
+    },
+    {
+      "id": "f_1khga0pt7gaatw76",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "placement",
+      "titre": "Comprendre le système de jeu 4-2",
+      "resume": "Le système 4-2 réunit 4 attaquants et 2 passeurs placés en diagonale. C'est l'organisation idéale en loisir pour avoir toujours un passeur à l'avant sans faire de déplacements complexes.",
+      "objectif": "Savoir se placer en 4-2 pour clarifier le rôle de chacun et organiser l'attaque simplement.",
+      "gestes": [
+        "placement",
+        "passe",
+        "attaque"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "muscles": [],
+      "etapes": [
+        "Place les deux passeurs à l'opposé l'un de l'autre sur le terrain, en diagonale.",
+        "Place les quatre attaquants sur les positions restantes, eux aussi opposés en diagonale.",
+        "Identifie le passeur situé sur la ligne avant : c'est lui qui distribue le jeu sur cette rotation.",
+        "Laisse le passeur situé sur la ligne arrière se concentrer uniquement sur la défense et la réception.",
+        "À chaque rotation, le passeur qui monte à l'avant prend le relais de la passe pour les deux attaquants avant."
+      ],
+      "pointsCles": [
+        "Les deux passeurs sont toujours à l'opposé sur le terrain.",
+        "Le passeur avant distribue, le passeur arrière défend.",
+        "Il y a toujours deux attaquants disponibles au filet."
+      ],
+      "repereVisuel": "Repère le passeur situé à l'opposé de toi sur le terrain pour vérifier le placement.",
+      "aEviter": [
+        {
+          "faute": "Faire courir le passeur arrière vers l'avant pour faire la passe.",
+          "correction": "En 4-2 simple, c'est uniquement le passeur déjà placé sur la ligne avant qui distribue."
+        },
+        {
+          "faute": "Placer les deux passeurs l'un à côté de l'autre au départ du match.",
+          "correction": "Place toujours les deux passeurs en diagonale inversée pour garder un passeur devant à chaque rotation."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "0ead1a93cb39f7cef161ef826e424f23c3352dd2a642ac7c6bc872478b9ee6c1",
+      "retiree": false
+    },
+    {
+      "id": "f_3mv2hz23w0hgag8n",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "placement",
+      "titre": "Comprendre le système tactique 5-1",
+      "resume": "Le système 5-1 utilise un seul passeur sur le terrain pour les six rotations. Découvre comment s'organisent l'attaque, les positions avant et arrière, ainsi que la pénétration du passeur.",
+      "objectif": "Comprendre l'organisation globale de l'équipe en 5-1 pour savoir où te placer et optimiser les options d'attaque sur le terrain.",
+      "gestes": [
+        "placement",
+        "deplacements",
+        "passe"
+      ],
+      "postes": [],
+      "niveau": "intermediaire",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": [
+        "Un seul passeur : l'équipe joue avec un passeur unique et cinq attaquants répartis sur le terrain.",
+        "Passeur à l'avant : le passeur est en zone 2, 3 ou 4 et l'équipe dispose de deux attaquants sur la ligne avant.",
+        "Passeur à l'arrière : le passeur est en zone 1, 6 ou 5, ce qui libère trois attaquants sur la ligne avant.",
+        "La pénétration : dès le service adverse, le passeur arrière se déplace rapidement vers le filet entre la zone 2 et la zone 3.",
+        "Le rôle du pointu : le joueur opposé au passeur attaque sur la ligne avant puis depuis la zone arrière."
+      ],
+      "pointsCles": [
+        "Le passeur distribue toujours le jeu, quelle que soit sa position de départ.",
+        "La pénétration du passeur arrière permet de garder trois attaquants au filet.",
+        "Chaque joueur doit respecter ses voisins de rotation avant la frappe du service."
+      ],
+      "repereVisuel": "Observe la position du passeur au service adverse pour savoir combien d'attaquants sont disponibles au filet.",
+      "aEviter": [
+        {
+          "faute": "Partir en pénétration avant le contact de la main du serveur adverse.",
+          "correction": "Attends le coup de sifflet et la frappe du service pour vous déplacer sans faire de faute de position."
+        },
+        {
+          "faute": "Confondre le rôle du passeur et du pointu lorsqu'ils sont sur la même ligne.",
+          "correction": "Repère le maillot ou la position de ton passeur avant chaque début de point."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "68917244c41a03b4a44fd6d0d4f44d11c570e3f1a56dac54e8ecdbc1a2a0eea9",
+      "retiree": false
+    },
+    {
+      "id": "f_xb4krm10c800zd0y",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "placement",
+      "titre": "La réception de service à cinq en W",
+      "resume": "Découvre l'organisation tactique en W pour réceptionner le service à cinq joueurs. Apprends à placer chaque joueur et à libérer le passeur au filet.",
+      "objectif": "Cette formation permet de couvrir efficacement tout le terrain en loisir pour offrir une passe propre au passeur.",
+      "gestes": [
+        "reception",
+        "placement"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 5,
+        "max": 6
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "muscles": [],
+      "etapes": [
+        "Le passeur se place près du filet en zone 3. Il ne prend pas le service et prépare la passe.",
+        "Les deux joueurs avant en zone 4 et zone 2 reculent légèrement pour former la ligne haute du W.",
+        "Les trois joueurs arrière en zone 5, zone 6 et zone 1 s'écartent pour former la ligne basse du W.",
+        "Chaque récepteur reste fléchi sur ses jambes et s'oriente vers la zone 3 du passeur.",
+        "Au moment du service, le joueur visé s'ajuste pour faire une manchette vers le passeur."
+      ],
+      "pointsCles": [
+        "La forme en W répartit équitablement l'espace entre les cinq récepteurs.",
+        "Le passeur reste disponible au filet sans intervenir sur le service.",
+        "L'orientation des épaules vers la zone 3 facilite l'envoi de la manchette."
+      ],
+      "repereVisuel": "Vu du dessus, le placement des cinq récepteurs forme la lettre W sur le terrain.",
+      "aEviter": [
+        {
+          "faute": "Le passeur essaie de prendre un service court devant lui.",
+          "correction": "Le passeur doit laisser le ballon aux récepteurs avant et rester concentré au filet."
+        },
+        {
+          "faute": "Les joueurs avant restent collés au filet.",
+          "correction": "Ils doivent reculer de deux pas pour couvrir les ballons placés derrière eux."
+        },
+        {
+          "faute": "Hésiter sur les ballons qui arrivent entre deux récepteurs.",
+          "correction": "Le joueur le mieux placé doit annoncer clairement son intervention à voix haute."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "a919b2ce8626ab3778efe76c4dd89322cf895fc5c90c90a1e896d566f6afb1b3",
+      "retiree": false
+    },
+    {
+      "id": "f_2hp7j0v4cc236g8j",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "placement",
+      "titre": "Couvrir son attaquant au volley",
+      "resume": "Découvre comment placer ton équipe autour de l'attaquant pour récupérer le ballon s'il touche le contre adverse. Une bonne couverture offre une seconde chance d'attaquer.",
+      "objectif": "Conserver le ballon et réattaquer après un contre adverse.",
+      "gestes": [
+        "attaque",
+        "placement",
+        "defense"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": [
+        "Rapproche-toi de ton coéquipier dès que la passe est envoyée vers lui.",
+        "Forme un demi-cercle autour de l'attaquant avec le reste de l'équipe.",
+        "Place des joueurs près du filet pour récupérer les ballons contrés qui tombent juste derrière le contre.",
+        "Garde au moins un joueur plus loin en fond de terrain pour les ballons contrés avec puissance.",
+        "Baisse ton centre de gravité et reste prêt à faire une manchette rapide si le ballon revient."
+      ],
+      "pointsCles": [
+        "Anticipe le déplacement dès le départ de la passe.",
+        "Reste fléchi sur tes jambes pour réagir vite.",
+        "Organise la couverture en deux lignes : une proche et une éloignée."
+      ],
+      "repereVisuel": "Tu dois voir ton attaquant sauter et garder le contre adverse dans ton champ de vision.",
+      "aEviter": [
+        {
+          "faute": "Regarder l'attaque sans bouger en restant sur sa position de départ.",
+          "correction": "Déplace-toi vers la zone d'attaque dès que la passe est ajustée."
+        },
+        {
+          "faute": "Rester jambes tendues pendant le smash du coéquipier.",
+          "correction": "Fléchis les genoux et garde les bras prêts à intervenir."
+        },
+        {
+          "faute": "Se regrouper tous au même endroit au bord du terrain.",
+          "correction": "Répartis les rôles entre la zone proche du filet et le fond de terrain."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "c04dbfcee6f2295e2f5a685b36f70e41010f570f0b8ec7a743db41c3054e6372",
+      "retiree": false
+    },
+    {
+      "id": "f_09ae6bv3kyn2112b",
+      "alias": [],
+      "type": "exercice",
+      "domaine": "renfo",
+      "titre": "Squat au poids du corps pour l'impulsion",
+      "resume": "Le squat au poids du corps renforce tes cuisses et tes fessiers. Cet exercice améliore ton impulsion lors des sauts et ta stabilité en posture basse.",
+      "objectif": "Renforcer la chaîne musculaire des jambes pour sauter plus haut au contre comme à l'attaque et maintenir une position basse stable en défense.",
+      "gestes": [
+        "physique",
+        "attaque",
+        "contre",
+        "defense"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur",
+        "plage"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "dosage": {
+        "series": 3,
+        "repetitions": "12 à 15",
+        "repos": "45 s à 1 min"
+      },
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "ischio-jambiers"
+      ],
+      "etapes": [
+        "Pousse tes pieds à la largeur de tes épaules, avec les pointes légèrement ouvertes.",
+        "Garde le buste droit, la poitrine sortie et place tes bras croisés ou devant toi.",
+        "Engage le mouvement en poussant les fesses vers l'arrière et en fléchissant les genoux.",
+        "Descends en gardant les cuisses parallèles au sol et en poussant tes genoux vers l'extérieur.",
+        "Pousse fort sur tes talons pour remonter en position debout sans bloquer brutalement tes genoux."
+      ],
+      "pointsCles": [
+        "Garde le dos droit et le regard vers l'avant durant tout le mouvement.",
+        "Aligne tes genoux avec la pointe de tes pieds.",
+        "Pousse dans toute la surface de ton pied en insistant sur les talons."
+      ],
+      "repereVisuel": "Tes genoux restent toujours écartés et alignés avec tes pieds sans jamais rentrer vers l'intérieur.",
+      "aEviter": [
+        {
+          "faute": "Laisser les genoux rentrer vers l'intérieur durant la descente.",
+          "correction": "Pousse activement tes genoux vers l'extérieur dans l'axe de tes pieds."
+        },
+        {
+          "faute": "Décoller les talons du sol en fléchissant les jambes.",
+          "correction": "Garde les pieds bien à plat par terre et pousse avec tes talons."
+        },
+        {
+          "faute": "Arrondir le bas du dos lors de la descente.",
+          "correction": "Garde la poitrine haute et le gainage abdominal bien serré."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Squat sur chaise : descends jusqu'à effleurer une chaise avant de remonter."
+        ],
+        "plusDur": [
+          "Squat sauté : ajoute un saut vertical explosif à la remontée pour travailler la puissance d'impulsion."
+        ]
+      },
+      "precautions": [
+        "Échauffe tes chevilles et tes genoux avant l'exercice.",
+        "Si tu ressens une gêne aux genoux, réduis la profondeur de ta flexion."
+      ],
+      "medias": [
+        {
+          "kind": "image",
+          "url": "base/medias/f_09ae6bv3kyn2112b-0.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        },
+        {
+          "kind": "image",
+          "url": "base/medias/f_09ae6bv3kyn2112b-1.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        }
+      ],
+      "sources": [
+        {
+          "id": "free-exercise-db",
+          "originalId": "Bodyweight_Squat",
+          "titre": "Bodyweight Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Squat.json",
+          "licence": "Unlicense (domaine public)",
+          "attribution": "Free Exercise DB (yuhonas), domaine public"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "9b1d4bc8bf65b6f2cc76ee755446978624419a4d748227617d3ea93e7124aa6c",
+      "retiree": false
+    },
+    {
+      "id": "f_ggkeabkxs3jkqv5t",
+      "alias": [
+        "f_tk3ha7ytexgydc67"
+      ],
+      "type": "exercice",
+      "domaine": "renfo",
+      "titre": "Fentes marchées au poids du corps",
+      "resume": "Les fentes marchées renforcent les cuisses et les fessiers en déplacement. Cet exercice améliore la puissance de tes sauts et ta stabilité en réception basse.",
+      "objectif": "Renforcer le bas du corps pour sauter plus haut au contre et stabiliser tes appuis en réception.",
+      "gestes": [
+        "physique",
+        "deplacements",
+        "prevention"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "dosage": {
+        "series": 3,
+        "repetitions": "10 à 12 par jambe",
+        "repos": "60 s"
+      },
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "ischio-jambiers",
+        "mollets"
+      ],
+      "etapes": [
+        "Tiens-toi debout, pieds écartés à la largeur des épaules, mains sur les hanches.",
+        "Fais un grand pas vers l'avant avec la jambe droite et descends le bassin verticalement.",
+        "Descends jusqu'à ce que ton genou arrière frôle le sol, en gardant le buste bien droit.",
+        "Pousse sur le talon du pied avant pour remonter en ramenant la jambe arrière vers l'avant.",
+        "Enchaîne directement avec une fente sur la jambe gauche en maintenant un rythme contrôlé."
+      ],
+      "pointsCles": [
+        "Garde le buste bien droit pendant tout le déplacement.",
+        "Aligne le genou avant avec la cheville sans le laisser partir vers l'intérieur.",
+        "Pousse fort sur le talon avant pour remonter."
+      ],
+      "repereVisuel": "Ton genou avant reste au-dessus de ta cheville pendant que ton genou arrière frôle le sol.",
+      "aEviter": [
+        {
+          "faute": "Laisser le genou avant rentrer vers l'intérieur à la descente.",
+          "correction": "Pousse le genou vers l'extérieur pour le maintenir aligné avec les orteils."
+        },
+        {
+          "faute": "Se pencher en avant avec le buste pendant le pas.",
+          "correction": "Reste droit et garde tes épaules au-dessus de tes hanches."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Effectue des fentes statiques sur place sans avancer pour simplifier l'équilibre."
+        ],
+        "plusDur": [
+          "Ajoute de la charge en tenant un haltère dans chaque main pendant tes déplacements."
+        ]
+      },
+      "precautions": [
+        "En cas de gêne au genou, réduis l'amplitude de descente."
+      ],
+      "medias": [
+        {
+          "kind": "image",
+          "url": "base/medias/f_ggkeabkxs3jkqv5t-0.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        },
+        {
+          "kind": "image",
+          "url": "base/medias/f_ggkeabkxs3jkqv5t-1.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        }
+      ],
+      "sources": [
+        {
+          "id": "free-exercise-db",
+          "originalId": "Bodyweight_Walking_Lunge",
+          "titre": "Bodyweight Walking Lunge",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json",
+          "licence": "Unlicense (domaine public)",
+          "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "1460",
+          "titre": "walking lunge",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "462719590db0a4ceb37cb3989b2d7eb7f2ee23f8bcc3c67e4f38c3f9ee75890a",
+      "retiree": false
+    }
+  ],
+  "revue": {
+    "f_aydn9bnpnqtxsdh4": {
+      "avertissements": [],
+      "ajouts": [
+        "J'ai ajouté le conseil de garder les pieds plus larges que les épaules pour assurer une bonne stabilité de base."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_66q6chjq0cj529f1": {
+      "avertissements": [],
+      "ajouts": [
+        "Conseil d'échauffer les poignets et doigts ajouté pour la prévention des blessures courantes.",
+        "Précision sur la poussée combinée des jambes et des bras issue des bases de préparation physique."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_jv7ejg4p4vyx8cqh": {
+      "avertissements": [],
+      "ajouts": [
+        "L'utilisation du bas de la paume ou du poing fermée pour offrir une surface rigide à la frappe est une technique courante en initiation."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_tdz7zxrtxv0hhdc4": {
+      "avertissements": [],
+      "ajouts": [
+        "J'ai précisé de frapper avec le bas de la paume pour garantir un contact dur et central.",
+        "J'ai ajouté le repère visuel de la valve fixe pour aider le joueur à vérifier la trajectoire flottante."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_whbb1r0zra9ch247": {
+      "avertissements": [],
+      "ajouts": [
+        "Précision sur le blocage d'élan à deux pieds et le rythme d'accélération final issus de la pédagogie standard du volley-ball."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_s5rh5hed6hp1s69k": {
+      "avertissements": [],
+      "ajouts": [
+        "L'amorti du saut par la flexion des genoux à la retombée est un ajout classique de prévention des blessures."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_n7p2pecevsqvwgeb": {
+      "avertissements": [],
+      "ajouts": [
+        "Orientation du plateau de manchette vers le passeur ajoutée pour clarifier l'objectif tactique en match.",
+        "L'utilisation des jambes pour amortir la puissance de l'attaque a été précisée pour sécuriser le geste."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_j0k9g58gc2zhc1bf": {
+      "avertissements": [],
+      "ajouts": [
+        "L'alternance stricte entre manchette et passe haute a été précisée pour structurer la progression d'un joueur débutant."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_x14fa4pj7nx5skr2": {
+      "avertissements": [],
+      "ajouts": [
+        "Rappel de vérification de l'espace de jeu pour éviter les blessures aux chevilles."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_1gfnssa3a46jceqm": {
+      "avertissements": [],
+      "ajouts": [
+        "L'orientation des épaules vers la cible est une consigne classique de préparation physique et technique en volley.",
+        "La rotation régulière des rôles permet d'entretenir un rythme dynamique durant la séance."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_y878fckcnwztpdq0": {
+      "avertissements": [
+        "Mot à remplacer : « Rep » (attendu : répétitions)."
+      ],
+      "ajouts": [
+        "Clarification synthétique de l'organisation générale des rôles pour faciliter la lecture théorique sur téléphone."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_zdy993ea9e7ddfhf": {
+      "avertissements": [
+        "11 mots identiques à « FIVB, Règles officielles du volleyball 2025-2028 » : vérifier la reformulation."
+      ],
+      "ajouts": [
+        "Le conseil de vérifier du regard le placement par rapport aux partenaires directs a été ajouté pour aider la prise de repère sur le terrain."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_zhw7jd76p51018gt": {
+      "avertissements": [
+        "Mot à remplacer : « Rep » (attendu : répétitions)."
+      ],
+      "ajouts": [
+        "La précision sur le rôle de repère des pieds pour la permutation tactique complète la règle officielle du service."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_1khga0pt7gaatw76": {
+      "avertissements": [
+        "Mot à remplacer : « Rep » (attendu : répétitions)."
+      ],
+      "ajouts": [
+        "Précision sur la simplicité d'exécution en jeu loisir sans pénétration du passeur arrière."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_3mv2hz23w0hgag8n": {
+      "avertissements": [
+        "Mot à remplacer : « Rep » (attendu : répétitions)."
+      ],
+      "ajouts": [
+        "Précision sur la cible habituelle de pénétration du passeur entre les zones 2 et 3.",
+        "Explication du rôle d'attaque arrière pour le pointu."
+      ],
+      "doutes": [
+        "Le document mentionne la cible de passe préférentiellement au centre en zone 3, alors que le standard moderne oriente la cible entre la zone 2 et la zone 3."
+      ],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_xb4krm10c800zd0y": {
+      "avertissements": [],
+      "ajouts": [
+        "Précision sur la numérotation des zones 1 à 6 pour situer les joueurs sur le terrain.",
+        "Consigne d'annonce vocale pour gérer l'interaction entre deux récepteurs voisins."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_2hp7j0v4cc236g8j": {
+      "avertissements": [],
+      "ajouts": [
+        "La notion d'organisation en deux lignes de couverture (proche et éloignée) est ajoutée pour clarifier la répartition spatiale."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_09ae6bv3kyn2112b": {
+      "avertissements": [],
+      "ajouts": [
+        "Précision de l'intérêt volley (impulsion au contre/attaque et posture basse en défense).",
+        "Proposition d'un dosage d'entraînement adapté au niveau débutant loisir.",
+        "Ajout des variantes avec chaise et squat sauté."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_ggkeabkxs3jkqv5t": {
+      "avertissements": [],
+      "ajouts": [
+        "Le lien avec la stabilité en réception et la puissance du contre a été ajouté pour le contexte du volley-ball."
+      ],
+      "doutes": [],
+      "fusion": [
+        "walking lunge (exercises-dataset)"
+      ],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    }
+  }
+}
