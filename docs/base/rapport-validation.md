@@ -1,48 +1,48 @@
 # Rapport du lot « validation »
 
-- Généré le : 2026-12-18T10:01:52.665Z
+- Généré le : 2026-12-19T09:46:13.367Z
 - Modèle : gemini-3.5-flash
 - Consignes : version 1 (scripts/base/consignes.ts)
-- 19 fiches dans le pack (19 générées, 29 reportées). Arrêt avant la fin : Quota gratuit atteint : Quota gratuit atteint pour le moment. (You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h)
+- 33 fiches dans le pack (14 générées, 19 inchangées, 1 refusée, 14 reportées). Arrêt avant la fin : Quota gratuit atteint : Quota gratuit atteint pour le moment. (You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h)
 
 ## Fiches
 
 | Domaine | Fiche | Statut | Sources | À vérifier |
 | --- | --- | --- | --- | --- |
-| Technique avec ballon | Réussir sa manchette : posture et plateau | générée | fivb-manuel, wikipedia-fr | 1 |
-| Technique avec ballon | Réussir la passe haute à deux mains | générée | fivb-manuel, wikipedia-fr | 2 |
-| Technique avec ballon | Réussir son service par en dessous | générée | fivb-manuel, fivb-regles | 1 |
-| Technique avec ballon | Service flottant par-dessus l'épaule | générée | fivb-manuel, wikipedia-fr | 2 |
-| Technique avec ballon | Réussir son élan d'attaque et sa frappe | générée | fivb-manuel, wikipedia-fr | 1 |
-| Technique avec ballon | Réussir son contre au volley-ball | générée | fivb-manuel, fivb-regles | 1 |
-| Technique avec ballon | Réussir sa défense basse sur attaque | générée | fivb-manuel | 2 |
-| Technique avec ballon | Alternance manchette et passe haute au mur | générée | fivb-manuel, mobilesport | 1 |
-| Technique avec ballon | Échange à deux par-dessus le filet | générée | mobilesport, fivb-manuel | 1 |
-| Technique avec ballon | Réception en trio vers zone passeur | générée | fivb-manuel, mobilesport | 2 |
-| Placement et tactique | Les cinq postes du volley ball expliqués | générée | wikipedia-fr, fivb-manuel | 2 |
-| Placement et tactique | Les positions 1 à 6 et la rotation | générée | fivb-regles, wikipedia-fr | 2 |
-| Placement et tactique | Comprendre la faute de position au service | générée | fivb-regles | 2 |
-| Placement et tactique | Comprendre le système de jeu 4-2 | générée | fivb-manuel | 2 |
-| Placement et tactique | Comprendre le système tactique 5-1 | générée | fivb-manuel | 4 |
-| Placement et tactique | La réception de service à cinq en W | générée | fivb-manuel | 2 |
-| Placement et tactique | Couvrir son attaquant au volley | générée | fivb-manuel | 1 |
-| Renforcement musculaire | Squat au poids du corps pour l'impulsion | générée | free-exercise-db | 3 |
-| Renforcement musculaire | Fentes marchées au poids du corps | générée | free-exercise-db, exercises-dataset | 1 |
-| Renforcement musculaire | Pushups | reportée |  |  |
-| Renforcement musculaire | Plank | reportée |  |  |
-| Renforcement musculaire | Single_Leg_Glute_Bridge | reportée |  |  |
-| Renforcement musculaire | Dead_Bug | reportée |  |  |
-| Renforcement musculaire | Superman | reportée |  |  |
-| Renforcement musculaire | Face_Pull | reportée |  |  |
-| Renforcement musculaire | Band_Pull_Apart | reportée |  |  |
-| Renforcement musculaire | Calf_Raises_-_With_Bands | reportée |  |  |
-| Détente, appuis, vitesse | Front_Box_Jump | reportée |  |  |
-| Détente, appuis, vitesse | Freehand_Jump_Squat | reportée |  |  |
-| Détente, appuis, vitesse | Lateral_Bound | reportée |  |  |
-| Détente, appuis, vitesse | Split_Jump | reportée |  |  |
-| Détente, appuis, vitesse | Knee_Tuck_Jump | reportée |  |  |
-| Détente, appuis, vitesse | Lateral_Cone_Hops | reportée |  |  |
-| Détente, appuis, vitesse | 3361 | reportée |  |  |
+| Technique avec ballon | Réussir sa manchette : posture et plateau | inchangée | fivb-manuel, wikipedia-fr | 1 |
+| Technique avec ballon | Réussir la passe haute à deux mains | inchangée | fivb-manuel, wikipedia-fr | 2 |
+| Technique avec ballon | Réussir son service par en dessous | inchangée | fivb-manuel, fivb-regles | 1 |
+| Technique avec ballon | Service flottant par-dessus l'épaule | inchangée | fivb-manuel, wikipedia-fr | 2 |
+| Technique avec ballon | Réussir son élan d'attaque et sa frappe | inchangée | fivb-manuel, wikipedia-fr | 1 |
+| Technique avec ballon | Réussir son contre au volley-ball | inchangée | fivb-manuel, fivb-regles | 1 |
+| Technique avec ballon | Réussir sa défense basse sur attaque | inchangée | fivb-manuel | 2 |
+| Technique avec ballon | Alternance manchette et passe haute au mur | inchangée | fivb-manuel, mobilesport | 1 |
+| Technique avec ballon | Échange à deux par-dessus le filet | inchangée | mobilesport, fivb-manuel | 1 |
+| Technique avec ballon | Réception en trio vers zone passeur | inchangée | fivb-manuel, mobilesport | 2 |
+| Placement et tactique | Les cinq postes du volley ball expliqués | inchangée | wikipedia-fr, fivb-manuel | 2 |
+| Placement et tactique | Les positions 1 à 6 et la rotation | inchangée | fivb-regles, wikipedia-fr | 2 |
+| Placement et tactique | Comprendre la faute de position au service | inchangée | fivb-regles | 2 |
+| Placement et tactique | Comprendre le système de jeu 4-2 | inchangée | fivb-manuel | 2 |
+| Placement et tactique | Comprendre le système tactique 5-1 | inchangée | fivb-manuel | 4 |
+| Placement et tactique | La réception de service à cinq en W | inchangée | fivb-manuel | 2 |
+| Placement et tactique | Couvrir son attaquant au volley | inchangée | fivb-manuel | 1 |
+| Renforcement musculaire | Squat au poids du corps pour l'impulsion | inchangée | free-exercise-db | 3 |
+| Renforcement musculaire | Fentes marchées au poids du corps | inchangée | free-exercise-db, exercises-dataset | 1 |
+| Renforcement musculaire | Pompes au sol pour le volley | générée | free-exercise-db, exercises-dataset | 1 |
+| Renforcement musculaire | Plank : gainage ventral du volleyeur | générée | free-exercise-db | 2 |
+| Renforcement musculaire | Pont fessier sur une jambe | générée | free-exercise-db | 1 |
+| Renforcement musculaire | Le Dead bug pour le gainage | générée | free-exercise-db, exercises-dataset | 1 |
+| Renforcement musculaire | Exercice du Superman pour le dos | générée | free-exercise-db | 1 |
+| Renforcement musculaire | Face_Pull | refusée |  |  |
+| Renforcement musculaire | Band pull-apart (écarté à l'élastique) | générée | free-exercise-db | 2 |
+| Renforcement musculaire | Extensions des mollets avec élastique | générée | free-exercise-db | 1 |
+| Détente, appuis, vitesse | Box jump de face pour la détente | générée | free-exercise-db | 2 |
+| Détente, appuis, vitesse | Jump squat au poids du corps | générée | free-exercise-db, exercises-dataset | 2 |
+| Détente, appuis, vitesse | Bond latéral pour les déplacements au contre | générée | free-exercise-db | 1 |
+| Détente, appuis, vitesse | Split jump : fentes sautées d'explosivité | générée | free-exercise-db | 2 |
+| Détente, appuis, vitesse | Saut groupé genoux poitrine | générée | free-exercise-db | 1 |
+| Détente, appuis, vitesse | Sauts latéraux au-dessus de plots | générée | free-exercise-db | 1 |
+| Détente, appuis, vitesse | Skater hops : sauts de patineur latéraux | générée | exercises-dataset | 1 |
 | Mobilité, prévention, récup | Balance_Board | reportée |  |  |
 | Mobilité, prévention, récup | External_Rotation_with_Band | reportée |  |  |
 | Mobilité, prévention, récup | Hamstring_Stretch | reportée |  |  |
@@ -58,12 +58,18 @@
 | Mental et règles | mental/apres-une-erreur | reportée |  |  |
 | Mental et règles | mental/communication | reportée |  |  |
 
+## Refusées ou impossibles
+
+### Face_Pull
+
+- L’IA a mis trop de temps à répondre.
+
 ## Dédoublonnage
 
 - Fentes marchées au poids du corps : fusionnée avec walking lunge (exercises-dataset)
-- Pushups : fusionnée avec push-up (exercises-dataset)
-- Dead_Bug : fusionnée avec dead bug (exercises-dataset)
-- Freehand_Jump_Squat : fusionnée avec jump squat (exercises-dataset)
+- Pompes au sol pour le volley : fusionnée avec push-up (exercises-dataset)
+- Le Dead bug pour le gainage : fusionnée avec dead bug (exercises-dataset)
+- Jump squat au poids du corps : fusionnée avec jump squat (exercises-dataset)
 - Balance_Board : fusionnée avec balance board (exercises-dataset)
 - Hamstring_Stretch : fusionnée avec hamstring stretch (exercises-dataset)
 - Calf_Stretch_Hands_Against_Wall : fusionnée avec calf stretch with hands against wall (exercises-dataset)
@@ -159,3 +165,64 @@
 ### Fentes marchées au poids du corps
 
 - Ajout hors source : Le lien avec la stabilité en réception et la puissance du contre a été ajouté pour le contexte du volley-ball.
+
+### Pompes au sol pour le volley
+
+- Ajout hors source : Position des coudes à 45 degrés et adaptation sur les poings ajoutées pour la protection des articulations.
+
+### Plank : gainage ventral du volleyeur
+
+- Ajout hors source : Explication du transfert de force spécifique au smash et à la réception au volley-ball.
+- Ajout hors source : Mise en garde contre les douleurs lombaires et précision du placement du bassin.
+
+### Pont fessier sur une jambe
+
+- Ajout hors source : Ajout du lien explicite entre la force unilatérale du fessier et l'appel de saut au volley-ball.
+
+### Le Dead bug pour le gainage
+
+- Ajout hors source : J'ai ajouté l'utilisation d'un tapis de sol pour préserver le confort du dos.
+
+### Exercice du Superman pour le dos
+
+- Ajout hors source : L'explication du transfert sur le terrain pour le smash et la réception a été ajoutée pour guider le joueur.
+
+### Band pull-apart (écarté à l'élastique)
+
+- Ajout hors source : J'ai ajouté le verrouillage du tronc par le gainage pour éviter de compenser avec le bas du dos.
+- Ajout hors source : J'ai appliqué les bénéfices du renforcement aux frappes d'attaque et de service au volley-ball.
+
+### Extensions des mollets avec élastique
+
+- Ajout hors source : Application directe de l'exercice à l'impulsion du saut au contre et au smash sur le terrain.
+
+### Box jump de face pour la détente
+
+- Doute sur la source : Le document mentionne la possibilité de sauter en arrière pour redescendre, mais cela génère un impact articulaire inutile qu'il vaut mieux éviter.
+- Ajout hors source : Recommandation de réglage de la distance par rapport à la box et rappels de sécurité sur l'échauffement préalable.
+
+### Jump squat au poids du corps
+
+- Doute sur la source : Le premier document suggère de croiser les bras sur la poitrine alors que le second propose de balancer les bras, ce qui est plus naturel pour la détente au volley.
+- Ajout hors source : Consigne d'amorti progressif ajoutée pour la prévention des blessures articulaires au volley-ball.
+
+### Bond latéral pour les déplacements au contre
+
+- Ajout hors source : Explication de l'alignement du genou à l'atterrissage pour prévenir les blessures en situation de jeu.
+
+### Split jump : fentes sautées d'explosivité
+
+- Ajout hors source : Adaptation du dosage et des repos pour un joueur loisir en indoor.
+- Ajout hors source : Lien direct entre l'exercice et la hauteur de saut au contre et à l'attaque.
+
+### Saut groupé genoux poitrine
+
+- Ajout hors source : Ajustement du dosage avec des séries courtes pour préserver la qualité de saut d'un débutant.
+
+### Sauts latéraux au-dessus de plots
+
+- Ajout hors source : J'ai ajouté une distance indicative de 50 cm à 1 mètre entre les plots pour donner un repère d'installation précis.
+
+### Skater hops : sauts de patineur latéraux
+
+- Ajout hors source : Ajout des consignes d'alignement du genou et d'amorti sur l'avant du pied pour la sécurité des articulations au volley.
