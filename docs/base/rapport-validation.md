@@ -1,9 +1,9 @@
 # Rapport du lot « validation »
 
-- Généré le : 2026-12-19T09:46:13.367Z
+- Généré le : 2026-12-20T09:41:37.444Z
 - Modèle : gemini-3.5-flash
 - Consignes : version 1 (scripts/base/consignes.ts)
-- 33 fiches dans le pack (14 générées, 19 inchangées, 1 refusée, 14 reportées). Arrêt avant la fin : Quota gratuit atteint : Quota gratuit atteint pour le moment. (You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h)
+- 47 fiches dans le pack (14 générées, 33 inchangées, 1 refusée).
 
 ## Fiches
 
@@ -28,41 +28,41 @@
 | Placement et tactique | Couvrir son attaquant au volley | inchangée | fivb-manuel | 1 |
 | Renforcement musculaire | Squat au poids du corps pour l'impulsion | inchangée | free-exercise-db | 3 |
 | Renforcement musculaire | Fentes marchées au poids du corps | inchangée | free-exercise-db, exercises-dataset | 1 |
-| Renforcement musculaire | Pompes au sol pour le volley | générée | free-exercise-db, exercises-dataset | 1 |
-| Renforcement musculaire | Plank : gainage ventral du volleyeur | générée | free-exercise-db | 2 |
-| Renforcement musculaire | Pont fessier sur une jambe | générée | free-exercise-db | 1 |
-| Renforcement musculaire | Le Dead bug pour le gainage | générée | free-exercise-db, exercises-dataset | 1 |
-| Renforcement musculaire | Exercice du Superman pour le dos | générée | free-exercise-db | 1 |
-| Renforcement musculaire | Face_Pull | refusée |  |  |
-| Renforcement musculaire | Band pull-apart (écarté à l'élastique) | générée | free-exercise-db | 2 |
-| Renforcement musculaire | Extensions des mollets avec élastique | générée | free-exercise-db | 1 |
-| Détente, appuis, vitesse | Box jump de face pour la détente | générée | free-exercise-db | 2 |
-| Détente, appuis, vitesse | Jump squat au poids du corps | générée | free-exercise-db, exercises-dataset | 2 |
-| Détente, appuis, vitesse | Bond latéral pour les déplacements au contre | générée | free-exercise-db | 1 |
-| Détente, appuis, vitesse | Split jump : fentes sautées d'explosivité | générée | free-exercise-db | 2 |
-| Détente, appuis, vitesse | Saut groupé genoux poitrine | générée | free-exercise-db | 1 |
-| Détente, appuis, vitesse | Sauts latéraux au-dessus de plots | générée | free-exercise-db | 1 |
-| Détente, appuis, vitesse | Skater hops : sauts de patineur latéraux | générée | exercises-dataset | 1 |
-| Mobilité, prévention, récup | Balance_Board | reportée |  |  |
-| Mobilité, prévention, récup | External_Rotation_with_Band | reportée |  |  |
-| Mobilité, prévention, récup | Hamstring_Stretch | reportée |  |  |
-| Mobilité, prévention, récup | Calf_Stretch_Hands_Against_Wall | reportée |  |  |
-| Mobilité, prévention, récup | 3021 | reportée |  |  |
-| Mobilité, prévention, récup | prevention/echauffement-volleyveilig | reportée |  |  |
-| Mobilité, prévention, récup | prevention/genou-sauteur | reportée |  |  |
-| Mobilité, prévention, récup | prevention/cheville | reportée |  |  |
-| Mental et règles | regles/bases | reportée |  |  |
-| Mental et règles | regles/libero | reportée |  |  |
-| Mental et règles | regles/filet | reportée |  |  |
-| Mental et règles | mental/routine-service | reportée |  |  |
-| Mental et règles | mental/apres-une-erreur | reportée |  |  |
-| Mental et règles | mental/communication | reportée |  |  |
+| Renforcement musculaire | Pompes au sol pour le volley | inchangée | free-exercise-db, exercises-dataset | 1 |
+| Renforcement musculaire | Plank : gainage ventral du volleyeur | inchangée | free-exercise-db | 2 |
+| Renforcement musculaire | Pont fessier sur une jambe | inchangée | free-exercise-db | 1 |
+| Renforcement musculaire | Le Dead bug pour le gainage | inchangée | free-exercise-db, exercises-dataset | 1 |
+| Renforcement musculaire | Exercice du Superman pour le dos | inchangée | free-exercise-db | 1 |
+| Renforcement musculaire | Face pull à la poulie ou à l'élastique | générée | free-exercise-db | 2 |
+| Renforcement musculaire | Band pull-apart (écarté à l'élastique) | inchangée | free-exercise-db | 2 |
+| Renforcement musculaire | Extensions des mollets avec élastique | inchangée | free-exercise-db | 1 |
+| Détente, appuis, vitesse | Box jump de face pour la détente | inchangée | free-exercise-db | 2 |
+| Détente, appuis, vitesse | Jump squat au poids du corps | inchangée | free-exercise-db, exercises-dataset | 2 |
+| Détente, appuis, vitesse | Bond latéral pour les déplacements au contre | inchangée | free-exercise-db | 1 |
+| Détente, appuis, vitesse | Split jump : fentes sautées d'explosivité | inchangée | free-exercise-db | 2 |
+| Détente, appuis, vitesse | Saut groupé genoux poitrine | inchangée | free-exercise-db | 1 |
+| Détente, appuis, vitesse | Sauts latéraux au-dessus de plots | inchangée | free-exercise-db | 1 |
+| Détente, appuis, vitesse | Skater hops : sauts de patineur latéraux | inchangée | exercises-dataset | 1 |
+| Mobilité, prévention, récup | Proprioception et équilibre sur planche d'équilibre | générée | free-exercise-db, exercises-dataset | 1 |
+| Mobilité, prévention, récup | Rotation externe de l'épaule à l'élastique | générée | free-exercise-db, volleyveilig | 1 |
+| Mobilité, prévention, récup | Étirement des ischio-jambiers pour le volley | générée | free-exercise-db, exercises-dataset | 1 |
+| Mobilité, prévention, récup | Étirement des mollets face au mur | générée | free-exercise-db, exercises-dataset | 1 |
+| Mobilité, prévention, récup | Pompes scapulaires : renforcer et stabiliser l'épaule | générée | exercises-dataset | 3 |
+| Mobilité, prévention, récup | prevention/echauffement-volleyveilig | refusée |  |  |
+| Mobilité, prévention, récup | Protéger ses genoux face aux sauts | générée | fivb-manuel, volleyveilig | 1 |
+| Mobilité, prévention, récup | Protéger ses chevilles au filet et éviter la récidive | générée | fivb-manuel, volleyveilig | 1 |
+| Mental et règles | Comprendre les règles de base du volley | générée | fivb-regles | 1 |
+| Mental et règles | Tout comprendre sur le rôle du libéro | générée | fivb-regles, wikipedia-fr | 1 |
+| Mental et règles | Fautes au filet et sous le filet | générée | fivb-regles | 1 |
+| Mental et règles | Créer ta routine de service avant chaque point | générée | fivb-manuel, mobilesport | 2 |
+| Mental et règles | Rebondir après une faute sur le terrain | générée | mobilesport, fivb-manuel | 1 |
+| Mental et règles | Bien communiquer et encourager sur le terrain | générée | fivb-manuel | 1 |
 
 ## Refusées ou impossibles
 
-### Face_Pull
+### prevention/echauffement-volleyveilig
 
-- L’IA a mis trop de temps à répondre.
+- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
 
 ## Dédoublonnage
 
@@ -70,9 +70,9 @@
 - Pompes au sol pour le volley : fusionnée avec push-up (exercises-dataset)
 - Le Dead bug pour le gainage : fusionnée avec dead bug (exercises-dataset)
 - Jump squat au poids du corps : fusionnée avec jump squat (exercises-dataset)
-- Balance_Board : fusionnée avec balance board (exercises-dataset)
-- Hamstring_Stretch : fusionnée avec hamstring stretch (exercises-dataset)
-- Calf_Stretch_Hands_Against_Wall : fusionnée avec calf stretch with hands against wall (exercises-dataset)
+- Proprioception et équilibre sur planche d'équilibre : fusionnée avec balance board (exercises-dataset)
+- Étirement des ischio-jambiers pour le volley : fusionnée avec hamstring stretch (exercises-dataset)
+- Étirement des mollets face au mur : fusionnée avec calf stretch with hands against wall (exercises-dataset)
 
 ## À relire en priorité
 
@@ -187,6 +187,11 @@
 
 - Ajout hors source : L'explication du transfert sur le terrain pour le smash et la réception a été ajoutée pour guider le joueur.
 
+### Face pull à la poulie ou à l'élastique
+
+- Ajout hors source : Ajout de l'option élastique pour permettre la pratique à la maison.
+- Ajout hors source : Lien direct fait entre le renforcement des rotateurs et la prévention lors du smash ou du service au volley.
+
 ### Band pull-apart (écarté à l'élastique)
 
 - Ajout hors source : J'ai ajouté le verrouillage du tronc par le gainage pour éviter de compenser avec le bas du dos.
@@ -226,3 +231,58 @@
 ### Skater hops : sauts de patineur latéraux
 
 - Ajout hors source : Ajout des consignes d'alignement du genou et d'amorti sur l'avant du pied pour la sécurité des articulations au volley.
+
+### Proprioception et équilibre sur planche d'équilibre
+
+- Ajout hors source : L'application directe à la prévention des entorses de cheville lors de la retombée de saut au contre ou à l'attaque a été précisée pour le contexte du volley-ball.
+
+### Rotation externe de l'épaule à l'élastique
+
+- Ajout hors source : Ajout du conseil de garder les épaules basses et le buste fixe pour éviter les compensations.
+
+### Étirement des ischio-jambiers pour le volley
+
+- Ajout hors source : Le lien explicite avec la prévention des blessures lors des réceptions de saut et des courses rapides au volley a été ajouté pour le contexte sportif.
+
+### Étirement des mollets face au mur
+
+- Ajout hors source : Explication du bénéfice spécifique au volley concernant la prévention des tendinites et blessures au saut.
+
+### Pompes scapulaires : renforcer et stabiliser l'épaule
+
+- Doute sur la source : Le document mentionne de plier les coudes, ce qui décrit une pompe classique et non une pompe scapulaire réalisée bras tendus.
+- Ajout hors source : Précision sur le blocage des coudes pour cibler spécifiquement les fixateurs d'omoplate.
+- Ajout hors source : Consignes de gainage abdominal et fessier ajoutées pour protéger le bas du dos.
+
+### Protéger ses genoux face aux sauts
+
+- Ajout hors source : Ajout du repère d'alignement du genou au-dessus de la pointe des pieds pour concrétiser la bonne posture.
+
+### Protéger ses chevilles au filet et éviter la récidive
+
+- Ajout hors source : J'ai précisé le franchissement de la ligne centrale comme la cause principale de contact de pieds entre joueurs au filet.
+
+### Comprendre les règles de base du volley
+
+- Ajout hors source : Précision usuelle sur le fait que la ligne fait partie du terrain.
+
+### Tout comprendre sur le rôle du libéro
+
+- Ajout hors source : Présentation de la manchette comme alternative conseillée lors des relances dans la zone des 3 mètres pour aider la compréhension des joueurs loisir.
+
+### Fautes au filet et sous le filet
+
+- Ajout hors source : Rappel de prévention des blessures aux chevilles lors de la retombée près de la ligne centrale.
+
+### Créer ta routine de service avant chaque point
+
+- Contrôle : Mot à remplacer : « rep » (attendu : répétitions).
+- Ajout hors source : La fixation d'un nombre précis de rebonds et la respiration diaphragmatique sont des éléments classiques de préparation mentale ajoutés pour structurer la routine.
+
+### Rebondir après une faute sur le terrain
+
+- Ajout hors source : L'utilisation d'un ancrage physique rapide comme taper dans les mains est un outil standard de préparation mentale pour réinitialiser la concentration.
+
+### Bien communiquer et encourager sur le terrain
+
+- Ajout hors source : Les termes précis d'annonce sur le terrain ont été ajoutés pour donner un repère concret au joueur loisir.

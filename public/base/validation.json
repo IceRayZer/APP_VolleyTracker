@@ -3,7 +3,7 @@
   "lot": "validation",
   "consignes": 1,
   "modele": "gemini-3.5-flash",
-  "genereLe": "2026-12-19T09:46:13.367Z",
+  "genereLe": "2026-12-20T09:41:37.444Z",
   "fiches": [
     {
       "id": "f_aydn9bnpnqtxsdh4",
@@ -2179,6 +2179,108 @@
       "retiree": false
     },
     {
+      "id": "f_hwes2f1aj3qj7nq8",
+      "alias": [],
+      "type": "exercice",
+      "domaine": "renfo",
+      "titre": "Face pull à la poulie ou à l'élastique",
+      "resume": "Le face pull (ou tirage au visage) renforce l'arrière des épaules et le haut du dos. Cet exercice équilibre la musculature et protège ton épaule sollicitée par l'attaque et le service.",
+      "objectif": "Renforcer la coiffe des rotateurs et fixer les omoplates pour protéger l'épaule des blessures causées par les attaques répétées.",
+      "gestes": [
+        "attaque",
+        "service",
+        "physique",
+        "prevention"
+      ],
+      "postes": [],
+      "niveau": "intermediaire",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "elastique",
+        "machine"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 10,
+      "dosage": {
+        "series": 3,
+        "repetitions": "12 à 15",
+        "duree": "0",
+        "repos": "1 min"
+      },
+      "muscles": [
+        "deltoïdes",
+        "coiffe des rotateurs",
+        "trapèzes",
+        "dorsaux"
+      ],
+      "etapes": [
+        "Attache une corde sur poulie haute ou un élastique à hauteur du visage.",
+        "Saisis les poignées, recule pour tendre le câble et écarte tes pieds de la largeur des épaules.",
+        "Tire la corde directement vers ton visage en écartant les mains de chaque côté du visage.",
+        "Conserve tes coudes hauts et parallèles au sol pendant toute la durée du mouvement.",
+        "Marque un temps d'arrêt en contractant le haut du dos, puis contrôle le retour à la position initiale."
+      ],
+      "pointsCles": [
+        "Maintiens les coudes hauts alignés avec les épaules.",
+        "Écarte bien les mains au niveau des oreilles à la fin du tirage.",
+        "Garde le buste droit sans cambrer le dos."
+      ],
+      "repereVisuel": "Visualise tes poignets arriver de chaque côté de tes oreilles avec les omoplates bien resserrées.",
+      "aEviter": [
+        {
+          "faute": "Laisser chuter les coudes vers le bas pendant le tirage.",
+          "correction": "Garde les coudes hauts au niveau des épaules pour solliciter l'arrière de l'épaule."
+        },
+        {
+          "faute": "Cambrer le bas du dos pour réussir à tirer la charge.",
+          "correction": "Gaine les abdominaux et réduis la résistance si le corps bascule en arrière."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Utiliser une bande élastique légère ancrée à une porte."
+        ],
+        "plusDur": [
+          "Maintenir une contraction bloquée de 3 secondes à chaque répétition en fin de tirage."
+        ]
+      },
+      "precautions": [
+        "Réduis la charge ou l'amplitude en cas de pincement douloureux dans l'épaule."
+      ],
+      "medias": [
+        {
+          "kind": "image",
+          "url": "base/medias/f_hwes2f1aj3qj7nq8-0.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        },
+        {
+          "kind": "image",
+          "url": "base/medias/f_hwes2f1aj3qj7nq8-1.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        }
+      ],
+      "sources": [
+        {
+          "id": "free-exercise-db",
+          "originalId": "Face_Pull",
+          "titre": "Face Pull",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Face_Pull.json",
+          "licence": "Unlicense (domaine public)",
+          "attribution": "Free Exercise DB (yuhonas), domaine public"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "f5d313012413aace18a7472e0209c938828640ece268944f5bf3cef0646fd04b",
+      "retiree": false
+    },
+    {
       "id": "f_sejyg53xkahwdqbe",
       "alias": [],
       "type": "exercice",
@@ -3095,6 +3197,1184 @@
       "verification": "generee",
       "empreinte": "6590cbf5f73adf5f152512a08ea4430bafc1d26fa19bb8b14d8b55258f8c10bd",
       "retiree": false
+    },
+    {
+      "id": "f_8zxs51w5zj2q35xp",
+      "alias": [
+        "f_2nb0hksjrr79pkqz"
+      ],
+      "type": "exercice",
+      "domaine": "prevention",
+      "titre": "Proprioception et équilibre sur planche d'équilibre",
+      "resume": "Cet exercice renforce les chevilles et le gainage en travaillant l'équilibre sur une surface instable. Il prévient les entorses lors des réceptions de saut au contre et à l'attaque.",
+      "objectif": "Renforcer la stabilité de la cheville pour éviter les entorses quand tu retombes d'un saut au contre ou à l'attaque.",
+      "gestes": [
+        "prevention",
+        "physique",
+        "contre",
+        "attaque",
+        "deplacements"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur"
+      ],
+      "materiel": [
+        "autre"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "dosage": {
+        "series": 3,
+        "repetitions": "0",
+        "duree": "30 s par jambe",
+        "repos": "45 s"
+      },
+      "muscles": [
+        "mollets",
+        "quadriceps",
+        "ischio-jambiers",
+        "fessiers",
+        "abdominaux"
+      ],
+      "etapes": [
+        "Pose la planche d'équilibre sur un sol plat et stable, idéalement près d'un mur pour te sécuriser.",
+        "Place ton premier pied bien au centre de la planche d'équilibre.",
+        "Transfère doucement le poids de ton corps sur ce pied en engageant ta sangle abdominale.",
+        "Décolle le second pied du sol et déverrouille légèrement le genou de la jambe d'appui.",
+        "Maintiens ton équilibre le temps demandé en gardant le buste droit, puis change de jambe."
+      ],
+      "pointsCles": [
+        "Garde le genou de la jambe d'appui légèrement fléchi.",
+        "Contracte les abdominaux pour stabiliser le haut du corps.",
+        "Fixe un point immobile droit devant toi."
+      ],
+      "repereVisuel": "Ressens les micro-ajustements continus dans ta cheville et ta voûte plantaire pour maintenir le plateau stable.",
+      "aEviter": [
+        {
+          "faute": "Verrouiller complètement le genou en extension passive.",
+          "correction": "Garde une légère flexion du genou pour absorber l'instabilité et engager les cuisses."
+        },
+        {
+          "faute": "Regarder ses pieds vers le bas.",
+          "correction": "Garde la tête haute et regarde droit devant toi pour maintenir un bon alignement."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Effectuer l'exercice avec les deux pieds sur la planche d'équilibre ou en t'aidant d'un doigt contre un mur."
+        ],
+        "plusDur": [
+          "Faire des petites flexions de jambe (squats) sur un pied ou réaliser des passes avec un partenaire pendant le maintien."
+        ]
+      },
+      "precautions": [
+        "Installe-toi près d'un mur ou d'une main courante pour pouvoir rattraper ton équilibre en cas de perte de contrôle."
+      ],
+      "medias": [
+        {
+          "kind": "image",
+          "url": "base/medias/f_8zxs51w5zj2q35xp-0.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        },
+        {
+          "kind": "image",
+          "url": "base/medias/f_8zxs51w5zj2q35xp-1.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        }
+      ],
+      "sources": [
+        {
+          "id": "free-exercise-db",
+          "originalId": "Balance_Board",
+          "titre": "Balance Board",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Balance_Board.json",
+          "licence": "Unlicense (domaine public)",
+          "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "0020",
+          "titre": "balance board",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "abbcc36d917ec00b62b2593bc04d7daaa878042fb5647478d803c33a520327ed",
+      "retiree": false
+    },
+    {
+      "id": "f_gz35fs2fa4pmpmqe",
+      "alias": [],
+      "type": "exercice",
+      "domaine": "prevention",
+      "titre": "Rotation externe de l'épaule à l'élastique",
+      "resume": "Un exercice ciblé pour renforcer les muscles profonds de l'épaule. Il permet de prévenir les blessures de surutilisation causées par la répétition des attaques et des services.",
+      "objectif": "Renforcer la coiffe des rotateurs pour attaquer et servir fort sans douleur à l'épaule.",
+      "gestes": [
+        "attaque",
+        "service",
+        "prevention",
+        "physique"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur"
+      ],
+      "materiel": [
+        "elastique"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "dosage": {
+        "series": 3,
+        "repetitions": "12 à 15 par côté",
+        "duree": "0",
+        "repos": "45 s"
+      },
+      "muscles": [
+        "coiffe des rotateurs",
+        "deltoïdes"
+      ],
+      "etapes": [
+        "Attache l'élastique à un poteau à la hauteur de ton coude.",
+        "Place-toi de profil par rapport au point d'attache, le bras à travailler du côté opposé.",
+        "Plie ton coude à 90 degrés et colle-le fermement contre ton flanc.",
+        "Saisis l'élastique, la main devant le ventre pour la position de départ.",
+        "Pivote l'avant-bras vers l'extérieur en gardant le coude collé au corps.",
+        "Marque une courte pause puis reviens lentement au centre."
+      ],
+      "pointsCles": [
+        "Garde le coude bien collé au corps tout au long du mouvement.",
+        "Contrôle le retour sans laisser l'élastique te tirer brusquement.",
+        "Garde les épaules basses et le buste bien immobile."
+      ],
+      "repereVisuel": "Visualise ton coude comme une charnière fixe qui ne se déplace jamais.",
+      "aEviter": [
+        {
+          "faute": "Décoller le coude du corps pendant la rotation.",
+          "correction": "Coince un petit rouleau en mousse ou une serviette sous ton coude."
+        },
+        {
+          "faute": "Tourner le buste pour aider le bras à s'ouvrir.",
+          "correction": "Reste bien de face et bouge uniquement l'avant-bras."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Utilise un élastique très souple ou réalise le mouvement sans résistance pour bien apprendre le geste."
+        ],
+        "plusDur": [
+          "Maintiens la position bras ouvert pendant 3 secondes avant de revenir doucement."
+        ]
+      },
+      "precautions": [
+        "Ne cherche pas une tension trop forte : privilégie un mouvement propre et sans douleur."
+      ],
+      "medias": [
+        {
+          "kind": "image",
+          "url": "base/medias/f_gz35fs2fa4pmpmqe-0.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        },
+        {
+          "kind": "image",
+          "url": "base/medias/f_gz35fs2fa4pmpmqe-1.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        }
+      ],
+      "sources": [
+        {
+          "id": "free-exercise-db",
+          "originalId": "External_Rotation_with_Band",
+          "titre": "External Rotation with Band",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/External_Rotation_with_Band.json",
+          "licence": "Unlicense (domaine public)",
+          "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "volleyveilig",
+          "originalId": "volleyveilig",
+          "titre": "Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/",
+          "licence": "CC BY 4.0",
+          "attribution": "Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "a354934321e77b3c72ad583489f3787adf2b9218bbe410b95e120a079abf6d6a",
+      "retiree": false
+    },
+    {
+      "id": "f_whrhbp6c1nhxbkwv",
+      "alias": [
+        "f_6besp7vja7cfav8j"
+      ],
+      "type": "exercice",
+      "domaine": "prevention",
+      "titre": "Étirement des ischio-jambiers pour le volley",
+      "resume": "Assouplis l'arrière de tes cuisses pour gagner en mobilité et éviter les blessures lors des courses et réceptions de saut. Un exercice simple avec sangle ou élastique.",
+      "objectif": "Éviter les élongations et déchirures des ischio-jambiers lors des accélérations et des réceptions de saut au volley.",
+      "gestes": [
+        "physique",
+        "prevention",
+        "deplacements"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur"
+      ],
+      "materiel": [
+        "elastique",
+        "tapis"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "dosage": {
+        "series": 3,
+        "repetitions": "1 par côté",
+        "duree": "20 à 30 s",
+        "repos": "15 s"
+      },
+      "muscles": [
+        "ischio-jambiers",
+        "fessiers",
+        "mollets"
+      ],
+      "etapes": [
+        "Allonge-toi sur le dos sur un tapis, une jambe tendue au sol.",
+        "Passe un élastique ou une sangle autour du pied de l'autre jambe.",
+        "Lève cette jambe vers le plafond en la gardant la plus droite possible.",
+        "Tire doucement sur l'élastique pour amener la jambe vers ton buste.",
+        "Maintiens la position sans bouger et sans bloquer ta respiration.",
+        "Relâche lentement le mouvement puis change de jambe."
+      ],
+      "pointsCles": [
+        "Garde le bas du dos bien plaqué au sol.",
+        "Conserve la jambe étirée bien tendue.",
+        "Respire lentement pendant tout l'étirement."
+      ],
+      "repereVisuel": "Tu dois sentir une tension douce et continue à l'arrière de la cuisse, sans jamais atteindre la douleur.",
+      "aEviter": [
+        {
+          "faute": "Donner des à-coups violents avec les bras pour tirer plus loin.",
+          "correction": "Tire de façon progressive et reste immobile une fois la tension atteinte."
+        },
+        {
+          "faute": "Décoller les fesses ou creuser le bas du dos.",
+          "correction": "Garde les hanches fixes et le dos à plat sur le sol."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Réalise l'étirement debout en posant le talon de la jambe tendue devant toi et en inclinant le buste."
+        ],
+        "plusDur": [
+          "Tire davantage la pointe du pied vers ton visage pour étirer aussi le mollet en même temps."
+        ]
+      },
+      "precautions": [
+        "Ne force jamais si tu ressens une douleur vive ou une crampe."
+      ],
+      "medias": [
+        {
+          "kind": "image",
+          "url": "base/medias/f_whrhbp6c1nhxbkwv-0.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        },
+        {
+          "kind": "image",
+          "url": "base/medias/f_whrhbp6c1nhxbkwv-1.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        }
+      ],
+      "sources": [
+        {
+          "id": "free-exercise-db",
+          "originalId": "Hamstring_Stretch",
+          "titre": "Hamstring Stretch",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Hamstring_Stretch.json",
+          "licence": "Unlicense (domaine public)",
+          "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "1511",
+          "titre": "hamstring stretch",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "de6fbdd600b46aea084c501781f54bee59ef5bd77349e07728c96d5fa4b6357f",
+      "retiree": false
+    },
+    {
+      "id": "f_a4jhx3azxprq8j25",
+      "alias": [
+        "f_vfp10fnkdy9jfn5t"
+      ],
+      "type": "exercice",
+      "domaine": "prevention",
+      "titre": "Étirement des mollets face au mur",
+      "resume": "Cet étirement statique soulage la tension accumulée dans les mollets après les réceptions et les impulsions au volley. Traduction du nom anglophone : étirement des mollets mains contre le mur.",
+      "objectif": "Il permet d'éviter les tendinites du tendon d'Achille et les claquages musculaires provoqués par les sauts répétitifs au contre et à l'attaque.",
+      "gestes": [
+        "physique",
+        "prevention",
+        "deplacements"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur"
+      ],
+      "materiel": [
+        "mur"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "dosage": {
+        "series": 3,
+        "repetitions": "1 par côté",
+        "duree": "20 à 30 s par jambe",
+        "repos": "15 s"
+      },
+      "muscles": [
+        "mollets",
+        "ischio-jambiers"
+      ],
+      "etapes": [
+        "Mets-toi debout face à un mur à environ un mètre.",
+        "Pose tes mains sur le mur à hauteur de tes épaules.",
+        "Recule la jambe droite en gardant le genou droit tendu et le talon ancré au sol.",
+        "Fléchis ton genou gauche et penche le bassin vers l'avant.",
+        "Maintiens la position sans rebondir, puis change de jambe."
+      ],
+      "pointsCles": [
+        "Garde le talon arrière bien collé au sol.",
+        "Aligne ta tête, ton dos et ta jambe arrière.",
+        "Respire régulièrement pendant l'effort."
+      ],
+      "repereVisuel": "Tu dois sentir un étirement continu et doux à l'arrière du mollet de la jambe tendue.",
+      "aEviter": [
+        {
+          "faute": "Décoller le talon arrière du sol pendant l'étirement.",
+          "correction": "Rapproche légèrement ton pied arrière pour conserver le talon au sol."
+        },
+        {
+          "faute": "Arrondir le dos en se penchant vers le mur.",
+          "correction": "Garde le buste droit et aligné avec ta jambe arrière."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Rapproche la jambe arrière du mur pour réduire l'intensité de la tension."
+        ],
+        "plusDur": [
+          "Fléchis légèrement le genou arrière tout en maintenant le talon au sol pour étirer le soléaire."
+        ]
+      },
+      "precautions": [
+        "Ne force pas brusquement si tu ressens une douleur aiguë au niveau du tendon d'Achille."
+      ],
+      "medias": [
+        {
+          "kind": "image",
+          "url": "base/medias/f_a4jhx3azxprq8j25-0.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        },
+        {
+          "kind": "image",
+          "url": "base/medias/f_a4jhx3azxprq8j25-1.jpg",
+          "attribution": "Photo : Free Exercise DB, domaine public"
+        }
+      ],
+      "sources": [
+        {
+          "id": "free-exercise-db",
+          "originalId": "Calf_Stretch_Hands_Against_Wall",
+          "titre": "Calf Stretch Hands Against Wall",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Calf_Stretch_Hands_Against_Wall.json",
+          "licence": "Unlicense (domaine public)",
+          "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "1377",
+          "titre": "calf stretch with hands against wall",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "aa91285ffe5ab18e8943c5b49f80c72279a321f6593db8e04723a460790da9d0",
+      "retiree": false
+    },
+    {
+      "id": "f_d33pzdj6wz1yct34",
+      "alias": [],
+      "type": "exercice",
+      "domaine": "prevention",
+      "titre": "Pompes scapulaires : renforcer et stabiliser l'épaule",
+      "resume": "Les pompes scapulaires (scapula push-up) renforcent le grand dentelé et fixent les omoplates. Cet exercice protège ton épaule lors des frappes répétées en attaque et au service.",
+      "objectif": "Stabiliser l'omoplate pour protéger l'articulation de l'épaule lors des attaques et des services.",
+      "gestes": [
+        "attaque",
+        "service",
+        "physique",
+        "prevention"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 5,
+      "dosage": {
+        "series": 3,
+        "repetitions": "10 à 12",
+        "duree": "0",
+        "repos": "45 s"
+      },
+      "muscles": [
+        "abdominaux",
+        "trapèzes",
+        "deltoïdes",
+        "dorsaux"
+      ],
+      "etapes": [
+        "Mets-toi en position de planche sur les mains, bras tendus et corps aligné des talons à la tête.",
+        "Garde les coudes complètement verrouillés sans jamais les plier pendant le mouvement.",
+        "Laisse descendre légèrement la poitrine en rapprochant tes deux omoplates l'une vers l'autre.",
+        "Repousse le sol avec tes mains pour écarter les omoplates et monter le haut du dos.",
+        "Maintiens le gainage abdominal tout au long de la série pour garder le dos bien droit."
+      ],
+      "pointsCles": [
+        "Les coudes restent toujours tendus.",
+        "Le mouvement est court et vient uniquement des omoplates.",
+        "Garde le bassin fixe et les abdominaux serrés."
+      ],
+      "repereVisuel": "Tu sens tes omoplates glisser le long de tes côtes en se rapprochant puis en s'écartant.",
+      "aEviter": [
+        {
+          "faute": "Plier les coudes pendant la descente.",
+          "correction": "Garde les bras verrouillés pour faire travailler uniquement les fixateurs d'omoplate."
+        },
+        {
+          "faute": "Creuser le bas du dos.",
+          "correction": "Serre les fessiers et rentre le ventre pour maintenir un gainage solide."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Réalise l'exercice en appui sur les genoux ou mains appuyées contre un mur."
+        ],
+        "plusDur": [
+          "Effectue l'exercice en soulevant une jambe ou avec deux secondes de pause en haut."
+        ]
+      },
+      "precautions": [
+        "Arrête l'exercice ou réduis l'amplitude si tu ressens une pincette ou une douleur à l'épaule."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "exercises-dataset",
+          "originalId": "3021",
+          "titre": "scapula push-up",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "df57e80639a0412768892d4a8917ae5f233555147e446d61cb0629aecf9f9794",
+      "retiree": false
+    },
+    {
+      "id": "f_hjnxfjsxxqyj9avn",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "prevention",
+      "titre": "Protéger ses genoux face aux sauts",
+      "resume": "Apprends à préserver ton tendon rotulien en adoptant une bonne technique de réception, en renforçant tes cuisses et fessiers, et en gérant ton volume de sauts.",
+      "objectif": "Éviter le genou du sauteur pour pouvoir sauter haut à l'attaque et au contre sans douleur.",
+      "gestes": [
+        "attaque",
+        "contre",
+        "physique",
+        "prevention"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "ischio-jambiers"
+      ],
+      "etapes": [
+        "Amortis chaque atterrissage en fléchissant souplement les genoux et les hanches.",
+        "Garde les genoux bien alignés dans l'axe de tes pieds, sans les laisser s'effondrer vers l'intérieur.",
+        "Renforce tes fessiers et tes cuisses avec des squats ou des fentes pour mieux absorber les chocs.",
+        "Règle ton volume de sauts sur la semaine et fais une pause si une gêne progressive apparaît sous la rotule."
+      ],
+      "pointsCles": [
+        "Fléchis les genoux et les hanches à la réception",
+        "Garde les genoux alignés avec les pieds",
+        "Réduis la charge si une douleur progressive survient"
+      ],
+      "repereVisuel": "À l'atterrissage, tes genoux restent alignés au-dessus de la pointe de tes pieds.",
+      "aEviter": [
+        {
+          "faute": "Atterrir jambes tendues ou bloquées.",
+          "correction": "Pousse les hanches vers l'arrière et plie les genoux pour amortir avec les muscles."
+        },
+        {
+          "faute": "Laisser les genoux rentrer vers l'intérieur à l'impulsion ou à la réception.",
+          "correction": "Pousse légèrement tes genoux vers l'extérieur pour les maintenir dans l'axe des pieds."
+        },
+        {
+          "faute": "Continuer à sauter malgré une douleur sous la rotule.",
+          "correction": "Réduis immédiatement le nombre de sauts pour laisser le tendon récupérer."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "S'entraîner à la réception de saut à vide, à faible hauteur, sans ballon."
+        ],
+        "plusDur": [
+          "Enchaîner un saut d'attaque puis stabiliser la réception sur une seule jambe en gardant l'alignement du genou."
+        ]
+      },
+      "precautions": [
+        "Si la douleur sous la rotule persiste au quotidien ou au repos, consulte un professionnel de santé."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "volleyveilig",
+          "originalId": "volleyveilig",
+          "titre": "Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/",
+          "licence": "CC BY 4.0",
+          "attribution": "Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "bd778f2fd02bfd71e04934f83db97ca8d0c8ddf4bced7b92e0d568d63004539a",
+      "retiree": false
+    },
+    {
+      "id": "f_sddkw3ny1650q88q",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "prevention",
+      "titre": "Protéger ses chevilles au filet et éviter la récidive",
+      "resume": "L'entorse de cheville survient souvent quand on retombe sur le pied d'un autre joueur au filet. Adopte de bons appuis, renforce ton équilibre et protège ton articulation pour jouer en toute sécurité.",
+      "objectif": "Éviter de te tordre la cheville après un contre ou une attaque et revenir sur le terrain sans risque de récidive.",
+      "gestes": [
+        "contre",
+        "attaque",
+        "prevention",
+        "physique"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "muscles": [
+        "mollets",
+        "fessiers",
+        "abdominaux"
+      ],
+      "etapes": [
+        "Contrôle tes retombées au filet en veillant à garder tes pieds strictly dans ton camp sans franchir la ligne.",
+        "Garde le buste gainé pendant le saut pour retomber de façon stable sur tes deux pieds.",
+        "Fais des exercices d'équilibre sur une jambe, le genou légèrement fléchi, pour renforcer la proprioception.",
+        "Ajuste ton équilibre en faisant travailler ta cheville plutôt qu'en balançant les bras ou le haut du corps.",
+        "En cas de blessure aiguë, applique le protocole PRICE (protection, repos, glace, compression, élévation) et consulte un médecin.",
+        "Utilise une chevillère adaptée ou un strap pendant au moins six mois lors du retour sur le terrain."
+      ],
+      "pointsCles": [
+        "Retomber sur deux pieds sans dépasser la ligne centrale.",
+        "Travailler son équilibre sur une jambe chaque semaine.",
+        "Porter une protection externe durant six mois après une entorse."
+      ],
+      "repereVisuel": "Tu dois sentir ta cheville réajuster seule ton équilibre pendant que le reste de ton corps reste fixe.",
+      "aEviter": [
+        {
+          "faute": "Franchir la ligne sous le filet à la retombée du saut.",
+          "correction": "Contrôle ton impulsion pour retomber verticalement dans ta zone."
+        },
+        {
+          "faute": "Reprendre le jeu dès que la douleur disparaît sans rééducation.",
+          "correction": "Attends d'avoir retrouvé toute ta stabilité fonctionnelle et l'accord médical."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Maintiens l'équilibre sur une seule jambe sur un sol plat et dur, les yeux ouverts."
+        ],
+        "plusDur": [
+          "Maintiens l'équilibre sur une jambe en fermant les yeux ou sur un coussin d'instabilité pendant qu'un partenaire te lance un ballon."
+        ]
+      },
+      "precautions": [
+        "En cas d'incapacité à poser le pied au sol après un choc, consulte rapidement un médecin."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "volleyveilig",
+          "originalId": "volleyveilig",
+          "titre": "Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/",
+          "licence": "CC BY 4.0",
+          "attribution": "Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "1f0b2baf685b3751e7e3c6e7a58743a225ec427209dcd3727068b3f371baec84",
+      "retiree": false
+    },
+    {
+      "id": "f_hq81wtvadqwnkaf0",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "mental",
+      "titre": "Comprendre les règles de base du volley",
+      "resume": "Découvre l'essentiel du règlement indoor : le décompte des points, la règle des trois touches et les limites du terrain pour jouer sans hésitation.",
+      "objectif": "Comprendre le fonctionnement du jeu pour arbitrer correctement et éviter d'offrir des points à l'adversaire.",
+      "gestes": [
+        "regles",
+        "mental"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": [
+        "Comprendre le décompte des points : Chaque échange gagné apporte un point. L'équipe qui remporte l'échange gagne aussi le droit de servir.",
+        "Gagner les sets et le match : Un set se gagne en 25 points avec deux points d'écart. Le match se joue en trois sets gagnants (cinquième set en 15 points).",
+        "Respecter les trois touches d'équipe : Ton équipe a droit à trois contacts maximum pour renvoyer le ballon. Le contre ne compte pas parmi ces touches.",
+        "Éviter le double contact individuel : Un même joueur ne peut pas toucher le ballon deux fois d'affilée, sauf si le premier contact était un contre.",
+        "Juger le ballon dedans ou dehors : Le ballon est bon s'il touche le sol dans le terrain ou sur une ligne. Il est dehors s'il tombe entièrement à l'extérieur.",
+        "Utiliser toutes les parties du corps : Tu peux toucher le ballon avec n'importe quelle partie du corps, à condition de le frapper sans le tenir ni le pousser."
+      ],
+      "pointsCles": [
+        "Tout échange disputé donne un point au score.",
+        "Le contre n'est pas comptabilisé dans les trois touches.",
+        "La ligne fait partie intégrante du terrain de jeu."
+      ],
+      "repereVisuel": "Regarde le point d'impact du ballon au sol par rapport à l'arrière de la ligne blanche.",
+      "aEviter": [
+        {
+          "faute": "Compter le contre comme une touche d'équipe ordinaire.",
+          "correction": "Garde en tête que ton équipe conserve trois touches complètes après un contre au filet."
+        },
+        {
+          "faute": "Penser que les contacts avec les jambes ou les pieds sont interdits.",
+          "correction": "Joue le ballon avec n'importe quelle partie du corps si le geste reste une frappe propre."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-regles",
+          "originalId": "fivb-regles",
+          "titre": "FIVB, Règles officielles du volleyball 2025-2028",
+          "url": "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "031a8d814a035649addd712a7b90859ebf413eaf8e84ee0aa1aa2ee03e6fd9c5",
+      "retiree": false
+    },
+    {
+      "id": "f_6rf0jcpv448vp8x3",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "mental",
+      "titre": "Tout comprendre sur le rôle du libéro",
+      "resume": "Le libéro est un spécialiste de la défense et de la réception. Il porte une tenue différente et obéit à des règles spécifiques pour entrer en jeu.",
+      "objectif": "Comprendre les droits et interdictions du libéro pour mieux organiser sa défense et sécuriser les réceptions sur le terrain.",
+      "gestes": [
+        "reception",
+        "defense",
+        "regles"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 3,
+      "muscles": [],
+      "etapes": [
+        "Reconnaître la tenue : le libéro porte un maillot de couleur très différente de ses coéquipiers afin d'être identifié immédiatement.",
+        "Remplacer sur la ligne arrière : il peut remplacer n'importe quel coéquipier aux postes arrière (zones 1, 6 et 5) sans brûler de remplacement classique.",
+        "Connaître ses interdictions : il ne peut pas servir, contrer, ni frapper un ballon situé entièrement au-dessus du haut du filet vers le camp adverse.",
+        "Faire attention aux passes hautes : s'il fait une passe haute à deux mains dans la zone des 3 mètres, son coéquipier ne peut pas attaquer ce ballon au-dessus du filet.",
+        "Effectuer les changements : il entre et sort par sa zone de changement dédiée, uniquement lorsque le ballon n'est plus en jeu."
+      ],
+      "pointsCles": [
+        "Maillot au contraste très net obligatoire.",
+        "Interdiction de servir, de contrer et d'attaquer au-dessus du filet.",
+        "Passe en manchette obligatoire dans les 3 mètres si le ballon doit être attaqué haut.",
+        "Entrées et sorties illimitées sur la ligne arrière uniquement."
+      ],
+      "repereVisuel": "Observe la couleur du maillot du libéro et sa position par rapport à la ligne des trois mètres lors des passes.",
+      "aEviter": [
+        {
+          "faute": "Faire une passe haute avec les doigts dans la zone avant permettant une attaque au-dessus du filet.",
+          "correction": "Utilise la manchette si tu es dans la zone des 3 mètres pour permettre à ton coéquipier d'attaquer fort."
+        },
+        {
+          "faute": "Frapper un ballon renvoyé chez l'adversaire alors qu'il est au-dessus du bord supérieur du filet.",
+          "correction": "Prends le ballon sous la bande supérieure du filet si tu dois le renvoyer directement de l'autre côté."
+        },
+        {
+          "faute": "Entrer sur le terrain pour remplacer un coéquipier situé sur la ligne avant (zones 2, 3 ou 4).",
+          "correction": "Remplace uniquement des joueurs occupants les positions arrière en zone 1, 6 ou 5."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-regles",
+          "originalId": "fivb-regles",
+          "titre": "FIVB, Règles officielles du volleyball 2025-2028",
+          "url": "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "wikipedia-fr",
+          "originalId": "Libero (volley-ball)",
+          "titre": "Wikipédia, article « Libero (volley-ball) »",
+          "url": "https://fr.wikipedia.org/wiki/Libero_(volley-ball)",
+          "licence": "CC BY-SA 4.0",
+          "attribution": "Contributeurs de Wikipédia, article « Libero (volley-ball) », CC BY-SA 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "b1764e5562f428bc654bac881de8f1a6b6c8dc73ce3f81515dbd50026081a4c4",
+      "retiree": false
+    },
+    {
+      "id": "f_3j4c4jh4z3bvytej",
+      "alias": [],
+      "type": "theorie",
+      "domaine": "mental",
+      "titre": "Fautes au filet et sous le filet",
+      "resume": "Découvre les règles officielles concernant les contacts avec le filet, le franchissement de la ligne centrale et le jeu au-dessus du camp adverse.",
+      "objectif": "Comprendre les règles au filet pour éviter d'offrir des points gratuits à l'adversaire et jouer en sécurité.",
+      "gestes": [
+        "contre",
+        "attaque",
+        "placement",
+        "regles"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 3,
+      "muscles": [],
+      "etapes": [
+        "Toucher le filet entre les antennes est interdit pendant l'action de jouer le ballon (impulsion, frappe et retombée au sol).",
+        "Toucher les antennes, les poteaux ou le filet à l'extérieur des antennes est autorisé si cela n'interfère pas avec le jeu.",
+        "Pénétrer dans le camp adverse sous le filet est permis tant qu'une partie du pied reste en contact avec la ligne centrale ou au-dessus.",
+        "Dépasser entièrement la ligne centrale avec le pied ou gêner un adversaire constitue une faute immediate.",
+        "Au contre, tu peux passer les mains au-dessus du filet, mais sans toucher le ballon avant la frappe d'attaque adverse."
+      ],
+      "pointsCles": [
+        "L'action de jeu inclut le saut, la frappe et la retombée stable au sol.",
+        "Un pied doit toujours survoler ou toucher la ligne centrale.",
+        "Le contre ne doit jamais gêner l'attaque adverse avant son contact."
+      ],
+      "repereVisuel": "Vérifie que tes pieds gardent un contact avec la ligne centrale et que tes bras restent de ton côté avant l'attaque adverse.",
+      "aEviter": [
+        {
+          "faute": "Penser qu'aucun contact avec le filet n'est toléré.",
+          "correction": "Seul le contact entre les antennes pendant l'action de jeu est sifflé."
+        },
+        {
+          "faute": "Poser le pied entier de l'autre côté de la ligne centrale.",
+          "correction": "Garde au moins le talon ou les orteils au-dessus de la ligne centrale."
+        },
+        {
+          "faute": "Toucher le ballon au contre avant l'attaquant adverse.",
+          "correction": "Attends la frappe adverse avant de toucher le ballon dans son espace."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [],
+        "plusDur": []
+      },
+      "precautions": [
+        "Contrôle toujours ta retombée au saut pour ne pas risquer une entorse sur le pied d'un adversaire."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-regles",
+          "originalId": "fivb-regles",
+          "titre": "FIVB, Règles officielles du volleyball 2025-2028",
+          "url": "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "d808102080846f88a7bc2826709fb28a80b6ae17709c7383f6978c201b11d97f",
+      "retiree": false
+    },
+    {
+      "id": "f_pw0mjvhmnfpx3jnm",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "mental",
+      "titre": "Créer ta routine de service avant chaque point",
+      "resume": "Une routine fixe avant de servir aide à faire baisser la pression et à stabiliser ton geste. Elle te permet de garder la même précision, même sur les points décisifs.",
+      "objectif": "Réussir des services réguliers et viser la bonne zone sous la pression du score.",
+      "gestes": [
+        "service",
+        "mental"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "ballon"
+      ],
+      "joueurs": {
+        "min": 1,
+        "max": 1
+      },
+      "avecBallon": true,
+      "muscles": [],
+      "etapes": [
+        "Place-toi calmement derrière la ligne de fond dès que le point précédent est terminé.",
+        "Observe le terrain adverse pour repérer le joueur en difficulté ou la zone vide à viser.",
+        "Prends une grande inspiration par le nez puis expire lentement pour faire baisser la tension.",
+        "Effectue toujours le même nombre de rebonds au sol avec le ballon pour installer ton rythme.",
+        "Fixe la zone visée et lance ton ballon dès que tu te sens parfaitement calme."
+      ],
+      "pointsCles": [
+        "Repète exactement la même séquence d'actions avant chaque service.",
+        "Privilégie la zone et la précision plutôt que la force brute en fin de jeu.",
+        "Prends le temps de respirer avant d'armer ton geste."
+      ],
+      "repereVisuel": "Sens tes épaules se relâcher sur l'expiration juste avant de fixer la zone à viser.",
+      "aEviter": [
+        {
+          "faute": "Servir dans la précipitation dès le coup de sifflet de l'arbitre.",
+          "correction": "Prends 2 à 3 secondes pour exécuter tes rebonds et ta respiration avant de frapper."
+        },
+        {
+          "faute": "Vouloir frapper trop fort sur les points de fin de set.",
+          "correction": "Assure un service flottant bien placé pour obliger l'adversaire à construire sur une réception difficile."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Répète uniquement les rebonds et la respiration à la maison sans ballon pour créer l'habitude."
+        ],
+        "plusDur": [
+          "Entraîne-toi à exécuter ta routine en situation d'égalité à 23-23 lors des matchs d'entraînement."
+        ]
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "mobilesport",
+          "originalId": "mobilesport",
+          "titre": "mobilesport.ch, Volleyball (cahier pratique, OFSPO)",
+          "url": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2013/10/praxis_2010_61_volley_f.pdf",
+          "licence": "Synthèse originale (document © OFSPO)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "a067f3d3e541a7ad9a65785dd645f6c41b57157377a55f91992a927c25c820b7",
+      "retiree": false
+    },
+    {
+      "id": "f_nypad8cc0anwg20d",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "mental",
+      "titre": "Rebondir après une faute sur le terrain",
+      "resume": "Chaque faute donne un point direct à l'adversaire. Apprends à couper la rumination pour te reconcentrer vite sur l'action suivante et préserver l'énergie du groupe.",
+      "objectif": "Garder ton niveau de jeu et ta concentration après une erreur pour éviter d'enchaîner des fautes consécutives.",
+      "gestes": [
+        "mental",
+        "communication"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": [
+        "Accepte l'erreur immédiatement sans montrer de signe de dépit.",
+        "Effectue un geste de reconnexion court, comme taper dans la main d'un coéquipier.",
+        "Respire profondément et résume la correction en un mot précis.",
+        "Replace-toi en zone de départ en regardant le ballon ou le serveur adverse.",
+        "Encourage ton partenaire pour garder une ambiance focalisée sur les progrès."
+      ],
+      "pointsCles": [
+        "Ne garde jamais la tête basse après un point perdu.",
+        "Appuie-toi sur le collectif pour retrouver de l'énergie.",
+        "Oriente ton attention uniquement sur le point à venir."
+      ],
+      "repereVisuel": "Fixe immédiatement le serveur adverse ou le regard d'un coéquipier au lieu d'observer le sol.",
+      "aEviter": [
+        {
+          "faute": "Ruminer son erreur pendant la mise en place du point suivant.",
+          "correction": "Replace-toi aussitôt et répète-toi une consigne technique simple."
+        },
+        {
+          "faute": "Isoler un partenaire qui vient d'élever le compteur de fautes.",
+          "correction": "Tape dans sa main immédiatement pour renforcer sa confiance."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Annoncer à voix haute une intention claire avant chaque service pour clarifier ton rôle."
+        ],
+        "plusDur": [
+          "S'entraîner avec un enjeu où deux fautes d'affilée remettent le score de l'exercice à zéro."
+        ]
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "mobilesport",
+          "originalId": "mobilesport",
+          "titre": "mobilesport.ch, Volleyball (cahier pratique, OFSPO)",
+          "url": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2013/10/praxis_2010_61_volley_f.pdf",
+          "licence": "Synthèse originale (document © OFSPO)"
+        },
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "40d7a9a45a34c12c43caa5c89d51da3f119940f8077fc44482357ec0b8c9e34d",
+      "retiree": false
+    },
+    {
+      "id": "f_7dgvytknvv0n9pbd",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "mental",
+      "titre": "Bien communiquer et encourager sur le terrain",
+      "resume": "Une bonne communication évite les fautes d'inattention et les collisions. Apprends à annoncer tes balles, guider tes partenaires et maintenir une bonne énergie d'équipe.",
+      "objectif": "Éviter les collisions et clarifier les rôles pour sécuriser la relance et soutenir le moral de l'équipe.",
+      "gestes": [
+        "communication",
+        "mental"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison"
+      ],
+      "materiel": [
+        "aucun"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "muscles": [],
+      "etapes": [
+        "Annonce fort et tôt « J'ai ! » dès que le ballon arrive dans ta zone pour prendre la priorité.",
+        "Avertis tes partenaires si la balle va sortir en criant « Out ! » pour leur éviter une faute.",
+        "Signale le jeu adverse à voix haute comme la position du passeur ou la zone d'attaque à bloquer.",
+        "Félicite systématiquement tes coéquipiers par un mot ou un tape-mains après chaque point.",
+        "Reste positif après une faute et réencourage immédiatement pour maintenir l'intensité."
+      ],
+      "pointsCles": [
+        "Parle fort et avant le contact avec le ballon.",
+        "Utilise des annonces courtes et claires.",
+        "Conserve un esprit positif du premier au dernier point."
+      ],
+      "repereVisuel": "Tes coéquipiers s'écartent immédiatement pour te laisser jouer dès qu'ils t'entendent.",
+      "aEviter": [
+        {
+          "faute": "Parler trop tard ou chuchoter son annonce.",
+          "correction": "Crie ton annonce dès le départ du ballon adverse pour que tout le monde t'entende."
+        },
+        {
+          "faute": "Faire une remarque négative après un point perdu.",
+          "correction": "Encourage ton coéquipier d'un mot simple pour remobiliser l'équipe tout de suite."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "S'entraîner à annoncer la balle lors d'exercices simples de manchette à deux."
+        ],
+        "plusDur": [
+          "Guider l'organisation du contre et de la défense en temps réel pendant un match intense."
+        ]
+      },
+      "precautions": [],
+      "medias": [],
+      "sources": [
+        {
+          "id": "fivb-manuel",
+          "originalId": "fivb-manuel",
+          "titre": "FIVB, Coaches Manual (niveau I)",
+          "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
+          "licence": "Synthèse originale (document © FIVB)"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "4a68decea7dea531a33680fe061541e547edeb5ca76ab28bf7e2a7aef3944a45",
+      "retiree": false
     }
   ],
   "revue": {
@@ -3365,6 +4645,17 @@
       "modele": "gemini-3.5-flash",
       "consignes": 1
     },
+    "f_hwes2f1aj3qj7nq8": {
+      "avertissements": [],
+      "ajouts": [
+        "Ajout de l'option élastique pour permettre la pratique à la maison.",
+        "Lien direct fait entre le renforcement des rotateurs et la prévention lors du smash ou du service au volley."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
     "f_sejyg53xkahwdqbe": {
       "avertissements": [],
       "ajouts": [
@@ -3457,6 +4748,147 @@
       "avertissements": [],
       "ajouts": [
         "Ajout des consignes d'alignement du genou et d'amorti sur l'avant du pied pour la sécurité des articulations au volley."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_8zxs51w5zj2q35xp": {
+      "avertissements": [],
+      "ajouts": [
+        "L'application directe à la prévention des entorses de cheville lors de la retombée de saut au contre ou à l'attaque a été précisée pour le contexte du volley-ball."
+      ],
+      "doutes": [],
+      "fusion": [
+        "balance board (exercises-dataset)"
+      ],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_gz35fs2fa4pmpmqe": {
+      "avertissements": [],
+      "ajouts": [
+        "Ajout du conseil de garder les épaules basses et le buste fixe pour éviter les compensations."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_whrhbp6c1nhxbkwv": {
+      "avertissements": [],
+      "ajouts": [
+        "Le lien explicite avec la prévention des blessures lors des réceptions de saut et des courses rapides au volley a été ajouté pour le contexte sportif."
+      ],
+      "doutes": [],
+      "fusion": [
+        "hamstring stretch (exercises-dataset)"
+      ],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_a4jhx3azxprq8j25": {
+      "avertissements": [],
+      "ajouts": [
+        "Explication du bénéfice spécifique au volley concernant la prévention des tendinites et blessures au saut."
+      ],
+      "doutes": [],
+      "fusion": [
+        "calf stretch with hands against wall (exercises-dataset)"
+      ],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_d33pzdj6wz1yct34": {
+      "avertissements": [],
+      "ajouts": [
+        "Précision sur le blocage des coudes pour cibler spécifiquement les fixateurs d'omoplate.",
+        "Consignes de gainage abdominal et fessier ajoutées pour protéger le bas du dos."
+      ],
+      "doutes": [
+        "Le document mentionne de plier les coudes, ce qui décrit une pompe classique et non une pompe scapulaire réalisée bras tendus."
+      ],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_hjnxfjsxxqyj9avn": {
+      "avertissements": [],
+      "ajouts": [
+        "Ajout du repère d'alignement du genou au-dessus de la pointe des pieds pour concrétiser la bonne posture."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_sddkw3ny1650q88q": {
+      "avertissements": [],
+      "ajouts": [
+        "J'ai précisé le franchissement de la ligne centrale comme la cause principale de contact de pieds entre joueurs au filet."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_hq81wtvadqwnkaf0": {
+      "avertissements": [],
+      "ajouts": [
+        "Précision usuelle sur le fait que la ligne fait partie du terrain."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_6rf0jcpv448vp8x3": {
+      "avertissements": [],
+      "ajouts": [
+        "Présentation de la manchette comme alternative conseillée lors des relances dans la zone des 3 mètres pour aider la compréhension des joueurs loisir."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_3j4c4jh4z3bvytej": {
+      "avertissements": [],
+      "ajouts": [
+        "Rappel de prévention des blessures aux chevilles lors de la retombée près de la ligne centrale."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_pw0mjvhmnfpx3jnm": {
+      "avertissements": [
+        "Mot à remplacer : « rep » (attendu : répétitions)."
+      ],
+      "ajouts": [
+        "La fixation d'un nombre précis de rebonds et la respiration diaphragmatique sont des éléments classiques de préparation mentale ajoutés pour structurer la routine."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_nypad8cc0anwg20d": {
+      "avertissements": [],
+      "ajouts": [
+        "L'utilisation d'un ancrage physique rapide comme taper dans les mains est un outil standard de préparation mentale pour réinitialiser la concentration."
+      ],
+      "doutes": [],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_7dgvytknvv0n9pbd": {
+      "avertissements": [],
+      "ajouts": [
+        "Les termes précis d'annonce sur le terrain ont été ajoutés pour donner un repère concret au joueur loisir."
       ],
       "doutes": [],
       "fusion": [],
