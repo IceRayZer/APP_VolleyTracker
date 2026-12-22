@@ -1,31 +1,31 @@
 # Rapport du lot « validation »
 
-- Généré le : 2026-12-21T10:43:44.563Z
+- Généré le : 2026-12-22T10:20:22.642Z
 - Modèle : gemini-3.5-flash
 - Consignes : version 1 (scripts/base/consignes.ts)
-- 47 fiches dans le pack (26 inchangées, 7 refusées, 9 reportées, 6 sans source disponible). Arrêt avant la fin : Quota gratuit atteint : Quota gratuit atteint pour le moment. (You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h)
+- 47 fiches dans le pack (47 inchangées, 1 refusée).
 
 ## Fiches
 
 | Domaine | Fiche | Statut | Sources | À vérifier |
 | --- | --- | --- | --- | --- |
-| Technique avec ballon | Réussir sa manchette : posture et plateau | refusée | fivb-manuel, wikipedia-fr | 1 |
-| Technique avec ballon | Réussir la passe haute à deux mains | refusée | fivb-manuel, wikipedia-fr | 2 |
-| Technique avec ballon | Réussir son service par en dessous | refusée | fivb-manuel, fivb-regles | 1 |
-| Technique avec ballon | Service flottant par-dessus l'épaule | refusée | fivb-manuel, wikipedia-fr | 2 |
-| Technique avec ballon | Réussir son élan d'attaque et sa frappe | refusée | fivb-manuel, wikipedia-fr | 1 |
-| Technique avec ballon | Réussir son contre au volley-ball | refusée | fivb-manuel, fivb-regles | 1 |
-| Technique avec ballon | Réussir sa défense basse sur attaque | sans source disponible | fivb-manuel | 2 |
-| Technique avec ballon | Alternance manchette et passe haute au mur | refusée | fivb-manuel, mobilesport | 1 |
-| Technique avec ballon | Échange à deux par-dessus le filet | reportée | mobilesport, fivb-manuel | 1 |
-| Technique avec ballon | Réception en trio vers zone passeur | reportée | fivb-manuel, mobilesport | 2 |
-| Placement et tactique | Les cinq postes du volley ball expliqués | reportée | wikipedia-fr, fivb-manuel | 2 |
+| Technique avec ballon | Réussir sa manchette : posture et plateau | inchangée | fivb-manuel, wikipedia-fr | 1 |
+| Technique avec ballon | Réussir la passe haute à deux mains | inchangée | fivb-manuel, wikipedia-fr | 2 |
+| Technique avec ballon | Réussir son service par en dessous | inchangée | fivb-manuel, fivb-regles | 1 |
+| Technique avec ballon | Service flottant par-dessus l'épaule | inchangée | fivb-manuel, wikipedia-fr | 2 |
+| Technique avec ballon | Réussir son élan d'attaque et sa frappe | inchangée | fivb-manuel, wikipedia-fr | 1 |
+| Technique avec ballon | Réussir son contre au volley-ball | inchangée | fivb-manuel, fivb-regles | 1 |
+| Technique avec ballon | Réussir sa défense basse sur attaque | inchangée | fivb-manuel | 2 |
+| Technique avec ballon | Alternance manchette et passe haute au mur | inchangée | fivb-manuel, mobilesport | 1 |
+| Technique avec ballon | Échange à deux par-dessus le filet | inchangée | mobilesport, fivb-manuel | 1 |
+| Technique avec ballon | Réception en trio vers zone passeur | inchangée | fivb-manuel, mobilesport | 2 |
+| Placement et tactique | Les cinq postes du volley ball expliqués | inchangée | wikipedia-fr, fivb-manuel | 2 |
 | Placement et tactique | Les positions 1 à 6 et la rotation | inchangée | fivb-regles, wikipedia-fr | 2 |
 | Placement et tactique | Comprendre la faute de position au service | inchangée | fivb-regles | 2 |
-| Placement et tactique | Comprendre le système de jeu 4-2 | sans source disponible | fivb-manuel | 2 |
-| Placement et tactique | Comprendre le système tactique 5-1 | sans source disponible | fivb-manuel | 4 |
-| Placement et tactique | La réception de service à cinq en W | sans source disponible | fivb-manuel | 2 |
-| Placement et tactique | Couvrir son attaquant au volley | sans source disponible | fivb-manuel | 1 |
+| Placement et tactique | Comprendre le système de jeu 4-2 | inchangée | fivb-manuel | 2 |
+| Placement et tactique | Comprendre le système tactique 5-1 | inchangée | fivb-manuel | 4 |
+| Placement et tactique | La réception de service à cinq en W | inchangée | fivb-manuel | 2 |
+| Placement et tactique | Couvrir son attaquant au volley | inchangée | fivb-manuel | 1 |
 | Renforcement musculaire | Squat au poids du corps pour l'impulsion | inchangée | free-exercise-db | 3 |
 | Renforcement musculaire | Fentes marchées au poids du corps | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Renforcement musculaire | Pompes au sol pour le volley | inchangée | free-exercise-db, exercises-dataset | 1 |
@@ -44,97 +44,25 @@
 | Détente, appuis, vitesse | Sauts latéraux au-dessus de plots | inchangée | free-exercise-db | 1 |
 | Détente, appuis, vitesse | Skater hops : sauts de patineur latéraux | inchangée | exercises-dataset | 1 |
 | Mobilité, prévention, récup | Proprioception et équilibre sur planche d'équilibre | inchangée | free-exercise-db, exercises-dataset | 1 |
-| Mobilité, prévention, récup | Rotation externe de l'épaule à l'élastique | reportée | free-exercise-db, volleyveilig | 1 |
+| Mobilité, prévention, récup | Rotation externe de l'épaule à l'élastique | inchangée | free-exercise-db, volleyveilig | 1 |
 | Mobilité, prévention, récup | Étirement des ischio-jambiers pour le volley | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Mobilité, prévention, récup | Étirement des mollets face au mur | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Mobilité, prévention, récup | Pompes scapulaires : renforcer et stabiliser l'épaule | inchangée | exercises-dataset | 3 |
-| Mobilité, prévention, récup | prevention/echauffement-volleyveilig | reportée |  |  |
-| Mobilité, prévention, récup | Protéger ses genoux face aux sauts | reportée | fivb-manuel, volleyveilig | 1 |
-| Mobilité, prévention, récup | Protéger ses chevilles au filet et éviter la récidive | reportée | fivb-manuel, volleyveilig | 1 |
+| Mobilité, prévention, récup | prevention/echauffement-volleyveilig | refusée |  |  |
+| Mobilité, prévention, récup | Protéger ses genoux face aux sauts | inchangée | fivb-manuel, volleyveilig | 1 |
+| Mobilité, prévention, récup | Protéger ses chevilles au filet et éviter la récidive | inchangée | fivb-manuel, volleyveilig | 1 |
 | Mental et règles | Comprendre les règles de base du volley | inchangée | fivb-regles | 1 |
 | Mental et règles | Tout comprendre sur le rôle du libéro | inchangée | fivb-regles, wikipedia-fr | 1 |
 | Mental et règles | Fautes au filet et sous le filet | inchangée | fivb-regles | 1 |
-| Mental et règles | Créer ta routine de service avant chaque point | reportée | fivb-manuel, mobilesport | 2 |
-| Mental et règles | Rebondir après une faute sur le terrain | reportée | mobilesport, fivb-manuel | 1 |
-| Mental et règles | Bien communiquer et encourager sur le terrain | sans source disponible | fivb-manuel | 1 |
+| Mental et règles | Créer ta routine de service avant chaque point | inchangée | fivb-manuel, mobilesport | 2 |
+| Mental et règles | Rebondir après une faute sur le terrain | inchangée | mobilesport, fivb-manuel | 1 |
+| Mental et règles | Bien communiquer et encourager sur le terrain | inchangée | fivb-manuel | 1 |
 
 ## Refusées ou impossibles
 
-### technique/manchette
+### prevention/echauffement-volleyveilig
 
 - Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### technique/passe-haute
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### technique/service-bas
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### technique/service-flottant
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### technique/attaque-elan
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### technique/contre
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### technique/defense-basse
-
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### technique/mur-seul
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### placement/systeme-4-2
-
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### placement/systeme-5-1
-
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### placement/reception-en-w
-
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### placement/couverture-attaque
-
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-### mental/communication
-
-- Source : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-
-## Sources indisponibles (fiche faite avec les autres)
-
-- technique/manchette : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- technique/passe-haute : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- technique/service-bas : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- technique/service-flottant : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- technique/attaque-elan : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- technique/contre : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- technique/mur-seul : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- technique/a-deux-au-filet : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- technique/reception-a-trois : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- placement/postes : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- prevention/genou-sauteur : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- prevention/cheville : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- mental/routine-service : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
-- mental/apres-une-erreur : Presque rien à lire : https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf
 
 ## Dédoublonnage
 
