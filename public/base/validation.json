@@ -3,7 +3,7 @@
   "lot": "validation",
   "consignes": 1,
   "modele": "gemini-3.5-flash",
-  "genereLe": "2026-12-23T10:01:28.685Z",
+  "genereLe": "2026-12-24T10:25:13.968Z",
   "fiches": [
     {
       "id": "f_aydn9bnpnqtxsdh4",
@@ -3734,6 +3734,91 @@
       "retiree": false
     },
     {
+      "id": "f_zr1kykgd6w2n93ds",
+      "alias": [],
+      "type": "conseil",
+      "domaine": "prevention",
+      "titre": "Échauffement de prévention VolleyVeilig en 15 minutes",
+      "resume": "Découvre la routine d'échauffement en 4 blocs pour préparer ton corps avant chaque séance. Elle protège tes genoux, tes épaules, tes chevilles et tes poignets.",
+      "objectif": "Prévenir les blessures aux épaules, genoux, chevilles et poignets pour jouer toute la saison sans douleur.",
+      "gestes": [
+        "prevention",
+        "physique"
+      ],
+      "postes": [],
+      "niveau": "debutant",
+      "lieux": [
+        "salle",
+        "maison",
+        "exterieur",
+        "plage"
+      ],
+      "materiel": [
+        "elastique"
+      ],
+      "joueurs": {
+        "min": 1
+      },
+      "avecBallon": false,
+      "dureeMin": 15,
+      "muscles": [
+        "quadriceps",
+        "fessiers",
+        "abdominaux",
+        "coiffe des rotateurs",
+        "deltoïdes",
+        "mollets"
+      ],
+      "etapes": [
+        "Active ton cœur pendant 2 à 3 minutes avec de la course légère, des pas chassés et des montées de genoux.",
+        "Enchaîne avec 2 à 3 minutes de gainage ventral et latéral pour stabiliser ton tronc.",
+        "Consacre 4 à 5 minutes au renforcement des genoux avec des squats et des fentes contrôlés.",
+        "Consacre 4 à 5 minutes aux épaules avec des rotations externes à l'élastique pour renforcer la coiffe des rotateurs.",
+        "Travaille l'équilibre sur une jambe tout au long du programme pour renforcer tes chevilles."
+      ],
+      "pointsCles": [
+        "Respecte l'ordre précis des 4 blocs d'échauffement.",
+        "Priorise la qualité de mouvement sur la vitesse d'exécution.",
+        "Réalise cette routine systématiquement avant chaque séance."
+      ],
+      "repereVisuel": "Tu dois sentir une montée en température progressive sans ressentir de fatigue musculaire prématurée.",
+      "aEviter": [
+        {
+          "faute": "Bâcler l'échauffement pour commencer à taper dans le ballon immédiatement.",
+          "correction": "Prends 15 minutes complètes à chaque début de séance pour protéger tes articulations."
+        },
+        {
+          "faute": "Laisser les genoux rentrer vers l'intérieur sur les squats et les fentes.",
+          "correction": "Garde toujours les genoux alignés avec la pointe de tes pieds."
+        }
+      ],
+      "variantes": {
+        "plusFacile": [
+          "Réduis la résistance de l'élastique et fais le gainage sur les genoux."
+        ],
+        "plusDur": [
+          "Augmente la tension de l'élastique et réalise les exercices d'équilibre sur une surface instable."
+        ]
+      },
+      "precautions": [
+        "Si une douleur articulaire apparaît pendant un bloc, stoppe immédiatement l'exercice."
+      ],
+      "medias": [],
+      "sources": [
+        {
+          "id": "volleyveilig",
+          "originalId": "volleyveilig",
+          "titre": "Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/",
+          "licence": "CC BY 4.0",
+          "attribution": "Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0"
+        }
+      ],
+      "verification": "generee",
+      "empreinte": "6640d3fc5d4ffc8d8c83d33ca761aa192e5972ddb238b6b7bcab096a02a29cac",
+      "retiree": false
+    },
+    {
       "id": "f_hjnxfjsxxqyj9avn",
       "alias": [],
       "type": "conseil",
@@ -4809,6 +4894,16 @@
       "doutes": [
         "Le document mentionne de plier les coudes, ce qui décrit une pompe classique et non une pompe scapulaire réalisée bras tendus."
       ],
+      "fusion": [],
+      "modele": "gemini-3.5-flash",
+      "consignes": 1
+    },
+    "f_zr1kykgd6w2n93ds": {
+      "avertissements": [],
+      "ajouts": [
+        "Des exemples d'exercices cardiovasculaires simples comme la course légère ont été ajoutés pour illustrer le premier bloc."
+      ],
+      "doutes": [],
       "fusion": [],
       "modele": "gemini-3.5-flash",
       "consignes": 1

@@ -1,9 +1,9 @@
 # Rapport du lot « validation »
 
-- Généré le : 2026-12-23T10:01:28.685Z
+- Généré le : 2026-12-24T10:25:13.968Z
 - Modèle : gemini-3.5-flash
 - Consignes : version 1 (scripts/base/consignes.ts)
-- 47 fiches dans le pack (47 inchangées, 1 refusée).
+- 48 fiches dans le pack (1 générée, 47 inchangées).
 
 ## Fiches
 
@@ -48,7 +48,7 @@
 | Mobilité, prévention, récup | Étirement des ischio-jambiers pour le volley | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Mobilité, prévention, récup | Étirement des mollets face au mur | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Mobilité, prévention, récup | Pompes scapulaires : renforcer et stabiliser l'épaule | inchangée | exercises-dataset | 3 |
-| Mobilité, prévention, récup | prevention/echauffement-volleyveilig | refusée |  |  |
+| Mobilité, prévention, récup | Échauffement de prévention VolleyVeilig en 15 minutes | générée | volleyveilig | 1 |
 | Mobilité, prévention, récup | Protéger ses genoux face aux sauts | inchangée | fivb-manuel, volleyveilig | 1 |
 | Mobilité, prévention, récup | Protéger ses chevilles au filet et éviter la récidive | inchangée | fivb-manuel, volleyveilig | 1 |
 | Mental et règles | Comprendre les règles de base du volley | inchangée | fivb-regles | 1 |
@@ -57,12 +57,6 @@
 | Mental et règles | Créer ta routine de service avant chaque point | inchangée | fivb-manuel, mobilesport | 2 |
 | Mental et règles | Rebondir après une faute sur le terrain | inchangée | mobilesport, fivb-manuel | 1 |
 | Mental et règles | Bien communiquer et encourager sur le terrain | inchangée | fivb-manuel | 1 |
-
-## Refusées ou impossibles
-
-### prevention/echauffement-volleyveilig
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
 
 ## Dédoublonnage
 
@@ -253,6 +247,10 @@
 - Doute sur la source : Le document mentionne de plier les coudes, ce qui décrit une pompe classique et non une pompe scapulaire réalisée bras tendus.
 - Ajout hors source : Précision sur le blocage des coudes pour cibler spécifiquement les fixateurs d'omoplate.
 - Ajout hors source : Consignes de gainage abdominal et fessier ajoutées pour protéger le bas du dos.
+
+### Échauffement de prévention VolleyVeilig en 15 minutes
+
+- Ajout hors source : Des exemples d'exercices cardiovasculaires simples comme la course légère ont été ajoutés pour illustrer le premier bloc.
 
 ### Protéger ses genoux face aux sauts
 
