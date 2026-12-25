@@ -1,9 +1,9 @@
 # Rapport du lot « validation »
 
-- Généré le : 2026-12-24T10:25:13.968Z
+- Généré le : 2026-12-25T10:34:49.618Z
 - Modèle : gemini-3.5-flash
 - Consignes : version 1 (scripts/base/consignes.ts)
-- 48 fiches dans le pack (1 générée, 47 inchangées).
+- 48 fiches dans le pack (48 inchangées).
 
 ## Fiches
 
@@ -48,7 +48,7 @@
 | Mobilité, prévention, récup | Étirement des ischio-jambiers pour le volley | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Mobilité, prévention, récup | Étirement des mollets face au mur | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Mobilité, prévention, récup | Pompes scapulaires : renforcer et stabiliser l'épaule | inchangée | exercises-dataset | 3 |
-| Mobilité, prévention, récup | Échauffement de prévention VolleyVeilig en 15 minutes | générée | volleyveilig | 1 |
+| Mobilité, prévention, récup | Échauffement de prévention VolleyVeilig en 15 minutes | inchangée | volleyveilig | 1 |
 | Mobilité, prévention, récup | Protéger ses genoux face aux sauts | inchangée | fivb-manuel, volleyveilig | 1 |
 | Mobilité, prévention, récup | Protéger ses chevilles au filet et éviter la récidive | inchangée | fivb-manuel, volleyveilig | 1 |
 | Mental et règles | Comprendre les règles de base du volley | inchangée | fivb-regles | 1 |
