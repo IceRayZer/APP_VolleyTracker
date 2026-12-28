@@ -1,6 +1,6 @@
 # Rapport du lot « validation »
 
-- Généré le : 2026-12-27T10:18:09.218Z
+- Généré le : 2026-12-28T11:32:29.321Z
 - Modèle : gemini-3.5-flash
 - Consignes : version 1 (scripts/base/consignes.ts)
 - 48 fiches dans le pack (48 inchangées).
