@@ -3,7 +3,7 @@
   "lot": "validation",
   "consignes": 1,
   "modele": "gemini-3.5-flash",
-  "genereLe": "2026-12-30T10:49:08.380Z",
+  "genereLe": "2026-12-31T11:00:21.981Z",
   "fiches": [
     {
       "id": "f_aydn9bnpnqtxsdh4",
@@ -3317,14 +3317,14 @@
       "alias": [],
       "type": "exercice",
       "domaine": "prevention",
-      "titre": "Rotation externe à l'élastique pour l'épaule",
-      "resume": "Cet exercice renforce la coiffe des rotateurs à l'aide d'un élastique. Il prévient les douleurs d'épaule causées par la répétition des attaques et des services.",
-      "objectif": "Stabiliser l'épaule et renforcer la coiffe des rotateurs pour éviter les blessures liées aux frappes d'attaque et de service.",
+      "titre": "Rotation externe de l'épaule à l'élastique",
+      "resume": "Renforce la coiffe des rotateurs avec un élastique. Cet exercice protège ton épaule des douleurs liées aux attaques et services répétés.",
+      "objectif": "Protéger l'épaule de l'attaquant et prévenir les blessures de la coiffe des rotateurs causées par les répétitions de smashs.",
       "gestes": [
-        "service",
         "attaque",
-        "physique",
-        "prevention"
+        "service",
+        "prevention",
+        "physique"
       ],
       "postes": [],
       "niveau": "debutant",
@@ -3344,8 +3344,7 @@
       "dureeMin": 5,
       "dosage": {
         "series": 3,
-        "repetitions": "12 à 15 par côté",
-        "duree": "0",
+        "repetitions": "10 à 12 par côté",
         "repos": "45 s"
       },
       "muscles": [
@@ -3353,38 +3352,38 @@
         "deltoïdes"
       ],
       "etapes": [
-        "Fixe ton élastique à un poteau ou une poignée de porte, exactement à hauteur de ton coude.",
-        "Place-toi de profil par rapport à l'attache et cale une serviette roulée entre ton coude et ton flanc.",
-        "Plie le coude à 90 degrés et saisis l'élastique, ta main se trouvant devant ton ventre.",
-        "Pivote l'avant-bras vers l'extérieur sans décoller le coude de la serviette.",
-        "Marque une courte pause en fin de mouvement, puis reviens lentement à la position initiale."
+        "Attache l'élastique à un poteau à la hauteur de ton coude.",
+        "Mets-toi de profil par rapport au point d'ancrage de l'élastique.",
+        "Saisis l'élastique avec la main la plus éloignée du poteau.",
+        "Plie ton coude à 90 degrés et colle-le fermement contre tes côtes.",
+        "Pivote l'avant-bras vers l'extérieur sans décoller le coude du buste.",
+        "Marque un bref temps d'arrêt puis reviens lentement en position initiale."
       ],
       "pointsCles": [
-        "Garde le coude scellé contre le buste tout au long du geste.",
-        "Contrôle le retour de l'élastique sans le laisser te tirer brutalement.",
-        "Maintiens le buste fixe et le regard droit devant toi."
+        "Garde le coude scellé contre ton flanc pendant tout le mouvement.",
+        "Contrôle le retour de l'élastique sans te laisser embarquer."
       ],
-      "repereVisuel": "Tu dois sentir une brûlure légère à l'arrière et sur le côté de l'épaule sans bouger le reste du corps.",
+      "repereVisuel": "Ton coude reste parfaitement immobile contre tes côtes comme une charnière de porte.",
       "aEviter": [
         {
-          "faute": "Décoller le coude du flanc pendant la rotation.",
-          "correction": "Serre fermement la serviette roulée sous ton aisselle pendant toute la série."
+          "faute": "Décoller le coude du buste pendant la rotation.",
+          "correction": "Place un petit rouleau ou une serviette sous ton aisselle et presse-le sans le laisser tomber."
         },
         {
-          "faute": "Tourner le buste pour compenser le manque d'amplitude.",
-          "correction": "Engage ton gainage et fais pivoter uniquement l'avant-bras."
+          "faute": "Pivoter le buste pour aider le mouvement.",
+          "correction": "Garde tes deux épaules et tes hanches immobiles bien de face."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Utilise un élastique très souple ou réalise le mouvement sans résistance à vide."
+          "Rapproche-toi du point d'ancrage pour réduire la tension de l'élastique."
         ],
         "plusDur": [
-          "Maintiens la position finale en rotation externe pendant 3 secondes avant de revenir."
+          "Maintiens la position finale deux secondes avant d'effectuer le retour contrôlé."
         ]
       },
       "precautions": [
-        "Ne réalise pas l'exercice si tu ressens une pincette ou une douleur aiguë dans l'articulation."
+        "En cas de pincement ou de douleur dans l'épaule, réduis l'amplitude ou l'intensité."
       ],
       "medias": [
         {
@@ -3406,10 +3405,18 @@
           "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/External_Rotation_with_Band.json",
           "licence": "Unlicense (domaine public)",
           "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "volleyveilig",
+          "originalId": "volleyveilig",
+          "titre": "Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/",
+          "licence": "CC BY 4.0",
+          "attribution": "Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0"
         }
       ],
       "verification": "generee",
-      "empreinte": "eaf7f9d62d84c9bb4515f16a3c2d6d51bc1e20bbd9cd80b1acd2057fadab8a85",
+      "empreinte": "a354934321e77b3c72ad583489f3787adf2b9218bbe410b95e120a079abf6d6a",
       "retiree": false
     },
     {
@@ -3815,13 +3822,13 @@
       "type": "conseil",
       "domaine": "prevention",
       "titre": "Protéger ses genoux lors des sauts",
-      "resume": "La tendinite rotulienne touche souvent les volleyeurs à cause des sauts répétés. Apprends à bien réceptionner tes sauts et à gérer ta fatigue pour préserver tes articulations.",
-      "objectif": "Éviter les douleurs au genou pour sauter en toute sécurité et enchaîner les attaques sans gêne.",
+      "resume": "Apprends à bien amortir tes réceptions et à gérer ta charge de saut pour éviter la tendinite rotulienne, aussi appelée le genou du sauteur. Protège tes articulations à l'attaque et au contre.",
+      "objectif": "Éviter la tendinite rotulienne et sauter puissamment à l'attaque et au contre sans douleur tout au long de la saison.",
       "gestes": [
-        "prevention",
-        "physique",
         "attaque",
-        "contre"
+        "contre",
+        "physique",
+        "prevention"
       ],
       "postes": [],
       "niveau": "debutant",
@@ -3840,41 +3847,46 @@
       "muscles": [
         "quadriceps",
         "fessiers",
-        "ischio-jambiers"
+        "ischio-jambiers",
+        "mollets"
       ],
       "etapes": [
-        "Amortis la réception en fléchissant légèrement les genoux sans descendre en squat profond.",
-        "Garde tes genoux bien dans l'axe de tes pieds lors de l'impulsion et de l'atterrissage.",
-        "Renforce tes fessiers et tes quadriceps pour absorber les impacts à chaque saut.",
-        "Diminue la quantité de sauts à l'entraînement si une gêne apparaît devant le genou.",
-        "Utilise une sangle sous-rotulienne si tu as besoin de soulager la pression sur le tendon."
+        "Aligne tes genoux avec la pointe de tes pieds avant d'impulser et lors de l'atterrissage.",
+        "Amortis chaque réception en fléchissant souplement les cuisses sans descendre trop bas.",
+        "Engage tes fessiers et tes cuisses au contact du sol pour mieux absorber l'impact.",
+        "Surveille le nombre de sauts pendant tes séances et réduis le volume si ton genou chauffe.",
+        "Écoute les signaux d'alerte comme une douleur progressive sur le devant du genou après l'effort."
       ],
       "pointsCles": [
-        "Alignement strict entre les genoux et les pointes de pieds.",
-        "Amorti souple et contrôlé sur l'avant du pied.",
-        "Gestion progressive du volume de sauts pendant la semaine."
+        "Garde les genoux bien alignés dans l'axe des pieds.",
+        "Amortis chaque réception avec les fessiers et les cuisses.",
+        "Réduis la quantité de sauts dès l'apparition d'une gêne."
       ],
-      "repereVisuel": "Tes genoux restent toujours alignés avec tes pieds sans jamais rentrer vers l'intérieur.",
+      "repereVisuel": "À l'atterrissage, tes genoux restent alignés au-dessus de tes pieds sans rentrer vers l'intérieur.",
       "aEviter": [
         {
-          "faute": "Rentrer les genoux vers l'intérieur au moment de sauter ou de réatterrir.",
-          "correction": "Pousse activement tes genoux vers l'extérieur pour les maintenir au-dessus de tes pieds."
+          "faute": "Laisser les genoux rentrer vers l'intérieur à l'impulsion ou à la réception.",
+          "correction": "Pousse tes genoux légèrement vers l'extérieur pour maintenir l'alignement."
         },
         {
-          "faute": "Forcer et continuer à sauter malgré une douleur sous la rotule.",
-          "correction": "Réduis le nombre de sauts ou prends du repos dès que la gêne s'installe."
+          "faute": "Amortir en descendant trop bas en squat profond.",
+          "correction": "Bloque la flexion à un niveau intermédiaire en poussant les fessiers vers l'arrière."
+        },
+        {
+          "faute": "Ignorer une douleur progressive au tendon rotulien et continuer à sauter.",
+          "correction": "Diminue immédiatement le nombre de sauts et renforce tes quadriceps au calme."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Répète des réceptions de saut à vide à faible hauteur pour travailler le bon alignement des genoux."
+          "Entraîne-toi à la réception en sautant depuis une petite marche pour travailler l'amorti sans puissance."
         ],
         "plusDur": [
-          "Intègre des exercices de squat en contrôle excentrique avant le début de la saison pour renforcer le tendon."
+          "Réalise tes réceptions d'attaque avec un arrêt fixe stabilisé sur deux jambes pendant deux secondes."
         ]
       },
       "precautions": [
-        "En cas de douleur vive ou persistante au genou, consulte un professionnel de santé."
+        "En cas de douleur vive au repos ou à la marche, consulte un médecin avant de rejouer."
       ],
       "medias": [],
       "sources": [
@@ -3884,10 +3896,18 @@
           "titre": "FIVB, Coaches Manual (niveau I)",
           "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
           "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "volleyveilig",
+          "originalId": "volleyveilig",
+          "titre": "Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/",
+          "licence": "CC BY 4.0",
+          "attribution": "Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0"
         }
       ],
       "verification": "generee",
-      "empreinte": "d8b4b738a0ad2d10aa630af59e3c429620814a932a75e5744d68670cb6b349ea",
+      "empreinte": "bd778f2fd02bfd71e04934f83db97ca8d0c8ddf4bced7b92e0d568d63004539a",
       "retiree": false
     },
     {
@@ -3896,13 +3916,13 @@
       "type": "conseil",
       "domaine": "prevention",
       "titre": "Éviter les entorses de cheville au filet",
-      "resume": "L'entorse de cheville est la blessure la plus fréquente au volley. Apprends à protéger tes appuis au filet, soigner un choc et renforcer ton équilibre pour rejouer en toute sécurité.",
-      "objectif": "Sécuriser tes réceptions de saut au contre et à l'attaque pour éviter les blessures et jouer en confiance.",
+      "resume": "Découvre les réflexes essentiels pour protéger tes chevilles au filet, rééduquer tes appuis grâce à la proprioception et reprendre le jeu sans risque de récidive.",
+      "objectif": "Sécuriser tes retombées de saut au filet et renforcer ta cheville pour éviter les blessures et les rechutes.",
       "gestes": [
         "contre",
         "attaque",
         "prevention",
-        "physique"
+        "deplacements"
       ],
       "postes": [],
       "niveau": "debutant",
@@ -3918,46 +3938,44 @@
         "max": 1
       },
       "avecBallon": false,
-      "dureeMin": 5,
       "muscles": [
         "mollets",
-        "fessiers",
         "abdominaux"
       ],
       "etapes": [
-        "Contrôle tes retombées au filet : saute de manière verticale sans dépasser la ligne centrale pour ne pas marcher sur un pied adverse.",
-        "En cas de choc, applique les premiers soins : protège la zone, repose-toi, glace 20 minutes, compresse avec un bandeau et élève la cheville.",
-        "Travaille la proprioception : tiens en équilibre sur une seule jambe au sol en ajustant ta posture principalement avec la cheville.",
-        "Complexifie l'équilibre : réalise le maintien sur une jambe en fermant les yeux ou en restant sur un coussin instable.",
-        "Porte une orthèse externe : utilise une chevillère semi-rigide pendant six mois après une entorse pour prévenir les récidives.",
-        "Valide ton retour sur le terrain : reprends le jeu selon ta récupération fonctionnelle complète et non pas uniquement à l'absence de douleur."
+        "Contrôle tes appuis au filet : saute verticalement et retombe bien dans ton terrain sans franchir la ligne centrale.",
+        "En cas de choc ou de torsion, applique le protocole de secours : repose ta cheville, glace-la et élève ta jambe pour limiter le gonflement.",
+        "Consulte un professionnel de santé rapidement si tu as du mal à poser le pied au sol ou si la douleur est forte.",
+        "Travaille la proprioception à l'échauffement : tiens en équilibre sur une seule jambe en ajustant ta stabilité au niveau de la cheville.",
+        "Porte une chevillière adaptée pendant plusieurs mois après une entorse pour maintenir l'articulation lors des matchs.",
+        "Valide ton retour sur le terrain sur la base de tes capacités physiques réelles et non pas seulement sur l'absence de douleur."
       ],
       "pointsCles": [
-        "La plupart des entorses au volley arrivent en retombant sur le pied d'un partenaire ou d'un adversaire au filet.",
-        "Le travail d'équilibre sur une jambe reprogramme les réflexes protecteurs de ton articulation.",
-        "Une chevillère semi-rigide protège efficacement sans augmenter le risque de blessure au genou."
+        "Saute toujours droit pour ne pas atterrir sur le pied d'un adversaire.",
+        "Renforce l'équilibre sur un pied lors de tes échauffements réguliers.",
+        "Utilise un maintien externe lors de la phase de rééducation et de reprise."
       ],
-      "repereVisuel": "Regarde si ton genou reste bien aligné au-dessus de ton pied sans s'effondrer vers l'intérieur lors de tes réceptions.",
+      "repereVisuel": "Ressens un alignement stable du genou et de la cheville au moment où ton pied touche le sol.",
       "aEviter": [
         {
-          "faute": "Rejouer dès que la douleur disparaît sans avoir retravaillé l'équilibre.",
-          "correction": "Attends de retrouver une stabilité et une force fonctionnelles complètes avant de reprendre les matchs."
+          "faute": "Retomber au-delà de la ligne centrale après un contre ou une attaque.",
+          "correction": "Garde ton saut strictement vertical et contrôle ton atterrissage."
         },
         {
-          "faute": "Franchir la ligne centrale en retombant après une attaque ou un contre.",
-          "correction": "Contrôle ton saut pour retomber verticalement dans ton propre camp."
+          "faute": "Rejouer trop tôt dès que la douleur disparaît sans avoir retravaillé l'équilibre.",
+          "correction": "Attends de retrouver une mobilité et une stabilité complètes avant de reprendre les matchs."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Fais l'exercice d'équilibre sur une jambe en gardant une main posée sur un mur pour te stabiliser."
+          "Réalise les exercices d'équilibre sur une jambe en gardant les yeux ouverts sur un sol dur et stable."
         ],
         "plusDur": [
-          "Tiens en équilibre sur une jambe sur une surface instable pendant qu'un partenaire te lance un ballon."
+          "Ferme les yeux ou tiens l'équilibre sur un sol instable tout en attrapant un ballon."
         ]
       },
       "precautions": [
-        "Consulte rapidement un médecin si tu ne peux pas poser le pied au sol après une torsion de la cheville."
+        "En cas d'incapacité à poser le pied au sol ou de forte douleur immédiate, consulte un médecin sans attendre."
       ],
       "medias": [],
       "sources": [
@@ -3967,10 +3985,18 @@
           "titre": "FIVB, Coaches Manual (niveau I)",
           "url": "https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf",
           "licence": "Synthèse originale (document © FIVB)"
+        },
+        {
+          "id": "volleyveilig",
+          "originalId": "volleyveilig",
+          "titre": "Preventing musculoskeletal injuries among recreational adult volleyball players: design of a randomised prospective controlled trial (BMC Musculoskeletal Disorders, 2017)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/",
+          "licence": "CC BY 4.0",
+          "attribution": "Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0"
         }
       ],
       "verification": "generee",
-      "empreinte": "bc3eb1dda41a61256fe3138ea95d75fb0b295baa8d0210fc91f53be7ed163b32",
+      "empreinte": "1f0b2baf685b3751e7e3c6e7a58743a225ec427209dcd3727068b3f371baec84",
       "retiree": false
     },
     {
@@ -4828,7 +4854,7 @@
     "f_gz35fs2fa4pmpmqe": {
       "avertissements": [],
       "ajouts": [
-        "Explication du rôle de cet exercice dans la prévention des blessures de l'épaule liées à l'attaque et au service."
+        "L'utilisation d'une serviette sous l'aisselle est une consigne classique en préparation physique pour garantir le maintien du coude contre le buste."
       ],
       "doutes": [],
       "fusion": [],
@@ -4885,7 +4911,7 @@
     "f_hjnxfjsxxqyj9avn": {
       "avertissements": [],
       "ajouts": [
-        "J'ai précisé qu'il faut amortir en prenant appui sur l'avant du pied pour une meilleure absorption des chocs."
+        "L'entraînement de la réception stabilisée durant deux secondes est un ajout classique de contrôle moteur."
       ],
       "doutes": [],
       "fusion": [],
@@ -4895,7 +4921,7 @@
     "f_sddkw3ny1650q88q": {
       "avertissements": [],
       "ajouts": [
-        "L'auto-grandissement et le maintien du genou aligné sont des basiques de la réathlétisation en sport co."
+        "Le maintien d'un bon alignement genou-cheville à la retombée aide à mieux absorber l'impact du saut."
       ],
       "doutes": [],
       "fusion": [],

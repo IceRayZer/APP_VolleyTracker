@@ -1,9 +1,9 @@
 # Rapport du lot « validation »
 
-- Généré le : 2026-12-30T10:49:08.380Z
+- Généré le : 2026-12-31T11:00:21.981Z
 - Modèle : gemini-3.5-flash
 - Consignes : version 1 (scripts/base/consignes.ts)
-- 48 fiches dans le pack (3 générées, 44 inchangées, 1 sans source disponible).
+- 48 fiches dans le pack (3 générées, 45 inchangées).
 
 ## Fiches
 
@@ -44,31 +44,19 @@
 | Détente, appuis, vitesse | Sauts latéraux au-dessus de plots | inchangée | free-exercise-db | 1 |
 | Détente, appuis, vitesse | Skater hops : sauts de patineur latéraux | inchangée | exercises-dataset | 1 |
 | Mobilité, prévention, récup | Proprioception et équilibre sur planche d'équilibre | inchangée | free-exercise-db, exercises-dataset | 1 |
-| Mobilité, prévention, récup | Rotation externe à l'élastique pour l'épaule | générée | free-exercise-db | 1 |
+| Mobilité, prévention, récup | Rotation externe de l'épaule à l'élastique | générée | free-exercise-db, volleyveilig | 1 |
 | Mobilité, prévention, récup | Étirement des ischio-jambiers pour le volley | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Mobilité, prévention, récup | Étirement des mollets face au mur | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Mobilité, prévention, récup | Pompes scapulaires : renforcer et stabiliser l'épaule | inchangée | exercises-dataset | 3 |
-| Mobilité, prévention, récup | Échauffement de prévention VolleyVeilig en 15 minutes | sans source disponible | volleyveilig | 1 |
-| Mobilité, prévention, récup | Protéger ses genoux lors des sauts | générée | fivb-manuel | 1 |
-| Mobilité, prévention, récup | Éviter les entorses de cheville au filet | générée | fivb-manuel | 1 |
+| Mobilité, prévention, récup | Échauffement de prévention VolleyVeilig en 15 minutes | inchangée | volleyveilig | 1 |
+| Mobilité, prévention, récup | Protéger ses genoux lors des sauts | générée | fivb-manuel, volleyveilig | 1 |
+| Mobilité, prévention, récup | Éviter les entorses de cheville au filet | générée | fivb-manuel, volleyveilig | 1 |
 | Mental et règles | Comprendre les règles de base du volley | inchangée | fivb-regles | 1 |
 | Mental et règles | Tout comprendre sur le rôle du libéro | inchangée | fivb-regles, wikipedia-fr | 1 |
 | Mental et règles | Fautes au filet et sous le filet | inchangée | fivb-regles | 1 |
 | Mental et règles | Créer ta routine de service avant chaque point | inchangée | fivb-manuel, mobilesport | 2 |
 | Mental et règles | Rebondir après une faute sur le terrain | inchangée | mobilesport, fivb-manuel | 1 |
 | Mental et règles | Bien communiquer et encourager sur le terrain | inchangée | fivb-manuel | 1 |
-
-## Refusées ou impossibles
-
-### prevention/echauffement-volleyveilig
-
-- Source : Presque rien à lire : https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/
-
-## Sources indisponibles (fiche faite avec les autres)
-
-- External_Rotation_with_Band : Presque rien à lire : https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/
-- prevention/genou-sauteur : Presque rien à lire : https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/
-- prevention/cheville : Presque rien à lire : https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/
 
 ## Dédoublonnage
 
@@ -242,9 +230,9 @@
 
 - Ajout hors source : L'application directe à la prévention des entorses de cheville lors de la retombée de saut au contre ou à l'attaque a été précisée pour le contexte du volley-ball.
 
-### Rotation externe à l'élastique pour l'épaule
+### Rotation externe de l'épaule à l'élastique
 
-- Ajout hors source : Explication du rôle de cet exercice dans la prévention des blessures de l'épaule liées à l'attaque et au service.
+- Ajout hors source : L'utilisation d'une serviette sous l'aisselle est une consigne classique en préparation physique pour garantir le maintien du coude contre le buste.
 
 ### Étirement des ischio-jambiers pour le volley
 
@@ -266,11 +254,11 @@
 
 ### Protéger ses genoux lors des sauts
 
-- Ajout hors source : J'ai précisé qu'il faut amortir en prenant appui sur l'avant du pied pour une meilleure absorption des chocs.
+- Ajout hors source : L'entraînement de la réception stabilisée durant deux secondes est un ajout classique de contrôle moteur.
 
 ### Éviter les entorses de cheville au filet
 
-- Ajout hors source : L'auto-grandissement et le maintien du genou aligné sont des basiques de la réathlétisation en sport co.
+- Ajout hors source : Le maintien d'un bon alignement genou-cheville à la retombée aide à mieux absorber l'impact du saut.
 
 ### Comprendre les règles de base du volley
 
