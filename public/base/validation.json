@@ -3,7 +3,7 @@
   "lot": "validation",
   "consignes": 1,
   "modele": "gemini-3.5-flash",
-  "genereLe": "2026-12-31T11:00:21.981Z",
+  "genereLe": "2027-01-01T11:12:34.169Z",
   "fiches": [
     {
       "id": "f_aydn9bnpnqtxsdh4",
@@ -1552,17 +1552,18 @@
     {
       "id": "f_ggkeabkxs3jkqv5t",
       "alias": [
-        "f_tk3ha7ytexgydc67"
+        "f_j8fzarvrveb2d4ad"
       ],
       "type": "exercice",
       "domaine": "renfo",
       "titre": "Fentes marchées au poids du corps",
-      "resume": "Les fentes marchées renforcent les cuisses et les fessiers en déplacement. Cet exercice améliore la puissance de tes sauts et ta stabilité en réception basse.",
-      "objectif": "Renforcer le bas du corps pour sauter plus haut au contre et stabiliser tes appuis en réception.",
+      "resume": "Cet exercice de renforcement au poids du corps consiste à enchaîner des fentes en avançant. Il développe la force des cuisses et la stabilité utile sur le terrain.",
+      "objectif": "Renforcer les jambes pour gagner en explosivité sur les déplacements bas et stabiliser tes postures en défense et en réception.",
       "gestes": [
         "physique",
         "deplacements",
-        "prevention"
+        "reception",
+        "defense"
       ],
       "postes": [],
       "niveau": "debutant",
@@ -1582,8 +1583,9 @@
       "dureeMin": 5,
       "dosage": {
         "series": 3,
-        "repetitions": "10 à 12 par jambe",
-        "repos": "60 s"
+        "repetitions": "10 par jambe",
+        "duree": "0",
+        "repos": "1 min"
       },
       "muscles": [
         "quadriceps",
@@ -1592,38 +1594,38 @@
         "mollets"
       ],
       "etapes": [
-        "Tiens-toi debout, pieds écartés à la largeur des épaules, mains sur les hanches.",
-        "Fais un grand pas vers l'avant avec la jambe droite et descends le bassin verticalement.",
-        "Descends jusqu'à ce que ton genou arrière frôle le sol, en gardant le buste bien droit.",
-        "Pousse sur le talon du pied avant pour remonter en ramenant la jambe arrière vers l'avant.",
-        "Enchaîne directement avec une fente sur la jambe gauche en maintenant un rythme contrôlé."
+        "Place-toi debout, pieds écartés de la largeur des épaules, mains sur les hanches.",
+        "Fais un grand pas vers l'avant avec une jambe.",
+        "Plie les deux genoux pour descendre le bassin jusqu'à ce que le genou arrière frôle le sol.",
+        "Pousse sur le talon avant pour remonter et ramène la jambe arrière vers l'avant.",
+        "Enchaîne immédiatement une nouvelle fente avec l'autre jambe en avançant."
       ],
       "pointsCles": [
-        "Garde le buste bien droit pendant tout le déplacement.",
-        "Aligne le genou avant avec la cheville sans le laisser partir vers l'intérieur.",
-        "Pousse fort sur le talon avant pour remonter."
+        "Garde le buste bien droit durant tout le déplacement.",
+        "Aligne le genou avant au-dessus du pied sans qu'il ne rentre vers l'intérieur.",
+        "Pousse dans le talon de la jambe avant pour remonter."
       ],
-      "repereVisuel": "Ton genou avant reste au-dessus de ta cheville pendant que ton genou arrière frôle le sol.",
+      "repereVisuel": "Ton genou avant reste au-dessus de ton pied et ton buste reste bien vertical pendant la descente.",
       "aEviter": [
         {
-          "faute": "Laisser le genou avant rentrer vers l'intérieur à la descente.",
-          "correction": "Pousse le genou vers l'extérieur pour le maintenir aligné avec les orteils."
+          "faute": "Laisser le genou avant dépasser largement la pointe du pied.",
+          "correction": "Fais un pas plus grand vers l'avant pour bien répartir ton poids."
         },
         {
-          "faute": "Se pencher en avant avec le buste pendant le pas.",
-          "correction": "Reste droit et garde tes épaules au-dessus de tes hanches."
+          "faute": "Pencher le buste vers l'avant pendant la descente.",
+          "correction": "Garde le regard droit devant toi et les épaules au-dessus des hanches."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Effectue des fentes statiques sur place sans avancer pour simplifier l'équilibre."
+          "Réalise des fentes statiques sur place sans avancer."
         ],
         "plusDur": [
-          "Ajoute de la charge en tenant un haltère dans chaque main pendant tes déplacements."
+          "Tiens un haltère dans chaque main pendant tes déplacements."
         ]
       },
       "precautions": [
-        "En cas de gêne au genou, réduis l'amplitude de descente."
+        "Si tu ressens une gêne aux genoux, réduis l'amplitude de descente."
       ],
       "medias": [
         {
@@ -1648,30 +1650,30 @@
         },
         {
           "id": "exercises-dataset",
-          "originalId": "1460",
-          "titre": "walking lunge",
+          "originalId": "205",
+          "titre": "Walking Lunge",
           "url": "https://github.com/hasaneyldrm/exercises-dataset",
           "licence": "MIT (texte seulement)",
           "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "462719590db0a4ceb37cb3989b2d7eb7f2ee23f8bcc3c67e4f38c3f9ee75890a",
+      "empreinte": "ebf443fa59d82e0c113a611fedb35d939e57bcbeb0143fa3164d49215b47dd73",
       "retiree": false
     },
     {
       "id": "f_chr95qtsr45a1kk5",
       "alias": [
-        "f_rrxtdn06nhesaajp"
+        "f_hy1xsstpe84zrjtx"
       ],
       "type": "exercice",
       "domaine": "renfo",
-      "titre": "Pompes au sol pour le volley",
-      "resume": "Les pompes renforcent les pectoraux, les épaules et les bras. Cet exercice développe la poussée du haut du corps et le gainage indispensable au contre et à l'attaque.",
-      "objectif": "Développer la force de poussée du haut du corps et le gainage pour stabiliser le contre et gagner en puissance à l'attaque.",
+      "titre": "Pompes au poids du corps",
+      "resume": "Les pompes sont un exercice fondamental de renforcement du haut du corps. Elles renforcent la poussée des bras pour se relever vite après une défense basse et protègent les épaules.",
+      "objectif": "Développer la force du haut du corps pour pousser efficacement au sol et se relever rapidement après une défense.",
       "gestes": [
+        "defense",
         "attaque",
-        "contre",
         "physique",
         "prevention"
       ],
@@ -1704,36 +1706,37 @@
         "abdominaux"
       ],
       "etapes": [
-        "Place tes mains au sol avec un écartement légèrement supérieur à la largeur de tes épaules.",
-        "Tends les jambes derrière toi et reste bien gainé pour former une ligne droite du haut du corps aux talons.",
-        "Descends le buste avec contrôle en fléchissant les coudes jusqu'à ce que ta poitrine frôle le sol.",
-        "Repousse le sol fermement en expirant pour revenir en position haute sans bloquer brusquement les coudes."
+        "Place tes mains au sol légèrement plus écartées que la largeur de tes épaules, bras tendus.",
+        "Tends tes jambes vers l'arrière et garde le corps aligné des épaules jusqu'aux talons.",
+        "Inspire et descends doucement le buste vers le sol en pliant les coudes.",
+        "Frôle le sol avec ta poitrine sans y poser le ventre.",
+        "Expire et pousse fort sur tes mains pour remonter en position initiale."
       ],
       "pointsCles": [
-        "Garde la sangle abdominale contractée tout au long du mouvement.",
-        "Rapproche légèrement les coudes du corps au lieu de les ouvrir à 90 degrés."
+        "Garde les abdominaux et les fessiers contractés tout au long du mouvement.",
+        "Garde les coudes orientés à 45 degrés par rapport au buste."
       ],
-      "repereVisuel": "Fixe un point au sol un peu devant tes mains pour conserver la nuque parfaitement alignée.",
+      "repereVisuel": "Ton corps doit former une ligne droite parfaite de la tête aux pieds pendant toute la descente et la montée.",
       "aEviter": [
         {
-          "faute": "Creuser le bas du dos pendant la remontée.",
-          "correction": "Contracte les fessiers et abaisse le bassin pour maintenir un gainage rectiligne."
+          "faute": "Creuser le bas du dos pendant la poussée.",
+          "correction": "Serre fort les fessiers et les abdominaux pour maintenir le bassin droit."
         },
         {
-          "faute": "Écarter les coudes complètement vers l'extérieur.",
-          "correction": "Oriente tes coudes à environ 45 degrés par rapport au buste pour soulager tes épaules."
+          "faute": "Écarter trop les coudes sur les côtés en forme de T.",
+          "correction": "Rapproche légèrement les coudes du buste pour protéger l'articulation de l'épaule."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Réalise l'exercice les genoux posés au sol pour réduire la charge portée."
+          "Réalise les pompes en posant les genoux au sol ou en appuyant tes mains sur un banc."
         ],
         "plusDur": [
-          "Place tes pieds sur une surface surélevée comme un banc pour accentuer le travail des épaules."
+          "Surélève tes pieds sur un banc pour augmenter la charge sur la poitrine et les épaules."
         ]
       },
       "precautions": [
-        "En cas de gêne aux poignets, réalise l'exercice sur les poings fermés ou avec des poignées."
+        "En cas de gêne aux poignets, réalise les pompes en appui sur les poings fermés."
       ],
       "medias": [
         {
@@ -1758,15 +1761,15 @@
         },
         {
           "id": "exercises-dataset",
-          "originalId": "0662",
-          "titre": "push-up",
+          "originalId": "198",
+          "titre": "Push Up",
           "url": "https://github.com/hasaneyldrm/exercises-dataset",
           "licence": "MIT (texte seulement)",
           "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "467be4629e4e724ce8fac35abf975c638a9053b23d51cca1267752674e275e25",
+      "empreinte": "d8fa35bd1a3e3fc100d533f6647c6c385e313b9dd8d0db6b04d33aada1b58081",
       "retiree": false
     },
     {
@@ -1872,16 +1875,19 @@
     },
     {
       "id": "f_dqr43v88ayexkbd6",
-      "alias": [],
+      "alias": [
+        "f_1rwvypbancqsfmns"
+      ],
       "type": "exercice",
       "domaine": "renfo",
       "titre": "Pont fessier sur une jambe",
-      "resume": "Exercice au poids du corps (Single Leg Glute Bridge) pour renforcer les fessiers. Il développe la puissance d'une jambe pour t'aider à exploser lors de tes appels de saut.",
-      "objectif": "Renforcer la puissance de poussée d'une jambe pour sauter plus haut au contre et à l'attaque.",
+      "resume": "Exercice au poids du corps (« Single Leg Glute Bridge »). Tu lèves le bassin en poussant sur un seul talon pour cibler tes fessiers et améliorer ta puissance d'impulsion.",
+      "objectif": "Améliorer la puissance d'extension des hanches pour sauter plus haut à l'attaque et au contre.",
       "gestes": [
         "physique",
         "prevention",
-        "deplacements"
+        "attaque",
+        "contre"
       ],
       "postes": [],
       "niveau": "debutant",
@@ -1891,7 +1897,7 @@
         "exterieur"
       ],
       "materiel": [
-        "aucun"
+        "tapis"
       ],
       "joueurs": {
         "min": 1,
@@ -1901,48 +1907,50 @@
       "dureeMin": 10,
       "dosage": {
         "series": 3,
-        "repetitions": "8 à 10 par jambe",
+        "repetitions": "10 à 12 par côté",
+        "duree": "0",
         "repos": "45 s à 1 min"
       },
       "muscles": [
         "fessiers",
         "ischio-jambiers",
-        "lombaires",
-        "abdominaux"
+        "abdominaux",
+        "lombaires"
       ],
       "etapes": [
-        "Allonge-toi sur le dos, les genoux pliés et les pieds posés à plat sur le sol.",
-        "Décolle un pied du sol et ramène le genou vers ta poitrine.",
-        "Pousse fort sur le talon du pied au sol pour monter tes hanches vers le haut.",
-        "Monte jusqu'à aligner le genou, les hanches et les épaules, puis marque une courte pause.",
-        "Redescends doucement vers le sol sans poser complètement le bassin avant la répétition suivante."
+        "Allonge-toi sur le dos, genoux pliés et pieds à plat sur le sol.",
+        "Décolle une jambe du sol et ramène le genou vers ta poitrine.",
+        "Pousse fort dans le sol avec le talon resté appuyé pour décoller les fesses.",
+        "Monte le bassin jusqu'à aligner épaules, hanches et genou d'appui.",
+        "Marque une courte pause en haut en contractant bien le fessier.",
+        "Redescends le bassin sous contrôle jusqu'au sol sans relâcher brutalement."
       ],
       "pointsCles": [
-        "Pousse uniquement avec le talon d'appui.",
-        "Garde le bassin bien droit sans laisser pencher une hanche.",
-        "Contracte fortement le fessier en haut du mouvement."
+        "Pousse fermement sur le talon, pas sur les orteils.",
+        "Garde le bassin droit sans le laisser pencher sur le côté.",
+        "Serre les abdominaux pour protéger le bas du dos."
       ],
-      "repereVisuel": "Vérifie que tes épaules, tes hanches et ton genou forment une ligne droite au sommet de la montée.",
+      "repereVisuel": "En position haute, ton buste et ta cuisse d'appui forment une ligne droite continue.",
       "aEviter": [
         {
-          "faute": "Cambrer le bas du dos pour monter le bassin plus haut.",
-          "correction": "Garde les abdominaux gainés et arrête la montée dès que le corps est aligné."
+          "faute": "Creuser le bas du dos en haut du mouvement pour monter plus haut.",
+          "correction": "Serre le ventre et aligne simplement le bassin sans forcer sur les lombaires."
         },
         {
-          "faute": "Pousser avec la pointe du pied.",
-          "correction": "Garde tout le poids du corps concentré sur le talon enfoncé dans le sol."
+          "faute": "Pousser avec le bout du pied.",
+          "correction": "Garde tout le poids du corps concentré dans le talon."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Fais le pont fessier classique en gardant les deux pieds posés au sol."
+          "Fais l'exercice en gardant les deux pieds posés au sol à largeur des épaules."
         ],
         "plusDur": [
-          "Pose un haltère léger ou un disque de muscu sur tes hanches pour ajouter de la charge."
+          "Pose un disque ou un haltère léger sur ton bassin pour ajouter de la résistance."
         ]
       },
       "precautions": [
-        "Si tu ressens une tension au niveau des lombaires, réduis l'amplitude et verrouille davantage ton gainage."
+        "Échauffe tes fessiers et tes ischio-jambiers avant de commencer la série."
       ],
       "medias": [
         {
@@ -1964,25 +1972,35 @@
           "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Single_Leg_Glute_Bridge.json",
           "licence": "Unlicense (domaine public)",
           "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "358",
+          "titre": "Single Leg Glute Bridge",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "8765a141c893265bebb18bd68a9fa62ea030165ab6f1d1cde4af9fd636538188",
+      "empreinte": "49c6d276a28e6932ee8e32718f761f5cc8b830735158268d00c9c092e5798148",
       "retiree": false
     },
     {
       "id": "f_d9gxw9ykx37gzg4n",
       "alias": [
-        "f_1rfyf4jhgcv5qsrv"
+        "f_7nn3df1dymffpvra"
       ],
       "type": "exercice",
       "domaine": "renfo",
-      "titre": "Le Dead bug pour le gainage",
-      "resume": "Le Dead bug (qui signifie « insecte mort ») est un exercice de gainage sur le dos. Il renforce tes abdominaux et t'apprend à garder le dos plat et stable pendant le jeu.",
-      "objectif": "Stabiliser le buste pour garder un bon équilibre lors des attaques et des réceptions sans creuser le bas du dos.",
+      "titre": "Dead Bug : gainage du tronc",
+      "resume": "Le Dead Bug (ou « insecte mort ») est un exercice de gainage sur le dos. Il renforce tes abdominaux profonds tout en protégeant tes lombaires.",
+      "objectif": "Renforcer tes abdominaux profonds pour maintenir un tronc stable pendant tes attaques et tes passes hautes.",
       "gestes": [
         "physique",
-        "prevention"
+        "prevention",
+        "attaque",
+        "passe"
       ],
       "postes": [],
       "niveau": "debutant",
@@ -2007,43 +2025,43 @@
       },
       "muscles": [
         "abdominaux",
-        "fléchisseurs de la hanche",
+        "fessiers",
         "lombaires"
       ],
       "etapes": [
-        "Allonge-toi sur le dos sur un tapis, les bras tendus vers le plafond.",
-        "Lève les jambes en fléchissant les genoux et les hanches à 90 degrés.",
+        "Allonge-toi sur le dos sur un tapis avec les bras tendus vers le plafond.",
+        "Plie les genoux et les hanches à 90 degrés pour lever les pieds.",
         "Plaque le bas de ton dos contre le sol en contractant tes abdominaux et tes fessiers.",
-        "Tends et abaisse lentement la jambe droite et le bras gauche vers le sol sans toucher le sol.",
-        "Marque une courte pause au ras du sol, puis reviens en position initiale sous contrôle.",
-        "Fais le même mouvement avec la jambe gauche et le bras droit, puis alterne."
+        "Tends doucement une jambe vers l'avant jusqu'à ce qu'elle frôle le sol.",
+        "Garde le dos bien à plat sur le tapis durant toute la descente.",
+        "Reviens en position initiale puis fais la même chose avec l'autre jambe."
       ],
       "pointsCles": [
-        "Garde le bas du dos complètement collé au sol du début à la fin.",
-        "Expire fortement par la bouche en descendant les membres pour bien gainer.",
-        "Contrôle la descente et la remontée sans utiliser l'élan."
+        "Plaque le bas du dos au sol pendant toute la durée du mouvement.",
+        "Expire fort par la bouche en tendant la jambe.",
+        "Maintiens un rythme lent et contrôlé sans utiliser l'élan."
       ],
-      "repereVisuel": "Tu ne dois jamais pouvoir passer ta main sous le bas de ton dos pendant le mouvement.",
+      "repereVisuel": "Ton bas du dos doit rester scellé au sol sans qu'aucun espace ne se crée sous tes lombaires.",
       "aEviter": [
         {
-          "faute": "Creuser le bas du dos quand la jambe descend.",
-          "correction": "Descends la jambe moins bas et concentre-toi sur le plaquage des lombaires au sol."
+          "faute": "Creuser le bas du dos lorsque la jambe descend.",
+          "correction": "Réduis l'amplitude de descente de la jambe pour garder le dos plaqué."
         },
         {
-          "faute": "Tendre le bras et la jambe du même côté en même temps.",
-          "correction": "Alterne toujours en croisant les côtés : bras droit avec jambe gauche, puis bras gauche avec jambe droite."
+          "faute": "Bloquer sa respiration pendant l'effort.",
+          "correction": "Expire progressivement à l'effort puis inspire au retour."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Bouge seulement les jambes en gardant les deux bras immobiles pointés vers le plafond."
+          "Garde les genoux pliés à 90 degrés et viens simplement toucher le sol avec le talon."
         ],
         "plusDur": [
-          "Place un élastique court autour de tes pieds pour ajouter de la résistance lors de l'extension."
+          "Tends simultanément le bras opposé derrière la tête lorsque tu allonges la jambe."
         ]
       },
       "precautions": [
-        "Arrête l'exercice si tu ressens une douleur aiguë ou un pincement dans le bas du dos."
+        "Arrête l'exercice si tu ressens une pince ou une douleur aiguë dans le bas du dos."
       ],
       "medias": [
         {
@@ -2068,25 +2086,27 @@
         },
         {
           "id": "exercises-dataset",
-          "originalId": "0276",
-          "titre": "dead bug",
+          "originalId": "255",
+          "titre": "Dead Bug",
           "url": "https://github.com/hasaneyldrm/exercises-dataset",
           "licence": "MIT (texte seulement)",
           "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "e3d6b9c1527fd514d8a535870d63bd3c5da238132cad4610e2b494651e1b598a",
+      "empreinte": "55352ffce90adc8c90c2be4edd015fde2cab3f44dc5275a627bfee94a68ee715",
       "retiree": false
     },
     {
       "id": "f_zq4dccte6v9bamdg",
-      "alias": [],
+      "alias": [
+        "f_pf5drwgsdjr06sc7"
+      ],
       "type": "exercice",
       "domaine": "renfo",
-      "titre": "Exercice du Superman pour le dos",
-      "resume": "L'exercice du Superman renforce le bas du dos, les fessiers et les ischio-jambiers. Il t'aide à gainer ton buste lors des attaques et à protéger tes lombaires à la réception.",
-      "objectif": "Renforcer la chaîne postérieure pour stabiliser ton buste en l'air pendant le smash et sécuriser tes réceptions de saut.",
+      "titre": "Le Superman pour le dos et l'attaque",
+      "resume": "Allongé sur le ventre, lève le buste et les jambes pour renforcer la chaîne postérieure. Cet exercice améliore l'armer de bras en attaque et protège tes lombaires.",
+      "objectif": "Renforcer le bas du dos et les fessiers pour améliorer la puissance d'armer en attaque et protéger les lombaires aux réceptions d'impulsion.",
       "gestes": [
         "physique",
         "prevention",
@@ -2111,7 +2131,7 @@
       "dosage": {
         "series": 3,
         "repetitions": "10 à 12",
-        "duree": "2 s de maintien par répétition",
+        "duree": "2 s par rep",
         "repos": "45 s"
       },
       "muscles": [
@@ -2120,37 +2140,37 @@
         "ischio-jambiers"
       ],
       "etapes": [
-        "Allonge-toi à plat ventre sur ton tapis, les jambes tendues et les bras allongés au-dessus de la tête.",
-        "En expirant, décolle simultanément tes bras, ta poitrine et tes jambes du sol.",
-        "Maintiens cette position relevée pendant 2 secondes en contractant fortement le bas du dos et les fessiers.",
-        "Redescends lentement la poitrine, les bras et les jambes en inspirant pour revenir à la position de départ."
+        "Allonge-toi à plat ventre sur le tapis, les bras tendus devant toi dans le prolongement du corps.",
+        "Expire en décollant simultanément ta poitrine, tes bras et tes jambes du sol.",
+        "Contracte bien le bas du dos et les fessiers, puis maintiens la position haute pendant 2 secondes.",
+        "Inspire en redescendant doucement le buste, les bras et les jambes au sol avec contrôle."
       ],
       "pointsCles": [
-        "Garde le regard fixé vers le sol pour préserver l'alignement des cervicales.",
-        "Contracte volontairement les fessiers et le bas du dos en position haute.",
-        "Contrôle la descente sans laisser retomber ton corps brutalement."
+        "Garde la tête alignée avec la colonne en regardant le sol.",
+        "Contracte volontairement les fessiers à chaque élévation.",
+        "Effectue des mouvements fluides sans donner d'à-coups."
       ],
-      "repereVisuel": "Ton buste et tes cuisses sont décollés du sol pour former une courbe gainée.",
+      "repereVisuel": "Visualise ton corps étiré au maximum comme si on te tirait par les mains et par les pieds.",
       "aEviter": [
         {
-          "faute": "Relever la tête vers l'avant pour regarder devant toi.",
-          "correction": "Garde le menton légèrement rentré et le regard vers le sol pour ne pas casser la nuque."
+          "faute": "Relever la tête vers l'avant et casser la nuque.",
+          "correction": "Garde le regard braqué vers le tapis pour protéger tes cervicales."
         },
         {
-          "faute": "Chercher à monter trop haut en creusant brutalement le dos.",
-          "correction": "Décolle le buste et les jambes de quelques centimètres de façon fluide et contrôlée."
+          "faute": "Chercher une hauteur excessive en creusant le dos de manière brutale.",
+          "correction": "Privilégie l'allongement du corps et une montée contrôlée de quelques centimètres."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Décolle uniquement le bras droit et la jambe gauche en même temps, puis alterne de l'autre côté."
+          "Lève alternativement le bras droit avec la jambe gauche, puis l'inverse."
         ],
         "plusDur": [
-          "Maintiens la position haute pendant 5 secondes complètes à chaque répétition."
+          "Maintiens la position haute pendant 5 secondes ou effectue de petits battements légers."
         ]
       },
       "precautions": [
-        "Arrête l'exercice si tu ressens un pincement ou une douleur aiguë dans le bas du dos."
+        "En cas de pincement douloureux au bas du dos, réduis l'amplitude ou stoppe l'exercice."
       ],
       "medias": [
         {
@@ -2172,10 +2192,18 @@
           "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Superman.json",
           "licence": "Unlicense (domaine public)",
           "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "204",
+          "titre": "Supermans",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "dd4cac88d5d28d95e4919522c312ae1584994e3c50635e0ea86888f37b31dfad",
+      "empreinte": "f88e7530eb2982361e2d5e27f1cfb3e93a8e9ed3372156bf6f25639300a4bd0f",
       "retiree": false
     },
     {
@@ -2587,20 +2615,20 @@
     {
       "id": "f_zvxwpx5bjpz54whx",
       "alias": [
-        "f_anms93wh9h6y656t"
+        "f_9v0e6hjvxt3fmd0k"
       ],
       "type": "exercice",
       "domaine": "detente",
-      "titre": "Jump squat au poids du corps",
-      "resume": "Le jump squat est un squat sauté dynamique (exercice d'impulsion sans charge). Il développe l'explosivité des cuisses et des fessiers pour t'aider à sauter plus haut au filet.",
-      "objectif": "Développer la puissance de tes jambes pour sauter plus haut au contre et lors des attaques.",
+      "titre": "Squat sauté sans charge pour la détente",
+      "resume": "Le squat sauté mains croisées développe la puissance explosive de tes cuisses et mollets. Cet exercice sans matériel augmente ta hauteur de saut au contre et à l'attaque.",
+      "objectif": "Développer la puissance explosive des jambes pour sauter plus haut et plus vite au contre et à l'attaque.",
       "gestes": [
+        "physique",
         "attaque",
-        "contre",
-        "physique"
+        "contre"
       ],
       "postes": [],
-      "niveau": "debutant",
+      "niveau": "intermediaire",
       "lieux": [
         "salle",
         "maison",
@@ -2614,12 +2642,12 @@
         "max": 1
       },
       "avecBallon": false,
-      "dureeMin": 10,
+      "dureeMin": 8,
       "dosage": {
         "series": 3,
-        "repetitions": "6 à 8",
+        "repetitions": "8 à 10",
         "duree": "0",
-        "repos": "1 min 30"
+        "repos": "1 min 30 s"
       },
       "muscles": [
         "quadriceps",
@@ -2628,39 +2656,39 @@
         "mollets"
       ],
       "etapes": [
-        "Place-toi debout avec les pieds écartés de la largeur des épaules.",
-        "Descends en squat en poussant les hanches vers l'arrière et en gardant le dos droit.",
-        "Pousse fort sur les pieds et saute verticalement le plus haut possible.",
-        "Atterris en douceur sur l'avant du pied en fléchissant immédiatement les genoux.",
-        "Enchaîne directement avec la répétition suivante sans marquer d'arrêt."
+        "Croise tes bras sur ta poitrine et écarte tes pieds de la largeur de tes épaules.",
+        "Garde la tête haute et le dos bien droit pendant toute la durée de l'exercice.",
+        "Inspire et descends en squat jusqu'à avoir les cuisses parallèles au sol.",
+        "Pousse fort sur l'avant des pieds et saute le plus haut possible en expirant.",
+        "Reviens au sol en amortissant immédiatement sur les jambes pour réenchaîner le squat."
       ],
       "pointsCles": [
-        "Conserve le buste redressé et le regard droit devant toi.",
-        "Absorbe le choc à l'atterrissage en fléchissant les genoux.",
-        "Explose vers le haut dès que tu atteins le bas du squat."
+        "Garde la poitrine ouverte et le dos droit pendant le squat.",
+        "Pousse de manière explosive grâce au ressort de tes cuisses.",
+        "Enchaîne les réceptions et les sauts de façon fluide sans marquer de pause."
       ],
-      "repereVisuel": "Sens l'extension complète de tes hanches, genoux et chevilles au sommet du saut.",
+      "repereVisuel": "Imagine que tes jambes sont des ressorts qui se compressent puis se détendent d'un coup sec.",
       "aEviter": [
         {
-          "faute": "Atterrir jambes tendues ou sur les talons.",
-          "correction": "Amortis l'impact en pliant les genoux et en prenant contact par la pointe des pieds."
+          "faute": "Arrondir le dos lors de la descente en squat.",
+          "correction": "Conserve le regard loin devant et la poitrine sortie pendant tout le mouvement."
         },
         {
-          "faute": "Laisser les genoux rentrer vers l'intérieur.",
-          "correction": "Garde les genoux bien alignés avec la pointe des pieds pendant tout le mouvement."
+          "faute": "Laisser les genoux rentrer vers l'intérieur à l'atterrissage.",
+          "correction": "Garde tes genoux alignés dans l'axe de la pointe de tes pieds."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Réalise des squats classiques au poids du corps sans sauter à la fin."
+          "Effectue des squats classiques sans saut pour maîtriser la trajectoire de descente."
         ],
         "plusDur": [
-          "Enchaîne le saut avec un regroupé des genoux vers la poitrine."
+          "Utilise le balancier des bras pour imiter l'armer d'une vraie prise d'élan d'attaque."
         ]
       },
       "precautions": [
-        "Échauffe soigneusement tes chevilles et tes genoux avant de sauter.",
-        "Évite l'exercice en cas de douleur articulaire aux genoux ou aux chevilles."
+        "Échauffe bien tes chevilles et tes genoux avant de commencer.",
+        "Arrête l'exercice en cas de douleur articulaire au niveau des genoux ou du bas du dos."
       ],
       "medias": [
         {
@@ -2685,15 +2713,15 @@
         },
         {
           "id": "exercises-dataset",
-          "originalId": "0514",
-          "titre": "jump squat",
+          "originalId": "153",
+          "titre": "Jump Squats",
           "url": "https://github.com/hasaneyldrm/exercises-dataset",
           "licence": "MIT (texte seulement)",
           "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "af47cbada41e5095c266f867cbab531b05e2c6c403c7b7902b8db3886dea14f0",
+      "empreinte": "65d1049d0b6d76c06dd87ababb8cdc0fd2e9fe60f04c5fdddea2ea3101a0ca8f",
       "retiree": false
     },
     {
@@ -3314,12 +3342,14 @@
     },
     {
       "id": "f_gz35fs2fa4pmpmqe",
-      "alias": [],
+      "alias": [
+        "f_4c585rhe643kzv0x"
+      ],
       "type": "exercice",
       "domaine": "prevention",
-      "titre": "Rotation externe de l'épaule à l'élastique",
-      "resume": "Renforce la coiffe des rotateurs avec un élastique. Cet exercice protège ton épaule des douleurs liées aux attaques et services répétés.",
-      "objectif": "Protéger l'épaule de l'attaquant et prévenir les blessures de la coiffe des rotateurs causées par les répétitions de smashs.",
+      "titre": "Rotation externe avec élastique",
+      "resume": "Renforce l'arrière de l'épaule pour stabiliser la coiffe des rotateurs. Cet exercice prévient les douleurs d'épaule causées par les attaques répétées.",
+      "objectif": "Protéger la coiffe des rotateurs pour attaquer et servir fort sans douleur à l'épaule.",
       "gestes": [
         "attaque",
         "service",
@@ -3344,7 +3374,7 @@
       "dureeMin": 5,
       "dosage": {
         "series": 3,
-        "repetitions": "10 à 12 par côté",
+        "repetitions": "12 à 15 par côté",
         "repos": "45 s"
       },
       "muscles": [
@@ -3353,37 +3383,38 @@
       ],
       "etapes": [
         "Attache l'élastique à un poteau à la hauteur de ton coude.",
-        "Mets-toi de profil par rapport au point d'ancrage de l'élastique.",
-        "Saisis l'élastique avec la main la plus éloignée du poteau.",
-        "Plie ton coude à 90 degrés et colle-le fermement contre tes côtes.",
-        "Pivote l'avant-bras vers l'extérieur sans décoller le coude du buste.",
-        "Marque un bref temps d'arrêt puis reviens lentement en position initiale."
+        "Mets-toi de profil par rapport au point d'attache.",
+        "Plie le coude du bras le plus éloigné à 90 degrés.",
+        "Colle ton coude contre ton flanc et tiens l'élastique devant ton ventre.",
+        "Pivote ton avant-bras vers l'extérieur en gardant le coude collé au corps.",
+        "Marque une pause d'une seconde puis reviens lentement à la position de départ."
       ],
       "pointsCles": [
-        "Garde le coude scellé contre ton flanc pendant tout le mouvement.",
-        "Contrôle le retour de l'élastique sans te laisser embarquer."
+        "Garde le coude bien scellé contre tes côtes pendant tout le mouvement.",
+        "Contrôle le retour sans laisser l'élastique te tirer rapidement.",
+        "Garde le buste fixe sans tourner le dos ou les épaules."
       ],
-      "repereVisuel": "Ton coude reste parfaitement immobile contre tes côtes comme une charnière de porte.",
+      "repereVisuel": "Tu dois sentir une légère brûlure à l'arrière de l'épaule et non sur le devant.",
       "aEviter": [
         {
-          "faute": "Décoller le coude du buste pendant la rotation.",
-          "correction": "Place un petit rouleau ou une serviette sous ton aisselle et presse-le sans le laisser tomber."
+          "faute": "Décoller le coude du corps pour réussir à tourner le bras.",
+          "correction": "Place une petite serviette roulée sous ton aisselle et serre-la sans la laisser tomber."
         },
         {
-          "faute": "Pivoter le buste pour aider le mouvement.",
-          "correction": "Garde tes deux épaules et tes hanches immobiles bien de face."
+          "faute": "Tourner le buste pour aider le bras à s'ouvrir.",
+          "correction": "Prends un élastique plus fin et reste immobile au niveau du tronc."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Rapproche-toi du point d'ancrage pour réduire la tension de l'élastique."
+          "Fais le mouvement sans élastique ou rapproche-toi du poteau pour réduire la tension."
         ],
         "plusDur": [
-          "Maintiens la position finale deux secondes avant d'effectuer le retour contrôlé."
+          "Maintiens la position ouverte pendant 3 secondes avant de revenir lentement."
         ]
       },
       "precautions": [
-        "En cas de pincement ou de douleur dans l'épaule, réduis l'amplitude ou l'intensité."
+        "Arrête immédiatement le mouvement si tu ressens une douleur aiguë ou un pincement dans l'épaule."
       ],
       "medias": [
         {
@@ -3413,26 +3444,31 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541696/",
           "licence": "CC BY 4.0",
           "attribution": "Auteurs de l’article, BMC Musculoskeletal Disorders 2017, CC BY 4.0"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "214",
+          "titre": "Band External Rotation",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "a354934321e77b3c72ad583489f3787adf2b9218bbe410b95e120a079abf6d6a",
+      "empreinte": "ee27097fd136c89efa71f64df2d354789267da855c7e25a5dd7a70666d19b7ad",
       "retiree": false
     },
     {
       "id": "f_whrhbp6c1nhxbkwv",
-      "alias": [
-        "f_6besp7vja7cfav8j"
-      ],
+      "alias": [],
       "type": "exercice",
       "domaine": "prevention",
-      "titre": "Étirement des ischio-jambiers pour le volley",
-      "resume": "Assouplis l'arrière de tes cuisses pour gagner en mobilité et éviter les blessures lors des courses et réceptions de saut. Un exercice simple avec sangle ou élastique.",
-      "objectif": "Éviter les élongations et déchirures des ischio-jambiers lors des accélérations et des réceptions de saut au volley.",
+      "titre": "Étirement des ischio-jambiers au sol avec élastique",
+      "resume": "Un étirement simple avec sangle ou élastique pour relâcher l'arrière de la cuisse et le mollet. Il améliore la souplesse des jambes et protège des blessures musculaires.",
+      "objectif": "Assouplir l'arrière des cuisses pour prévenir les élongations lors des démarrages violents et protéger le bas du dos en défense basse.",
       "gestes": [
         "physique",
-        "prevention",
-        "deplacements"
+        "prevention"
       ],
       "postes": [],
       "niveau": "debutant",
@@ -3455,47 +3491,46 @@
         "series": 3,
         "repetitions": "1 par côté",
         "duree": "20 à 30 s",
-        "repos": "15 s"
+        "repos": "15 s entre les jambes"
       },
       "muscles": [
         "ischio-jambiers",
-        "fessiers",
         "mollets"
       ],
       "etapes": [
-        "Allonge-toi sur le dos sur un tapis, une jambe tendue au sol.",
-        "Passe un élastique ou une sangle autour du pied de l'autre jambe.",
-        "Lève cette jambe vers le plafond en la gardant la plus droite possible.",
-        "Tire doucement sur l'élastique pour amener la jambe vers ton buste.",
-        "Maintiens la position sans bouger et sans bloquer ta respiration.",
-        "Relâche lentement le mouvement puis change de jambe."
+        "Allonge-toi sur le dos sur ton tapis, les jambes bien tendues au sol.",
+        "Passe un élastique ou une sangle sous le dessus du pied d'une jambe.",
+        "Monte cette jambe vers le plafond en la maintenant aussi tendue que possible.",
+        "Garde bien l'autre jambe à plat sur le sol et ton bassin ancré dans le tapis.",
+        "Tire progressivement sur l'élastique pour amener une tension modérée derrière la cuisse.",
+        "Maintiens la position fixement en respirant calmement, puis alterne de côté."
       ],
       "pointsCles": [
-        "Garde le bas du dos bien plaqué au sol.",
-        "Conserve la jambe étirée bien tendue.",
-        "Respire lentement pendant tout l'étirement."
+        "Garde le bas du dos collé au sol pendant tout le mouvement.",
+        "Expire profondément pour aider le muscle à se relâcher.",
+        "Conserve une tension constante sans chercher la douleur."
       ],
-      "repereVisuel": "Tu dois sentir une tension douce et continue à l'arrière de la cuisse, sans jamais atteindre la douleur.",
+      "repereVisuel": "Tu dois sentir une tension douce et continue le long de l'arrière de ta cuisse levée.",
       "aEviter": [
         {
-          "faute": "Donner des à-coups violents avec les bras pour tirer plus loin.",
-          "correction": "Tire de façon progressive et reste immobile une fois la tension atteinte."
+          "faute": "Décoller les fesses ou creuser exagérément le bas du dos.",
+          "correction": "Garde les hanches et le bassin bien plaqués contre le sol."
         },
         {
-          "faute": "Décoller les fesses ou creuser le bas du dos.",
-          "correction": "Garde les hanches fixes et le dos à plat sur le sol."
+          "faute": "Donner des coups de secousse pour aller plus loin.",
+          "correction": "Reste totalement immobile une fois que tu sens l'étirement."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Réalise l'étirement debout en posant le talon de la jambe tendue devant toi et en inclinant le buste."
+          "Plie le genou de la jambe posée au sol pour réduire la tension sur le bas du dos."
         ],
         "plusDur": [
-          "Tire davantage la pointe du pied vers ton visage pour étirer aussi le mollet en même temps."
+          "Flexionne la cheville pour ramener la pointe du pied vers le visage tout en tirant la jambe."
         ]
       },
       "precautions": [
-        "Ne force jamais si tu ressens une douleur vive ou une crampe."
+        "En cas de gêne ou d'élancement sciatique, fléchis légèrement le genou et réduis l'amplitude."
       ],
       "medias": [
         {
@@ -3517,18 +3552,10 @@
           "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Hamstring_Stretch.json",
           "licence": "Unlicense (domaine public)",
           "attribution": "Free Exercise DB (yuhonas), domaine public"
-        },
-        {
-          "id": "exercises-dataset",
-          "originalId": "1511",
-          "titre": "hamstring stretch",
-          "url": "https://github.com/hasaneyldrm/exercises-dataset",
-          "licence": "MIT (texte seulement)",
-          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "de6fbdd600b46aea084c501781f54bee59ef5bd77349e07728c96d5fa4b6357f",
+      "empreinte": "210fe27e36e25356061c560fab03493002df91ca9d4351df935d33a3e1e1407f",
       "retiree": false
     },
     {
@@ -4666,11 +4693,11 @@
     "f_ggkeabkxs3jkqv5t": {
       "avertissements": [],
       "ajouts": [
-        "Le lien avec la stabilité en réception et la puissance du contre a été ajouté pour le contexte du volley-ball."
+        "Le dosage de 3 séries de 10 répétitions par jambe a été ajouté pour guider un joueur débutant."
       ],
       "doutes": [],
       "fusion": [
-        "walking lunge (exercises-dataset)"
+        "Walking Lunge (exercises-dataset)"
       ],
       "modele": "gemini-3.5-flash",
       "consignes": 1
@@ -4678,11 +4705,11 @@
     "f_chr95qtsr45a1kk5": {
       "avertissements": [],
       "ajouts": [
-        "Position des coudes à 45 degrés et adaptation sur les poings ajoutées pour la protection des articulations."
+        "L'application spécifique du mouvement au relevé rapide après une défense au sol a été ajoutée pour le contexte du volley-ball."
       ],
       "doutes": [],
       "fusion": [
-        "push-up (exercises-dataset)"
+        "Push Up (exercises-dataset)"
       ],
       "modele": "gemini-3.5-flash",
       "consignes": 1
@@ -4701,21 +4728,26 @@
     "f_dqr43v88ayexkbd6": {
       "avertissements": [],
       "ajouts": [
-        "Ajout du lien explicite entre la force unilatérale du fessier et l'appel de saut au volley-ball."
+        "Le lien avec la détente à l'attaque et au contre a été ajouté pour le contexte du volley-ball.",
+        "Le verrouillage abdominal a été ajouté pour éviter toute hyperextension lombaire.",
+        "Les conseils de dosage et d'échauffement ont été ajoutés pour la préparation physique."
       ],
       "doutes": [],
-      "fusion": [],
+      "fusion": [
+        "Single Leg Glute Bridge (exercises-dataset)"
+      ],
       "modele": "gemini-3.5-flash",
       "consignes": 1
     },
     "f_d9gxw9ykx37gzg4n": {
       "avertissements": [],
       "ajouts": [
-        "J'ai ajouté l'utilisation d'un tapis de sol pour préserver le confort du dos."
+        "Précision du transfert du gainage dorsal vers la stabilité lors des smashs et des passes hautes.",
+        "Ajout de la variante bras et jambe opposés synchronisés pour le travail de coordination."
       ],
       "doutes": [],
       "fusion": [
-        "dead bug (exercises-dataset)"
+        "Dead Bug (exercises-dataset)"
       ],
       "modele": "gemini-3.5-flash",
       "consignes": 1
@@ -4723,10 +4755,13 @@
     "f_zq4dccte6v9bamdg": {
       "avertissements": [],
       "ajouts": [
-        "L'explication du transfert sur le terrain pour le smash et la réception a été ajoutée pour guider le joueur."
+        "Explication de l'intérêt pour le volley concernant l'armer de bras en attaque et la protection des lombaires.",
+        "Consigne de sécurité sur le placement du regard vers le sol pour préserver la nuque."
       ],
       "doutes": [],
-      "fusion": [],
+      "fusion": [
+        "Supermans (exercises-dataset)"
+      ],
       "modele": "gemini-3.5-flash",
       "consignes": 1
     },
@@ -4777,13 +4812,11 @@
     "f_zvxwpx5bjpz54whx": {
       "avertissements": [],
       "ajouts": [
-        "Consigne d'amorti progressif ajoutée pour la prévention des blessures articulaires au volley-ball."
+        "Ajout des recommandations de repos et d'alignement des genoux pour protéger les articulations du joueur loisir."
       ],
-      "doutes": [
-        "Le premier document suggère de croiser les bras sur la poitrine alors que le second propose de balancer les bras, ce qui est plus naturel pour la détente au volley."
-      ],
+      "doutes": [],
       "fusion": [
-        "jump squat (exercises-dataset)"
+        "Jump Squats (exercises-dataset)"
       ],
       "modele": "gemini-3.5-flash",
       "consignes": 1
@@ -4854,22 +4887,23 @@
     "f_gz35fs2fa4pmpmqe": {
       "avertissements": [],
       "ajouts": [
-        "L'utilisation d'une serviette sous l'aisselle est une consigne classique en préparation physique pour garantir le maintien du coude contre le buste."
+        "Ajout de l'astuce classique de la serviette sous l'aisselle pour maintenir le coude collé."
       ],
       "doutes": [],
-      "fusion": [],
+      "fusion": [
+        "Band External Rotation (exercises-dataset)"
+      ],
       "modele": "gemini-3.5-flash",
       "consignes": 1
     },
     "f_whrhbp6c1nhxbkwv": {
       "avertissements": [],
       "ajouts": [
-        "Le lien explicite avec la prévention des blessures lors des réceptions de saut et des courses rapides au volley a été ajouté pour le contexte sportif."
+        "Explication du lien direct entre la souplesse des ischio-jambiers et la prévention des blessures sur les fentes de défense et courses d'élan.",
+        "Définition du dosage (séries, durée de maintien et repos) adapté au profil loisir."
       ],
       "doutes": [],
-      "fusion": [
-        "hamstring stretch (exercises-dataset)"
-      ],
+      "fusion": [],
       "modele": "gemini-3.5-flash",
       "consignes": 1
     },
