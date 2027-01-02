@@ -1,9 +1,9 @@
 # Rapport du lot « validation »
 
-- Généré le : 2027-01-01T11:12:34.169Z
+- Généré le : 2027-01-02T10:29:04.628Z
 - Modèle : gemini-3.5-flash
 - Consignes : version 1 (scripts/base/consignes.ts)
-- 48 fiches dans le pack (8 générées, 35 inchangées, 2 refusées, 1 reportée, 2 sans source disponible). Arrêt avant la fin : Quota gratuit atteint : Quota gratuit atteint pour le moment. (You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h)
+- 48 fiches dans le pack (3 générées, 43 inchangées, 2 sans source disponible).
 
 ## Fiches
 
@@ -26,27 +26,27 @@
 | Placement et tactique | Comprendre le système tactique 5-1 | inchangée | fivb-manuel | 4 |
 | Placement et tactique | La réception de service à cinq en W | inchangée | fivb-manuel | 2 |
 | Placement et tactique | Couvrir son attaquant au volley | inchangée | fivb-manuel | 1 |
-| Renforcement musculaire | Squat au poids du corps pour l'impulsion | refusée | free-exercise-db | 3 |
-| Renforcement musculaire | Fentes marchées au poids du corps | générée | free-exercise-db, exercises-dataset | 1 |
-| Renforcement musculaire | Pompes au poids du corps | générée | free-exercise-db, exercises-dataset | 1 |
+| Renforcement musculaire | Squat au poids du corps | générée | free-exercise-db, exercises-dataset | 2 |
+| Renforcement musculaire | Fentes marchées au poids du corps | inchangée | free-exercise-db, exercises-dataset | 1 |
+| Renforcement musculaire | Pompes au poids du corps | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Renforcement musculaire | Plank : gainage ventral du volleyeur | inchangée | free-exercise-db | 2 |
-| Renforcement musculaire | Pont fessier sur une jambe | générée | free-exercise-db, exercises-dataset | 3 |
-| Renforcement musculaire | Dead Bug : gainage du tronc | générée | free-exercise-db, exercises-dataset | 2 |
-| Renforcement musculaire | Le Superman pour le dos et l'attaque | générée | free-exercise-db, exercises-dataset | 2 |
+| Renforcement musculaire | Pont fessier sur une jambe | inchangée | free-exercise-db, exercises-dataset | 3 |
+| Renforcement musculaire | Dead Bug : gainage du tronc | inchangée | free-exercise-db, exercises-dataset | 2 |
+| Renforcement musculaire | Le Superman pour le dos et l'attaque | inchangée | free-exercise-db, exercises-dataset | 2 |
 | Renforcement musculaire | Face pull à la poulie ou à l'élastique | inchangée | free-exercise-db | 2 |
 | Renforcement musculaire | Band pull-apart (écarté à l'élastique) | inchangée | free-exercise-db | 2 |
 | Renforcement musculaire | Extensions des mollets avec élastique | inchangée | free-exercise-db | 1 |
 | Détente, appuis, vitesse | Box jump de face pour la détente | inchangée | free-exercise-db | 2 |
-| Détente, appuis, vitesse | Squat sauté sans charge pour la détente | générée | free-exercise-db, exercises-dataset | 1 |
+| Détente, appuis, vitesse | Squat sauté sans charge pour la détente | inchangée | free-exercise-db, exercises-dataset | 1 |
 | Détente, appuis, vitesse | Bond latéral pour les déplacements au contre | inchangée | free-exercise-db | 1 |
 | Détente, appuis, vitesse | Split jump : fentes sautées d'explosivité | inchangée | free-exercise-db | 2 |
 | Détente, appuis, vitesse | Saut groupé genoux poitrine | inchangée | free-exercise-db | 1 |
 | Détente, appuis, vitesse | Sauts latéraux au-dessus de plots | inchangée | free-exercise-db | 1 |
 | Détente, appuis, vitesse | Skater hops : sauts de patineur latéraux | sans source disponible | exercises-dataset | 1 |
-| Mobilité, prévention, récup | Proprioception et équilibre sur planche d'équilibre | refusée | free-exercise-db, exercises-dataset | 1 |
-| Mobilité, prévention, récup | Rotation externe avec élastique | générée | free-exercise-db, volleyveilig, exercises-dataset | 1 |
-| Mobilité, prévention, récup | Étirement des ischio-jambiers au sol avec élastique | générée | free-exercise-db | 2 |
-| Mobilité, prévention, récup | Étirement des mollets face au mur | reportée | free-exercise-db, exercises-dataset | 1 |
+| Mobilité, prévention, récup | Équilibre sur planche pour chevilles solides | générée | free-exercise-db | 1 |
+| Mobilité, prévention, récup | Rotation externe avec élastique | inchangée | free-exercise-db, volleyveilig, exercises-dataset | 1 |
+| Mobilité, prévention, récup | Étirement des ischio-jambiers au sol avec élastique | inchangée | free-exercise-db | 2 |
+| Mobilité, prévention, récup | Étirement des mollets face au mur | générée | free-exercise-db | 2 |
 | Mobilité, prévention, récup | Pompes scapulaires : renforcer et stabiliser l'épaule | sans source disponible | exercises-dataset | 3 |
 | Mobilité, prévention, récup | Échauffement de prévention VolleyVeilig en 15 minutes | inchangée | volleyveilig | 1 |
 | Mobilité, prévention, récup | Protéger ses genoux lors des sauts | inchangée | fivb-manuel, volleyveilig | 1 |
@@ -60,17 +60,9 @@
 
 ## Refusées ou impossibles
 
-### Bodyweight_Squat
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
-
 ### 3361
 
 - Source : Exercice absent d’exercises-dataset : 3361
-
-### Balance_Board
-
-- Le service IA a un souci de son côté. (This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
 
 ### 3021
 
@@ -78,7 +70,7 @@
 
 ## Dédoublonnage
 
-- Squat au poids du corps pour l'impulsion : fusionnée avec Bodyweight Squat (exercises-dataset)
+- Squat au poids du corps : fusionnée avec Bodyweight Squat (exercises-dataset)
 - Fentes marchées au poids du corps : fusionnée avec Walking Lunge (exercises-dataset)
 - Pompes au poids du corps : fusionnée avec Push Up (exercises-dataset)
 - Pont fessier sur une jambe : fusionnée avec Single Leg Glute Bridge (exercises-dataset)
@@ -169,11 +161,10 @@
 
 - Ajout hors source : La notion d'organisation en deux lignes de couverture (proche et éloignée) est ajoutée pour clarifier la répartition spatiale.
 
-### Squat au poids du corps pour l'impulsion
+### Squat au poids du corps
 
-- Ajout hors source : Précision de l'intérêt volley (impulsion au contre/attaque et posture basse en défense).
-- Ajout hors source : Proposition d'un dosage d'entraînement adapté au niveau débutant loisir.
-- Ajout hors source : Ajout des variantes avec chaise et squat sauté.
+- Ajout hors source : Le transfert direct vers le saut d'attaque et de contre a été précisé pour le volley-ball.
+- Ajout hors source : Le dosage (3 séries de 12 à 15 répétitions) a été ajouté pour orienter la pratique d'un joueur loisir.
 
 ### Fentes marchées au poids du corps
 
@@ -248,9 +239,9 @@
 
 - Ajout hors source : Ajout des consignes d'alignement du genou et d'amorti sur l'avant du pied pour la sécurité des articulations au volley.
 
-### Proprioception et équilibre sur planche d'équilibre
+### Équilibre sur planche pour chevilles solides
 
-- Ajout hors source : L'application directe à la prévention des entorses de cheville lors de la retombée de saut au contre ou à l'attaque a été précisée pour le contexte du volley-ball.
+- Ajout hors source : Explication du lien avec la prévention des entorses de cheville spécifiques au volley lors des retombées de saut.
 
 ### Rotation externe avec élastique
 
@@ -263,7 +254,8 @@
 
 ### Étirement des mollets face au mur
 
-- Ajout hors source : Explication du bénéfice spécifique au volley concernant la prévention des tendinites et blessures au saut.
+- Ajout hors source : Explication du lien entre la prévention des mollets et la répition des sauts au contre et à l'attaque en volley.
+- Ajout hors source : Précision sur la variante genou fléchi pour cibler le muscle soléaire.
 
 ### Pompes scapulaires : renforcer et stabiliser l'épaule
 

@@ -3,7 +3,7 @@
   "lot": "validation",
   "consignes": 1,
   "modele": "gemini-3.5-flash",
-  "genereLe": "2027-01-01T11:12:34.169Z",
+  "genereLe": "2027-01-02T10:29:04.628Z",
   "fiches": [
     {
       "id": "f_aydn9bnpnqtxsdh4",
@@ -1445,17 +1445,20 @@
     },
     {
       "id": "f_09ae6bv3kyn2112b",
-      "alias": [],
+      "alias": [
+        "f_w32msm5xqb3jfjn8"
+      ],
       "type": "exercice",
       "domaine": "renfo",
-      "titre": "Squat au poids du corps pour l'impulsion",
-      "resume": "Le squat au poids du corps renforce tes cuisses et tes fessiers. Cet exercice améliore ton impulsion lors des sauts et ta stabilité en posture basse.",
-      "objectif": "Renforcer la chaîne musculaire des jambes pour sauter plus haut au contre comme à l'attaque et maintenir une position basse stable en défense.",
+      "titre": "Squat au poids du corps",
+      "resume": "Le squat au poids du corps renforce tes cuisses et tes fessiers sans matériel. Cet exercice améliore ta puissance de saut et ta stabilité sur le terrain.",
+      "objectif": "Développer la force des jambes pour sauter plus haut au contre et à l'attaque, tout en sécurisant tes réceptions de saut.",
       "gestes": [
         "physique",
+        "prevention",
         "attaque",
         "contre",
-        "defense"
+        "deplacements"
       ],
       "postes": [],
       "niveau": "debutant",
@@ -1477,7 +1480,8 @@
       "dosage": {
         "series": 3,
         "repetitions": "12 à 15",
-        "repos": "45 s à 1 min"
+        "duree": "0",
+        "repos": "45 s"
       },
       "muscles": [
         "quadriceps",
@@ -1485,43 +1489,38 @@
         "ischio-jambiers"
       ],
       "etapes": [
-        "Pousse tes pieds à la largeur de tes épaules, avec les pointes légèrement ouvertes.",
-        "Garde le buste droit, la poitrine sortie et place tes bras croisés ou devant toi.",
-        "Engage le mouvement en poussant les fesses vers l'arrière et en fléchissant les genoux.",
-        "Descends en gardant les cuisses parallèles au sol et en poussant tes genoux vers l'extérieur.",
-        "Pousse fort sur tes talons pour remonter en position debout sans bloquer brutalement tes genoux."
+        "Place tes pieds à la largeur des épaules, pointes légèrement ouvertes vers l'extérieur.",
+        "Garde le buste droit et place tes mains derrière la tête ou croisées sur la poitrine.",
+        "Pousse ton bassin vers l'arrière et plie les genoux comme pour t'asseoir.",
+        "Descends jusqu'à avoir les cuisses parallèles au sol en poussant tes genoux vers l'extérieur.",
+        "Pousse fort sur tes talons pour remonter en position initiale."
       ],
       "pointsCles": [
-        "Garde le dos droit et le regard vers l'avant durant tout le mouvement.",
-        "Aligne tes genoux avec la pointe de tes pieds.",
-        "Pousse dans toute la surface de ton pied en insistant sur les talons."
+        "Garde le buste redressé et le regard droit.",
+        "Aligne toujours tes genoux avec tes pointes de pieds.",
+        "Garde tes talons bien ancrés au sol tout au long du mouvement."
       ],
-      "repereVisuel": "Tes genoux restent toujours écartés et alignés avec tes pieds sans jamais rentrer vers l'intérieur.",
+      "repereVisuel": "Regarde ton torse dans un miroir ou face à toi, il doit rester bien redressé sans s'écrouler vers l'avant.",
       "aEviter": [
         {
-          "faute": "Laisser les genoux rentrer vers l'intérieur durant la descente.",
-          "correction": "Pousse activement tes genoux vers l'extérieur dans l'axe de tes pieds."
+          "faute": "Rentrer les genoux vers l'intérieur pendant la descente.",
+          "correction": "Pousse activement tes genoux vers l'extérieur pour les garder alignés avec tes orteils."
         },
         {
-          "faute": "Décoller les talons du sol en fléchissant les jambes.",
-          "correction": "Garde les pieds bien à plat par terre et pousse avec tes talons."
-        },
-        {
-          "faute": "Arrondir le bas du dos lors de la descente.",
-          "correction": "Garde la poitrine haute et le gainage abdominal bien serré."
+          "faute": "Décoller les talons du sol au bas du mouvement.",
+          "correction": "Recule davantage tes hanches vers l'arrière pour transférer le poids sur le milieu du pied et les talons."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Squat sur chaise : descends jusqu'à effleurer une chaise avant de remonter."
+          "Squat sur chaise : descends jusqu'à toucher une chaise avec tes fessiers avant de remonter."
         ],
         "plusDur": [
-          "Squat sauté : ajoute un saut vertical explosif à la remontée pour travailler la puissance d'impulsion."
+          "Squat sauté : ajoute un saut explosif vers le haut lors de la remontée pour travailler la détente."
         ]
       },
       "precautions": [
-        "Échauffe tes chevilles et tes genoux avant l'exercice.",
-        "Si tu ressens une gêne aux genoux, réduis la profondeur de ta flexion."
+        "Si tu ressens une gêne aux genoux, descends uniquement jusqu'à 90 degrés sans forcer l'amplitude."
       ],
       "medias": [
         {
@@ -1543,10 +1542,18 @@
           "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Squat.json",
           "licence": "Unlicense (domaine public)",
           "attribution": "Free Exercise DB (yuhonas), domaine public"
+        },
+        {
+          "id": "exercises-dataset",
+          "originalId": "56",
+          "titre": "Bodyweight Squat",
+          "url": "https://github.com/hasaneyldrm/exercises-dataset",
+          "licence": "MIT (texte seulement)",
+          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "9b1d4bc8bf65b6f2cc76ee755446978624419a4d748227617d3ea93e7124aa6c",
+      "empreinte": "589f06889228fc5495fddab0434811a25d7209e59bb48cd786cecd566b64ae1e",
       "retiree": false
     },
     {
@@ -3228,27 +3235,21 @@
     },
     {
       "id": "f_8zxs51w5zj2q35xp",
-      "alias": [
-        "f_2nb0hksjrr79pkqz"
-      ],
+      "alias": [],
       "type": "exercice",
       "domaine": "prevention",
-      "titre": "Proprioception et équilibre sur planche d'équilibre",
-      "resume": "Cet exercice renforce les chevilles et le gainage en travaillant l'équilibre sur une surface instable. Il prévient les entorses lors des réceptions de saut au contre et à l'attaque.",
-      "objectif": "Renforcer la stabilité de la cheville pour éviter les entorses quand tu retombes d'un saut au contre ou à l'attaque.",
+      "titre": "Équilibre sur planche pour chevilles solides",
+      "resume": "Travaille ton équilibre sur une planche de proprioception pour renforcer tes chevilles. Cet exercice prévient les entorses fréquentes lors des retombées de saut.",
+      "objectif": "Renforcer la stabilité des chevilles pour éviter les entorses lors des retombées au contre ou à l'attaque.",
       "gestes": [
         "prevention",
-        "physique",
-        "contre",
-        "attaque",
-        "deplacements"
+        "physique"
       ],
       "postes": [],
       "niveau": "debutant",
       "lieux": [
         "salle",
-        "maison",
-        "exterieur"
+        "maison"
       ],
       "materiel": [
         "autre"
@@ -3261,50 +3262,47 @@
       "dureeMin": 5,
       "dosage": {
         "series": 3,
-        "repetitions": "0",
-        "duree": "30 s par jambe",
+        "duree": "30 à 45 s",
         "repos": "45 s"
       },
       "muscles": [
         "mollets",
         "quadriceps",
-        "ischio-jambiers",
-        "fessiers",
-        "abdominaux"
+        "ischio-jambiers"
       ],
       "etapes": [
-        "Pose la planche d'équilibre sur un sol plat et stable, idéalement près d'un mur pour te sécuriser.",
-        "Place ton premier pied bien au centre de la planche d'équilibre.",
-        "Transfère doucement le poids de ton corps sur ce pied en engageant ta sangle abdominale.",
-        "Décolle le second pied du sol et déverrouille légèrement le genou de la jambe d'appui.",
-        "Maintiens ton équilibre le temps demandé en gardant le buste droit, puis change de jambe."
+        "Pose la planche d'équilibre au sol sur une surface plane.",
+        "Place un premier pied sur le bord du plateau, puis monte avec le second pied.",
+        "Fléchis légèrement les genoux et reste bien droit.",
+        "Cherche le point d'équilibre pour que le plateau ne touche plus le sol.",
+        "Maintiens la position immobile pendant toute la durée de la série."
       ],
       "pointsCles": [
-        "Garde le genou de la jambe d'appui légèrement fléchi.",
-        "Contracte les abdominaux pour stabiliser le haut du corps.",
-        "Fixe un point immobile droit devant toi."
+        "Garde les genoux souples sans les verrouiller.",
+        "Fixe un point droit devant toi pour garder l'équilibre.",
+        "Serre les abdominaux pour rester stable."
       ],
-      "repereVisuel": "Ressens les micro-ajustements continus dans ta cheville et ta voûte plantaire pour maintenir le plateau stable.",
+      "repereVisuel": "Visualise le plateau restant horizontal grâce aux micro-ajustements rapides de tes chevilles.",
       "aEviter": [
         {
-          "faute": "Verrouiller complètement le genou en extension passive.",
-          "correction": "Garde une légère flexion du genou pour absorber l'instabilité et engager les cuisses."
+          "faute": "Garder les jambes complètement tendues.",
+          "correction": "Fléchis légèrement les genoux pour mieux réagir aux déséquilibres."
         },
         {
-          "faute": "Regarder ses pieds vers le bas.",
-          "correction": "Garde la tête haute et regarde droit devant toi pour maintenir un bon alignement."
+          "faute": "Regarder ses pieds pendant tout l'exercice.",
+          "correction": "Fixe un point droit devant toi à hauteur d'yeux."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Effectuer l'exercice avec les deux pieds sur la planche d'équilibre ou en t'aidant d'un doigt contre un mur."
+          "Réalise l'exercice à côté d'un mur pour pouvoir te retenir avec une main si besoin."
         ],
         "plusDur": [
-          "Faire des petites flexions de jambe (squats) sur un pied ou réaliser des passes avec un partenaire pendant le maintien."
+          "Maintiens l'équilibre sur un seul pied ou attrape des passes d'un coéquipier pendant l'exercice."
         ]
       },
       "precautions": [
-        "Installe-toi près d'un mur ou d'une main courante pour pouvoir rattraper ton équilibre en cas de perte de contrôle."
+        "Ne fais pas cet exercice en phase aiguë juste après une entorse récente sans validation médicale."
       ],
       "medias": [
         {
@@ -3326,18 +3324,10 @@
           "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Balance_Board.json",
           "licence": "Unlicense (domaine public)",
           "attribution": "Free Exercise DB (yuhonas), domaine public"
-        },
-        {
-          "id": "exercises-dataset",
-          "originalId": "0020",
-          "titre": "balance board",
-          "url": "https://github.com/hasaneyldrm/exercises-dataset",
-          "licence": "MIT (texte seulement)",
-          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "abbcc36d917ec00b62b2593bc04d7daaa878042fb5647478d803c33a520327ed",
+      "empreinte": "d8b8e77c9852f2a8f4b3cb8344277fd932afe2c0f8e14c92fcff921fc083e504",
       "retiree": false
     },
     {
@@ -3560,14 +3550,12 @@
     },
     {
       "id": "f_a4jhx3azxprq8j25",
-      "alias": [
-        "f_vfp10fnkdy9jfn5t"
-      ],
+      "alias": [],
       "type": "exercice",
       "domaine": "prevention",
       "titre": "Étirement des mollets face au mur",
-      "resume": "Cet étirement statique soulage la tension accumulée dans les mollets après les réceptions et les impulsions au volley. Traduction du nom anglophone : étirement des mollets mains contre le mur.",
-      "objectif": "Il permet d'éviter les tendinites du tendon d'Achille et les claquages musculaires provoqués par les sauts répétitifs au contre et à l'attaque.",
+      "resume": "Étire tes mollets simplement en appui contre un mur. Cet exercice prévient les blessures au tendon d'Achille et prépare tes jambes aux sauts répétés.",
+      "objectif": "Assouplir les mollets pour prévenir les tendinites et les élongations lors des impulsions au contre et à l'attaque.",
       "gestes": [
         "physique",
         "prevention",
@@ -3592,46 +3580,45 @@
       "dosage": {
         "series": 3,
         "repetitions": "1 par côté",
-        "duree": "20 à 30 s par jambe",
+        "duree": "15 à 20 s",
         "repos": "15 s"
       },
       "muscles": [
-        "mollets",
-        "ischio-jambiers"
+        "mollets"
       ],
       "etapes": [
-        "Mets-toi debout face à un mur à environ un mètre.",
-        "Pose tes mains sur le mur à hauteur de tes épaules.",
-        "Recule la jambe droite en gardant le genou droit tendu et le talon ancré au sol.",
-        "Fléchis ton genou gauche et penche le bassin vers l'avant.",
-        "Maintiens la position sans rebondir, puis change de jambe."
+        "Mets-toi debout face à un mur à environ un mètre de distance.",
+        "Pose tes mains à plat sur le mur à hauteur de poitrine.",
+        "Recule un pied vers l'arrière pour décaler tes appuis.",
+        "Fléchis la jambe avant et incline ton corps vers le mur en gardant le talon arrière plaqué au sol.",
+        "Maintiens la position 10 à 20 secondes avec la tête, les hanches et le talon arrière bien alignés, puis change de côté."
       ],
       "pointsCles": [
-        "Garde le talon arrière bien collé au sol.",
-        "Aligne ta tête, ton dos et ta jambe arrière.",
-        "Respire régulièrement pendant l'effort."
+        "Garde le talon de la jambe arrière bien collé au sol.",
+        "Maintiens une ligne droite entre la tête, les hanches et le talon arrière.",
+        "Respire régulièrement sans bloquer ton souffle pendant la posture."
       ],
-      "repereVisuel": "Tu dois sentir un étirement continu et doux à l'arrière du mollet de la jambe tendue.",
+      "repereVisuel": "Tu dois sentir une tension douce et continue à l'arrière de la jambe tendue, au niveau du mollet.",
       "aEviter": [
         {
           "faute": "Décoller le talon arrière du sol pendant l'étirement.",
-          "correction": "Rapproche légèrement ton pied arrière pour conserver le talon au sol."
+          "correction": "Rapproche légèrement le pied arrière du mur pour garder le talon au sol."
         },
         {
-          "faute": "Arrondir le dos en se penchant vers le mur.",
-          "correction": "Garde le buste droit et aligné avec ta jambe arrière."
+          "faute": "Plier la jambe arrière.",
+          "correction": "Garde le genou arrière bien tendu pour étirer efficacement le mollet."
         }
       ],
       "variantes": {
         "plusFacile": [
-          "Rapproche la jambe arrière du mur pour réduire l'intensité de la tension."
+          "Rapproche le pied arrière du mur pour diminuer la tension sur le mollet."
         ],
         "plusDur": [
-          "Fléchis légèrement le genou arrière tout en maintenant le talon au sol pour étirer le soléaire."
+          "Fléchis légèrement le genou de la jambe arrière tout en gardant le talon au sol pour étirer le muscle soléaire en profondeur."
         ]
       },
       "precautions": [
-        "Ne force pas brusquement si tu ressens une douleur aiguë au niveau du tendon d'Achille."
+        "Évite de forcer en cas de douleur aiguë au niveau du tendon d'Achille."
       ],
       "medias": [
         {
@@ -3653,18 +3640,10 @@
           "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Calf_Stretch_Hands_Against_Wall.json",
           "licence": "Unlicense (domaine public)",
           "attribution": "Free Exercise DB (yuhonas), domaine public"
-        },
-        {
-          "id": "exercises-dataset",
-          "originalId": "1377",
-          "titre": "calf stretch with hands against wall",
-          "url": "https://github.com/hasaneyldrm/exercises-dataset",
-          "licence": "MIT (texte seulement)",
-          "attribution": "© 2026 Hasan Emir Yıldırım, licence MIT"
         }
       ],
       "verification": "generee",
-      "empreinte": "aa91285ffe5ab18e8943c5b49f80c72279a321f6593db8e04723a460790da9d0",
+      "empreinte": "55d1dddc48cd49ac9633a42bac2c4ef6bea0206a055d4e6067cc768eff8a73f5",
       "retiree": false
     },
     {
@@ -4681,12 +4660,13 @@
     "f_09ae6bv3kyn2112b": {
       "avertissements": [],
       "ajouts": [
-        "Précision de l'intérêt volley (impulsion au contre/attaque et posture basse en défense).",
-        "Proposition d'un dosage d'entraînement adapté au niveau débutant loisir.",
-        "Ajout des variantes avec chaise et squat sauté."
+        "Le transfert direct vers le saut d'attaque et de contre a été précisé pour le volley-ball.",
+        "Le dosage (3 séries de 12 à 15 répétitions) a été ajouté pour orienter la pratique d'un joueur loisir."
       ],
       "doutes": [],
-      "fusion": [],
+      "fusion": [
+        "Bodyweight Squat (exercises-dataset)"
+      ],
       "modele": "gemini-3.5-flash",
       "consignes": 1
     },
@@ -4875,12 +4855,10 @@
     "f_8zxs51w5zj2q35xp": {
       "avertissements": [],
       "ajouts": [
-        "L'application directe à la prévention des entorses de cheville lors de la retombée de saut au contre ou à l'attaque a été précisée pour le contexte du volley-ball."
+        "Explication du lien avec la prévention des entorses de cheville spécifiques au volley lors des retombées de saut."
       ],
       "doutes": [],
-      "fusion": [
-        "balance board (exercises-dataset)"
-      ],
+      "fusion": [],
       "modele": "gemini-3.5-flash",
       "consignes": 1
     },
@@ -4910,12 +4888,11 @@
     "f_a4jhx3azxprq8j25": {
       "avertissements": [],
       "ajouts": [
-        "Explication du bénéfice spécifique au volley concernant la prévention des tendinites et blessures au saut."
+        "Explication du lien entre la prévention des mollets et la répition des sauts au contre et à l'attaque en volley.",
+        "Précision sur la variante genou fléchi pour cibler le muscle soléaire."
       ],
       "doutes": [],
-      "fusion": [
-        "calf stretch with hands against wall (exercises-dataset)"
-      ],
+      "fusion": [],
       "modele": "gemini-3.5-flash",
       "consignes": 1
     },
